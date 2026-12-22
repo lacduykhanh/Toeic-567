@@ -1,0 +1,3127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOEIC 5-6-7 Grammar &amp; Reading Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body { font-family: 'Inter', system-ui, sans-serif; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .blank-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 8px;
+      margin: 0 2px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9em;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .evidence-hl {
+      background: #fef08a;
+      color: #1e293b;
+      padding: 1px 3px;
+      border-radius: 4px;
+    }
+    .dark .evidence-hl {
+      background: rgba(234, 179, 8, 0.35);
+      color: #fef9c3;
+    }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .dark .scrollbar-thin::-webkit-scrollbar-thumb { background: #475569; }
+    .nav-scroll::-webkit-scrollbar { display: none; }
+    .nav-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="h-16 flex items-center justify-between gap-3">
+        <!-- Brand -->
+        <button id="brandBtn" class="flex items-center gap-2.5 shrink-0 text-left group">
+          <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm group-hover:bg-brand-700 transition">
+            <i data-lucide="book-open-check" class="w-5 h-5"></i>
+          </div>
+          <div class="hidden sm:block leading-tight">
+            <div class="font-bold text-slate-900 dark:text-white text-sm tracking-tight">TOEIC 5-6-7 Studio</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Ngữ pháp &amp; Đọc hiểu thực chiến</div>
+          </div>
+        </button>
+
+        <!-- Primary Navigation -->
+        <nav class="flex items-center gap-1 overflow-x-auto nav-scroll py-1" id="mainNav" aria-label="Điều hướng chính">
+          <button data-tab="dashboard" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Tổng quan</span>
+          </button>
+          <button data-tab="grammar" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition">
+            <i data-lucide="graduation-cap" class="w-4 h-4"></i><span>Ngữ pháp</span>
+          </button>
+          <button data-tab="part5" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition">
+            <i data-lucide="zap" class="w-4 h-4"></i><span>Part 5</span>
+          </button>
+          <button data-tab="part6" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition">
+            <i data-lucide="file-text" class="w-4 h-4"></i><span>Part 6</span>
+          </button>
+          <button data-tab="part7" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition">
+            <i data-lucide="layers" class="w-4 h-4"></i><span>Part 7</span>
+          </button>
+          <button data-tab="review" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition">
+            <i data-lucide="bookmark" class="w-4 h-4"></i><span>Ôn tập</span>
+            <span id="reviewBadge" class="hidden ml-0.5 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300">0</span>
+          </button>
+        </nav>
+
+        <!-- Utilities -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="timerToggleBtn" title="Bật/tắt đồng hồ bấm giờ" class="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+            <span id="headerTimerText">00:00</span>
+          </button>
+          <button id="darkModeBtn" title="Đổi giao diện Sáng / Tối" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6" id="appRoot"></main>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-xl">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+          <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-bold text-lg text-slate-900 dark:text-white">Đặt lại tiến độ học?</h3>
+      </div>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">
+        Toàn bộ đáp án đã chọn, câu đã đánh dấu và chủ điểm ngữ pháp đã thuộc sẽ được xóa để bạn luyện lại từ đầu.
+      </p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="cancelResetBtn" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Hủy</button>
+        <button id="confirmResetBtn" class="px-4 py-2 rounded-lg text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 transition">Xác nhận đặt lại</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATA: GRAMMAR TOPICS (8 CORE TOEIC PART 5 & 6 TOPICS)
+    // =========================================================================
+    const GRAMMAR_TOPICS = [
+      {
+        id: 'word_forms',
+        title: 'Từ loại (Word Forms)',
+        badge: 'Chiếm ~25% Part 5',
+        color: 'indigo',
+        tip: 'Nhìn 1 từ phía trước và 1 từ phía sau chỗ trống để xác định vị trí ngữ pháp trước, đừng dịch cả câu ngay.',
+        formulas: [
+          { label: 'Danh từ (N)', detail: 'Sau a/an/the, tính từ, sở hữu cách, giới từ. Đuôi: -tion, -ment, -ness, -ity, -ance/-ence.' },
+          { label: 'Tính từ (Adj)', detail: 'Trước danh từ, sau to be / become / seem / remain / find + O. Đuôi: -ive, -al, -ous, -able, -ful, -ic.' },
+          { label: 'Trạng từ (Adv)', detail: 'Bổ nghĩa động từ thường, đứng trước tính từ, giữa trợ động từ & V chính (have [Adv] completed), hoặc đầu câu trước dấu phẩy.' },
+          { label: 'Động từ (V)', detail: 'Sau chủ ngữ, trợ động từ (will/can/must), hoặc "to". Đuôi: -ize, -ify, -ate, -en.' }
+        ],
+        examples: [
+          {
+            en: 'The management team <mark class="bg-indigo-100 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-200 px-1 rounded font-semibold">has thoroughly reviewed</mark> the quarterly budget proposal.',
+            vi: 'Đội ngũ quản lý đã xem xét kỹ lưỡng đề xuất ngân sách hàng quý. (Trạng từ đứng giữa "has" và "reviewed").'
+          },
+          {
+            en: 'Customer <mark class="bg-indigo-100 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-200 px-1 rounded font-semibold">satisfaction</mark> remains our top priority this fiscal year.',
+            vi: 'Sự hài lòng của khách hàng vẫn là ưu tiên hàng đầu của chúng tôi. (Danh từ sau danh từ ghép/bổ nghĩa).'
+          }
+        ],
+        traps: [
+          'Đuôi -ly thường là Adv, nhưng <strong>costly, timely, friendly, likely, daily, monthly</strong> lại là Tính từ (Adj).',
+          'Đuôi -al thường là Adj, nhưng <strong>approval, proposal, renewal, arrival, refusal, potential</strong> là Danh từ (N).'
+        ]
+      },
+      {
+        id: 'verb_tenses',
+        title: 'Thì của động từ (Verb Tenses)',
+        badge: 'Chiếm ~12% Part 5',
+        color: 'emerald',
+        tip: 'Quét tìm ngay trạng từ chỉ thời gian (since, by, next week, last quarter, currently) để loại nhanh 2–3 đáp án.',
+        formulas: [
+          { label: 'Hiện tại đơn', detail: 'Lịch trình cố định, sự thật, chính sách. Dấu hiệu: every, regularly, usually, typically.' },
+          { label: 'Hiện tại hoàn thành', detail: 'have/has + V3/ed. Dấu hiệu: since + mốc, for + khoảng, recently, lately, over the past [X] years, already, yet.' },
+          { label: 'Quá khứ đơn', detail: 'Sự kiện đã kết thúc. Dấu hiệu: yesterday, ago, last [month], in 2024, previously.' },
+          { label: 'Tương lai hoàn thành', detail: 'will have + V3/ed. Dấu hiệu: by the time + S + V(HTĐ), by next Friday.' }
+        ],
+        examples: [
+          {
+            en: 'Our firm has expanded to four new markets <mark class="bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 px-1 rounded font-semibold">over the past three years</mark>.',
+            vi: 'Công ty chúng tôi đã mở rộng sang 4 thị trường mới trong suốt 3 năm qua. ("over the past" -> HTHT).'
+          },
+          {
+            en: 'Please submit the expense report <mark class="bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 px-1 rounded font-semibold">before you leave</mark> the office today.',
+            vi: 'Vui lòng nộp báo cáo chi phí trước khi bạn rời văn phòng hôm nay. (Mệnh đề thời gian không dùng "will").'
+          }
+        ],
+        traps: [
+          'Trong mệnh đề thời gian (when, before, after, until, as soon as), luôn chia <strong>Hiện tại đơn</strong> thay vì Tương lai đơn.',
+          'Phân biệt <strong>by</strong> + mốc tương lai (will have V3) với <strong>by</strong> + mốc quá khứ (had V3).'
+        ]
+      },
+      {
+        id: 'passive_voice',
+        title: 'Bị động & Phân từ (Voice & Participles)',
+        badge: 'Chiếm ~10% Part 5',
+        color: 'sky',
+        tip: 'Kiểm tra ngay sau chỗ trống có TÂN NGỮ (danh từ làm đối tượng chịu tác động) không. Không có tân ngữ → ưu tiên Bị động.',
+        formulas: [
+          { label: 'Chủ động (Active)', detail: 'S + V + O (Thường có danh từ/đại từ tân ngữ đi ngay sau).' },
+          { label: 'Bị động (Passive)', detail: 'S + be + V3/ed (+ by / giới từ / dấu câu / to V).' },
+          { label: 'V-ing (gây ra)', detail: 'Chỉ tính chất sự vật/hiện tượng: an interesting report, a promising career.' },
+          { label: 'V3/ed (bị tác động)', detail: 'Chỉ cảm xúc/trạng thái người hoặc vật bị xử lý: interested candidates, enclosed document.' }
+        ],
+        examples: [
+          {
+            en: 'All travel reimbursements <mark class="bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200 px-1 rounded font-semibold">must be approved</mark> by the department head.',
+            vi: 'Mọi khoản hoàn trả chi phí đi lại phải được phê duyệt bởi trưởng bộ phận. (Sau chỗ trống là "by..." -> Bị động).'
+          },
+          {
+            en: 'Please review the <mark class="bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200 px-1 rounded font-semibold">attached</mark> contract before signing.',
+            vi: 'Vui lòng xem lại hợp đồng được đính kèm trước khi ký. (Hợp đồng ĐƯỢC đính kèm -> V3/ed).'
+          }
+        ],
+        traps: [
+          'Nội động từ (<strong>occur, happen, arrive, remain, consist of, belong to</strong>) KHÔNG bao giờ chia bị động.',
+          '<strong>be located in / be pleased to / be committed to</strong> luôn dùng dạng bị động dù dịch nghe như chủ động.'
+        ]
+      },
+      {
+        id: 'relative_clauses',
+        title: 'Mệnh đề quan hệ & Rút gọn',
+        badge: 'Chiếm ~8% Part 5',
+        color: 'violet',
+        tip: 'Kiểm tra danh từ ngay trước đại từ (chỉ người hay vật) và từ ngay sau nó (N, V hay S+V).',
+        formulas: [
+          { label: 'who + V / whom + S+V', detail: 'Thay thế cho NGƯỜI làm chủ ngữ (who) hoặc tân ngữ (whom).' },
+          { label: 'whose + Danh từ', detail: 'Chỉ sự sở hữu cho cả người và vật (nghĩa là "của...").' },
+          { label: 'which / that', detail: 'Thay thế cho VẬT. Không dùng "that" sau dấu phẩy (,) hoặc sau giới từ (in/on/to which).' },
+          { label: 'Rút gọn MĐQH', detail: 'Chủ động → V-ing; Bị động → V3/ed.' }
+        ],
+        examples: [
+          {
+            en: 'Candidates <mark class="bg-violet-100 dark:bg-violet-900/50 text-violet-800 dark:text-violet-200 px-1 rounded font-semibold">whose</mark> resumes meet our criteria will be contacted.',
+            vi: 'Những ứng viên có hồ sơ đáp ứng tiêu chí sẽ được liên hệ. (Trước là người, sau là danh từ "resumes").'
+          },
+          {
+            en: 'The conference <mark class="bg-violet-100 dark:bg-violet-900/50 text-violet-800 dark:text-violet-200 px-1 rounded font-semibold">held</mark> in Da Nang attracted 500 executives.',
+            vi: 'Hội nghị được tổ chức tại Đà Nẵng đã thu hút 500 lãnh đạo. (Rút gọn "which was held" -> "held").'
+          }
+        ],
+        traps: [
+          'Nếu câu đã có 1 động từ chính rồi, chỗ trống thứ 2 mô tả danh từ phía trước thường là <strong>rút gọn V-ing hoặc V3/ed</strong>.',
+          '<strong>Those who</strong> (= people who) luôn đi với động từ số nhiều.'
+        ]
+      },
+      {
+        id: 'conjunctions_preps',
+        title: 'Liên từ & Giới từ',
+        badge: 'Chiếm ~18% Part 5',
+        color: 'amber',
+        tip: 'Nhìn xem sau chỗ trống là CỤM DANH TỪ / V-ing (chọn Giới từ) hay MỆNH ĐỀ S + V (chọn Liên từ).',
+        formulas: [
+          { label: 'Nhượng bộ (Mặc dù)', detail: 'Liên từ (+ S+V): although, even though, though. Giới từ (+ N/V-ing): despite, in spite of.' },
+          { label: 'Nguyên nhân (Bởi vì)', detail: 'Liên từ (+ S+V): because, since, as, now that. Giới từ (+ N/V-ing): because of, due to, owing to.' },
+          { label: 'Thời gian (Trong khi)', detail: 'Liên từ (+ S+V): while, when. Giới từ (+ N): during, throughout.' },
+          { label: 'Liên từ tương quan', detail: 'both A and B | either A or B | neither A nor B | not only A but also B.' }
+        ],
+        examples: [
+          {
+            en: '<mark class="bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 px-1 rounded font-semibold">Despite</mark> the heavy rainfall, the outdoor exhibition opened on schedule.',
+            vi: 'Mặc dù trời mưa lớn, triển lãm ngoài trời vẫn mở cửa đúng giờ. ("the heavy rainfall" là cụm N).'
+          },
+          {
+            en: 'Sales rose sharply <mark class="bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 px-1 rounded font-semibold">because</mark> the company launched a viral campaign.',
+            vi: 'Doanh số tăng mạnh vì công ty tung ra chiến dịch lan tỏa. (Theo sau là mệnh đề S+V).'
+          }
+        ],
+        traps: [
+          '<strong>However, Therefore, Nevertheless, Consequently</strong> là trạng từ liên kết — thường đứng sau dấu chấm (.) hoặc chấm phẩy (;) và trước dấu phẩy (,).',
+          '<strong>While</strong> có 2 nghĩa: "trong khi" và "mặc dù" (tương phản).'
+        ]
+      },
+      {
+        id: 'subject_verb',
+        title: 'Hòa hợp Chủ ngữ – Động từ',
+        badge: 'Chiếm ~8% Part 5',
+        color: 'rose',
+        tip: 'Gạch bỏ mọi cụm giới từ nằm giữa chủ ngữ và động từ (of..., in..., along with...) để tìm đúng chủ ngữ chính.',
+        formulas: [
+          { label: 'Chủ ngữ số ít', detail: 'Each / Every / Everyone / Either / Neither / The number of + N số nhiều / V-ing đầu câu.' },
+          { label: 'Chủ ngữ số nhiều', detail: 'A number of + N số nhiều / Both A and B / Several / Many.' },
+          { label: 'either/neither ... or/nor', detail: 'Động từ chia theo chủ ngữ ĐỨNG GẦN ĐỘNG TỪ nhất.' },
+          { label: 'A along with / together with B', detail: 'Động từ chia theo chủ ngữ A (đứng trước).' }
+        ],
+        examples: [
+          {
+            en: 'The <mark class="bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-200 px-1 rounded font-semibold">list</mark> of approved vendors <mark class="bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-200 px-1 rounded font-semibold">is</mark> posted on the intranet.',
+            vi: 'Danh sách các nhà cung cấp được duyệt đã được đăng trên mạng nội bộ. (Chủ ngữ chính là "list" số ít).'
+          },
+          {
+            en: '<mark class="bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-200 px-1 rounded font-semibold">Each</mark> of the interns <mark class="bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-200 px-1 rounded font-semibold">has</mark> been assigned a mentor.',
+            vi: 'Mỗi thực tập sinh đều đã được phân công một người hướng dẫn.'
+          }
+        ],
+        traps: [
+          'Đừng bị lừa bởi danh từ số nhiều ngay trước chỗ trống (vd: "The quality of the <em>products</em> <strong>is</strong>...").',
+          '<strong>The number of</strong> → V số ít; <strong>A number of</strong> → V số nhiều.'
+        ]
+      },
+      {
+        id: 'pronouns',
+        title: 'Đại từ & Từ hạn định',
+        badge: 'Chiếm ~10% Part 5',
+        color: 'teal',
+        tip: 'Xác định chỗ trống đứng ở vị trí Chủ ngữ, Tân ngữ, Tính từ sở hữu (trước N) hay Đại từ phản thân.',
+        formulas: [
+          { label: 'Tính từ sở hữu (his/her/their/our)', detail: 'Bắt buộc phải có danh từ theo sau.' },
+          { label: 'Đại từ sở hữu (hers/theirs/ours/mine)', detail: 'Đứng độc lập (thay cho Tính từ sở hữu + N).' },
+          { label: 'Đại từ phản thân (-self/-selves)', detail: 'Khi S và O là cùng 1 đối tượng, hoặc nhấn mạnh "tự mình làm" (by oneself).' },
+          { label: 'another / other / others', detail: 'another + N ít | other + N nhiều/không đếm được | others = other + N nhiều (đứng 1 mình).' }
+        ],
+        examples: [
+          {
+            en: 'Please inspect the shipment <mark class="bg-teal-100 dark:bg-teal-900/50 text-teal-800 dark:text-teal-200 px-1 rounded font-semibold">yourself</mark> before signing the receipt.',
+            vi: 'Vui lòng tự kiểm tra lô hàng trước khi ký biên nhận. (Nhấn mạnh người thực hiện là "you").'
+          },
+          {
+            en: 'Some clients prefer email updates, while <mark class="bg-teal-100 dark:bg-teal-900/50 text-teal-800 dark:text-teal-200 px-1 rounded font-semibold">others</mark> request phone calls.',
+            vi: 'Một số khách hàng thích cập nhật qua email, trong khi những người khác muốn gọi điện.'
+          }
+        ],
+        traps: [
+          '<strong>its</strong> (tính từ sở hữu: của nó) ≠ <strong>it\'s</strong> (viết tắt của it is / it has).',
+          'Sau giới từ + khoảng trống + dấu câu → ưu tiên đại từ tân ngữ (him, her, them) hoặc đại từ phản thân.'
+        ]
+      },
+      {
+        id: 'conditionals',
+        title: 'Câu điều kiện & Giả định',
+        badge: 'Chiếm ~9% Part 5',
+        color: 'orange',
+        tip: 'Nhìn động từ mệnh đề còn lại để xác định loại 1, 2, 3. Thấy đầu câu trống không có "If" → nghĩ ngay đến Đảo ngữ (Should / Were / Had).',
+        formulas: [
+          { label: 'Điều kiện loại 1 (Đảo ngữ)', detail: 'Should + S + V0, S + will/can/please V0.' },
+          { label: 'Điều kiện loại 2 (Đảo ngữ)', detail: 'Were + S + to V0, S + would V0.' },
+          { label: 'Điều kiện loại 3 (Đảo ngữ)', detail: 'Had + S + V3/ed, S + would have V3/ed.' },
+          { label: 'Thể giả định (Subjunctive)', detail: 'suggest/recommend/request/insist/require + that + S + (should) + V0 (nguyên mẫu không chia).' }
+        ],
+        examples: [
+          {
+            en: '<mark class="bg-orange-100 dark:bg-orange-900/50 text-orange-800 dark:text-orange-200 px-1 rounded font-semibold">Should</mark> you have any questions, please contact our support desk.',
+            vi: 'Nếu bạn có bất kỳ câu hỏi nào, vui lòng liên hệ bộ phận hỗ trợ. (Đảo ngữ của "If you should have").'
+          },
+          {
+            en: 'The auditor recommended that the firm <mark class="bg-orange-100 dark:bg-orange-900/50 text-orange-800 dark:text-orange-200 px-1 rounded font-semibold">update</mark> its payroll software.',
+            vi: 'Kiểm toán viên đề nghị công ty cập nhật phần mềm tính lương. (Thể giả định: V0 không thêm -s).'
+          }
+        ],
+        traps: [
+          'Sau <strong>suggest/recommend that + he/she/it</strong>, động từ luôn giữ nguyên mẫu (<strong>be, submit, update</strong>), KHÔNG thêm -s hay -ed.',
+          '<strong>Unless</strong> = If ... not (đã mang nghĩa phủ định nên mệnh đề sau nó không dùng "not").'
+        ]
+      }
+    ];
+
+
+    // Extra bank for instant "+ Tạo ví dụ mới" (modeled on Zenlish, Study4 & recent ETS Part 5 patterns)
+    const EXTRA_EXAMPLES_POOL = {
+      word_forms: [
+        { en: 'The new software makes the billing process far more ==efficient==.', vi: 'Phần mềm mới giúp quy trình xuất hóa đơn hiệu quả hơn nhiều. (Cấu trúc make + O + Adj).', source: 'Dạng Study4' },
+        { en: 'The revised proposal sounds ==reasonable== to most board members.', vi: 'Đề xuất đã chỉnh sửa nghe hợp lý với hầu hết thành viên hội đồng. (Linking verb "sound" + Adj, không dùng "reasonably").', source: 'Dạng Zenlish' },
+        { en: 'The inspector found nothing ==unusual== in the quarterly financial report.', vi: 'Thanh tra không thấy điều gì bất thường trong báo cáo tài chính quý. (Đại từ bất định + Adj đứng sau).', source: 'Đề mới 2026' },
+        { en: 'Please book the earliest flight ==available== for Tuesday morning.', vi: 'Vui lòng đặt chuyến bay sớm nhất còn chỗ vào sáng thứ Ba. (Tính từ đuôi -able có thể đứng sau danh từ).', source: 'Dạng Zenlish' }
+      ],
+      verb_tenses: [
+        { en: 'Production will begin as soon as the replacement parts ==arrive==.', vi: 'Quá trình sản xuất sẽ bắt đầu ngay khi linh kiện thay thế đến. (Mệnh đề thời gian tương lai dùng HTĐ).', source: 'Dạng Zenlish' },
+        { en: 'The marketing team ==has been working== on this campaign since January.', vi: 'Đội marketing đã liên tục làm chiến dịch này kể từ tháng Một. (HTHT tiếp diễn nhấn mạnh tính liên tục).', source: 'Dạng Study4' },
+        { en: 'By the end of this fiscal year, the firm ==will have opened== three new branches.', vi: 'Trước khi kết thúc năm tài chính này, công ty sẽ đã mở thêm 3 chi nhánh mới. (By + mốc tương lai → TLHT).', source: 'ETS 2026' }
+      ],
+      passive_voice: [
+        { en: 'The revised budget report ==was distributed== to all managers yesterday afternoon.', vi: 'Báo cáo ngân sách đã chỉnh sửa được phát tới tất cả quản lý chiều hôm qua. (Bị động quá khứ đơn).', source: 'Dạng Zenlish' },
+        { en: 'Employees ==are required to== wear identification badges inside the laboratory.', vi: 'Nhân viên được yêu cầu đeo thẻ nhận diện trong phòng thí nghiệm. (Cấu trúc bị động phổ biến).', source: 'Dạng Study4' },
+        { en: 'Please replace the ==damaged== screen before returning the demo laptop.', vi: 'Vui lòng thay màn hình bị hỏng trước khi trả máy tính dùng thử. (V3/ed mang nghĩa bị tác động).', source: 'ETS 2026' }
+      ],
+      relative_clauses: [
+        { en: 'The conference room, ==which== was renovated last month, seats 40 guests.', vi: 'Phòng họp, nơi vừa được cải tạo tháng trước, có sức chứa 40 khách. (Không dùng "that" sau dấu phẩy).', source: 'Dạng Zenlish' },
+        { en: 'The manager ==who== successfully negotiated the foreign contract will be promoted.', vi: 'Người quản lý đã đàm phán thành công hợp đồng nước ngoài sẽ được thăng chức. (Thay cho người làm chủ ngữ).', source: 'Dạng Study4' },
+        { en: 'Applicants ==seeking== a senior role should submit a full portfolio.', vi: 'Ứng viên đang tìm vị trí cấp cao cần nộp hồ sơ năng lực đầy đủ. (Rút gọn MĐQH chủ động → V-ing).', source: 'ETS 2026' }
+      ],
+      conjunctions_preps: [
+        { en: '==Except for== a brief power outage, the workshop ran smoothly.', vi: 'Ngoại trừ một lần mất điện ngắn, buổi hội thảo diễn ra suôn sẻ. (Giới từ + cụm danh từ).', source: 'Dạng Study4' },
+        { en: 'The store stayed open late ==so that== commuters could pick up orders.', vi: 'Cửa hàng mở cửa muộn để người đi làm có thể ghé lấy hàng. (so that + mệnh đề S+V).', source: 'Dạng Zenlish' },
+        { en: '==Provided that== payment clears today, your parcel will ship tomorrow.', vi: 'Miễn là thanh toán hoàn tất hôm nay, kiện hàng sẽ gửi đi ngày mai. (= As long as).', source: 'ETS 2026' }
+      ],
+      subject_verb: [
+        { en: '==One of the managers== is on vacation this week.', vi: 'Một trong các quản lý đang nghỉ phép tuần này. ("One of + N nhiều" chia V số ít).', source: 'Dạng Zenlish' },
+        { en: 'Either the printer or the network cables ==need== to be replaced.', vi: 'Hoặc máy in hoặc dây cáp mạng cần được thay. (Chia theo chủ ngữ gần động từ nhất: "cables").', source: 'Dạng Study4' },
+        { en: 'The total cost of raw materials ==has increased== significantly this quarter.', vi: 'Tổng chi phí nguyên liệu thô đã tăng đáng kể quý này. (Chủ ngữ chính là "cost" số ít).', source: 'ETS 2026' }
+      ],
+      pronouns: [
+        { en: 'All sales representatives must submit ==their== mileage logs on Friday.', vi: 'Tất cả đại diện kinh doanh phải nộp nhật ký đi lại vào thứ Sáu. (Tính từ sở hữu + danh từ).', source: 'Dạng Study4' },
+        { en: 'This parking pass is for our department; ==theirs== is on the second floor.', vi: 'Thẻ đỗ xe này là của phòng chúng tôi; thẻ của họ ở tầng hai. (Đại từ sở hữu đứng độc lập).', source: 'Dạng Zenlish' },
+        { en: 'The CEO ==herself== greeted the international delegation at the lobby.', vi: 'Chính nữ CEO đã đích thân chào đón phái đoàn quốc tế tại sảnh. (Đại từ phản thân nhấn mạnh).', source: 'ETS 2026' }
+      ],
+      conditionals: [
+        { en: '==Had== the vendor notified us earlier, we could have avoided the delay.', vi: 'Nếu nhà cung cấp báo sớm hơn, chúng tôi đã tránh được sự chậm trễ. (Đảo ngữ điều kiện loại 3).', source: 'Dạng Study4' },
+        { en: 'It is essential that every intern ==be== present for the safety orientation.', vi: 'Điều bắt buộc là mọi thực tập sinh phải có mặt tại buổi hướng dẫn an toàn. (Giả định: V0 "be").', source: 'Dạng Zenlish' },
+        { en: '==Were== the budget approved today, construction would start next Monday.', vi: 'Nếu ngân sách được duyệt hôm nay, việc thi công sẽ bắt đầu thứ Hai tới. (Đảo ngữ điều kiện loại 2).', source: 'ETS 2026' }
+      ]
+    };
+
+    // =========================================================================
+    // 2. DATA: PART 5 QUESTIONS (16 QUESTIONS — 2 PER GRAMMAR TOPIC)
+    // =========================================================================
+    const PART5_QUESTIONS = [
+      {
+        id: 'p5_1', topic: 'word_forms', num: 101, difficulty: 'Cơ bản',
+        text: 'The marketing director asked the team to prepare a ------- analysis of last quarter’s ad campaign.',
+        options: ['detail', 'details', 'detailed', 'detailedly'],
+        answer: 2,
+        clue: 'a ------- analysis',
+        viTrans: 'Giám đốc marketing yêu cầu đội ngũ chuẩn bị một bản phân tích chi tiết về chiến dịch quảng cáo quý trước.',
+        explanation: 'Giữa mạo từ "a" và danh từ "analysis" cần một tính từ bổ nghĩa. "detailed" (chi tiết) là tính từ dạng V-ed phù hợp nhất. (A/B) là danh từ/động từ, (D) là trạng từ.'
+      },
+      {
+        id: 'p5_2', topic: 'word_forms', num: 102, difficulty: 'Trung bình',
+        text: 'Ms. Nguyen has ------- demonstrated strong leadership skills since joining the sales division.',
+        options: ['consistent', 'consistently', 'consistency', 'consist'],
+        answer: 1,
+        clue: 'has ------- demonstrated',
+        viTrans: 'Cô Nguyễn đã liên tục thể hiện kỹ năng lãnh đạo vững vàng kể từ khi gia nhập bộ phận kinh doanh.',
+        explanation: 'Vị trí giữa trợ động từ "has" và động từ chính "demonstrated" cần một trạng từ để bổ nghĩa cho động từ → chọn "consistently" (một cách nhất quán/liên tục).'
+      },
+      {
+        id: 'p5_wf3', topic: 'word_forms', num: 117, difficulty: 'Trung bình',
+        text: 'The revised budget proposal sounds ------- to most members of the executive board.',
+        options: ['reason', 'reasonable', 'reasonably', 'reasoning'],
+        answer: 1,
+        clue: 'sounds ------- (linking verb)',
+        viTrans: 'Đề xuất ngân sách đã chỉnh sửa nghe có vẻ hợp lý đối với hầu hết thành viên ban điều hành.',
+        explanation: 'Sau các động từ nối (linking verbs) như be, seem, remain, become, sound, look cần một TÍNH TỪ để mô tả chủ ngữ, KHÔNG dùng trạng từ "reasonably" → chọn "reasonable".'
+      },
+      {
+        id: 'p5_wf4', topic: 'word_forms', num: 118, difficulty: 'Cơ bản',
+        text: 'Customer ------- remains the top priority for our service team this fiscal year.',
+        options: ['satisfy', 'satisfies', 'satisfactory', 'satisfaction'],
+        answer: 3,
+        clue: 'Customer ------- remains',
+        viTrans: 'Sự hài lòng của khách hàng vẫn là ưu tiên hàng đầu của đội ngũ dịch vụ trong năm tài chính này.',
+        explanation: 'Vị trí chủ ngữ đứng trước động từ chính "remains" cần một DANH TỪ. "Customer satisfaction" là cụm danh từ ghép rất phổ biến trong TOEIC → chọn "satisfaction".'
+      },
+      {
+        id: 'p5_wf5', topic: 'word_forms', num: 119, difficulty: 'Trung bình',
+        text: 'Upgrading to the automated billing platform makes the checkout process far more -------.',
+        options: ['efficiency', 'efficient', 'efficiently', 'efficiencies'],
+        answer: 1,
+        clue: 'makes + O + far more -------',
+        viTrans: 'Việc nâng cấp lên nền tảng thanh toán tự động khiến quy trình thanh toán hiệu quả hơn nhiều.',
+        explanation: 'Cấu trúc "make/keep/find/consider + tân ngữ + TÍNH TỪ" (mô tả tân ngữ). Phía trước có "far more" nhấn mạnh so sánh hơn của tính từ → chọn "efficient".'
+      },
+      {
+        id: 'p5_wf6', topic: 'word_forms', num: 120, difficulty: 'Nâng cao',
+        text: 'During the annual audit, the inspector found nothing ------- in the expense records.',
+        options: ['unusual', 'unusually', 'unusualness', 'usualness'],
+        answer: 0,
+        clue: 'nothing ------- (đại từ bất định)',
+        viTrans: 'Trong kỳ kiểm toán thường niên, thanh tra không phát hiện điều gì bất thường trong hồ sơ chi phí.',
+        explanation: 'Tính từ luôn đứng NGAY SAU các đại từ bất định như something, anything, nothing, everyone để bổ nghĩa cho chúng → chọn "unusual".'
+      },
+      {
+        id: 'p5_wf7', topic: 'word_forms', num: 121, difficulty: 'Trung bình',
+        text: 'Please submit the revised floor plan to the director for final ------- before Friday.',
+        options: ['approve', 'approved', 'approval', 'approvingly'],
+        answer: 2,
+        clue: 'for final ------- (bẫy đuôi -al)',
+        viTrans: 'Vui lòng gửi bản vẽ mặt bằng đã sửa cho giám đốc để phê duyệt lần cuối trước thứ Sáu.',
+        explanation: 'Sau giới từ "for" và tính từ "final" cần một DANH TỪ. Bẫy hay gặp: đuôi -al thường là tính từ, nhưng "approval" (sự phê duyệt) là DANH TỪ → chọn "approval".'
+      },
+      {
+        id: 'p5_wf8', topic: 'word_forms', num: 122, difficulty: 'Cơ bản',
+        text: 'Ms. Tran handled the urgent client complaint ------- and kept the account active.',
+        options: ['profession', 'professional', 'professionally', 'professionalism'],
+        answer: 2,
+        clue: 'handled the complaint -------',
+        viTrans: 'Cô Trần đã xử lý khiếu nại khẩn của khách hàng một cách chuyên nghiệp và giữ được hợp đồng.',
+        explanation: 'Câu đã đủ S + V + O ("Ms. Tran handled the urgent client complaint"). Vị trí cuối câu bổ nghĩa cho động từ "handled" cần một TRẠNG TỪ → chọn "professionally".'
+      },
+      {
+        id: 'p5_wf9', topic: 'word_forms', num: 123, difficulty: 'Nâng cao',
+        text: 'Delaying the warehouse repairs could result in a ------- disruption to regional deliveries.',
+        options: ['cost', 'costly', 'costing', 'costs'],
+        answer: 1,
+        clue: 'a ------- disruption (bẫy đuôi -ly)',
+        viTrans: 'Việc trì hoãn sửa chữa nhà kho có thể gây ra sự gián đoạn tốn kém cho việc giao hàng khu vực.',
+        explanation: 'Giữa mạo từ "a" và danh từ "disruption" cần một TÍNH TỪ. Bẫy hay gặp: "costly" tuy có đuôi -ly nhưng là TÍNH TỪ (tốn kém, đắt đỏ), giống timely, friendly, likely.'
+      },
+      {
+        id: 'p5_wf10', topic: 'word_forms', num: 124, difficulty: 'Cơ bản',
+        text: 'The HR department will meet tomorrow to ------- the onboarding schedule for new interns.',
+        options: ['final', 'finally', 'finality', 'finalize'],
+        answer: 3,
+        clue: 'to ------- the onboarding schedule',
+        viTrans: 'Phòng nhân sự sẽ họp vào ngày mai để chốt lịch hội nhập cho các thực tập sinh mới.',
+        explanation: 'Sau "to" chỉ mục đích (to + V0) cần một ĐỘNG TỪ nguyên mẫu. Đuôi "-ize" là dấu hiệu động từ → chọn "finalize" (hoàn tất, chốt lại).'
+      },
+      {
+        id: 'p5_3', topic: 'verb_tenses', num: 103, difficulty: 'Cơ bản',
+        text: 'By the time the new warehouse opens next April, our team ------- all inventory transfers.',
+        options: ['completes', 'completed', 'will have completed', 'has completed'],
+        answer: 2,
+        clue: 'By the time + HTĐ (next April)',
+        viTrans: 'Vào thời điểm nhà kho mới mở cửa vào tháng Tư tới, đội của chúng tôi sẽ đã hoàn tất mọi việc chuyển hàng tồn kho.',
+        explanation: 'Cấu trúc "By the time + S + V (hiện tại đơn chỉ tương lai)" đi với thì Tương lai hoàn thành (will have + V3/ed) để diễn tả hành động hoàn tất trước một mốc tương lai.'
+      },
+      {
+        id: 'p5_4', topic: 'verb_tenses', num: 104, difficulty: 'Trung bình',
+        text: 'Since adopting the automated billing platform, Hanoi Logistics ------- processing errors by 40 percent.',
+        options: ['reduces', 'will reduce', 'has reduced', 'is reducing'],
+        answer: 2,
+        clue: 'Since adopting...',
+        viTrans: 'Kể từ khi áp dụng nền tảng xuất hóa đơn tự động, Hanoi Logistics đã giảm được 40% lỗi xử lý.',
+        explanation: 'Mệnh đề bắt đầu bằng "Since + V-ing / mốc quá khứ" là dấu hiệu điển hình của thì Hiện tại hoàn thành (has/have + V3/ed).'
+      },
+      {
+        id: 'p5_vt3', topic: 'verb_tenses', num: 125, difficulty: 'Cơ bản',
+        text: 'The shuttle bus to the main terminal ------- every twenty minutes starting at 6:00 A.M.',
+        options: ['depart', 'departs', 'departed', 'will departing'],
+        answer: 1,
+        clue: 'every twenty minutes (lịch trình)',
+        viTrans: 'Xe buýt đưa đón đến nhà ga chính khởi hành 20 phút một chuyến bắt đầu từ 6:00 sáng.',
+        explanation: 'Lịch trình cố định, lặp lại thường xuyên ("every twenty minutes") luôn chia thì Hiện tại đơn. Chủ ngữ số ít "The shuttle bus" → "departs".'
+      },
+      {
+        id: 'p5_vt4', topic: 'verb_tenses', num: 126, difficulty: 'Trung bình',
+        text: 'Production will begin immediately as soon as the replacement parts ------- at the factory.',
+        options: ['arrive', 'arrived', 'will arrive', 'are arriving'],
+        answer: 0,
+        clue: 'as soon as + ------- (mệnh đề thời gian)',
+        viTrans: 'Việc sản xuất sẽ bắt đầu ngay lập tức khi linh kiện thay thế đến nhà máy.',
+        explanation: 'Trong mệnh đề trạng ngữ chỉ thời gian bắt đầu bằng "as soon as / when / before / after / until", luôn dùng HIỆN TẠI ĐƠN thay cho tương lai đơn → "arrive".'
+      },
+      {
+        id: 'p5_vt5', topic: 'verb_tenses', num: 127, difficulty: 'Trung bình',
+        text: 'Ms. Park ------- as a senior project coordinator at our Seoul office since 2021.',
+        options: ['works', 'worked', 'has worked', 'will work'],
+        answer: 2,
+        clue: 'since 2021',
+        viTrans: 'Cô Park đã làm việc với vai trò điều phối viên dự án cấp cao tại văn phòng Seoul từ năm 2021.',
+        explanation: '"since + mốc thời gian trong quá khứ" (2021) là dấu hiệu chuẩn của thì Hiện tại hoàn thành (has/have + V3/ed) → "has worked".'
+      },
+      {
+        id: 'p5_vt6', topic: 'verb_tenses', num: 128, difficulty: 'Cơ bản',
+        text: 'Our sales department ------- three major corporate contracts during last month’s trade show.',
+        options: ['signs', 'signed', 'has signed', 'will sign'],
+        answer: 1,
+        clue: 'last month’s trade show',
+        viTrans: 'Bộ phận kinh doanh đã ký ba hợp đồng doanh nghiệp lớn trong hội chợ thương mại tháng trước.',
+        explanation: 'Hành động đã xảy ra và kết thúc hẳn trong quá khứ ("last month") → chia thì Quá khứ đơn "signed".'
+      },
+      {
+        id: 'p5_vt7', topic: 'verb_tenses', num: 129, difficulty: 'Nâng cao',
+        text: 'By the time the CEO arrived at the venue, the keynote speaker ------- her presentation.',
+        options: ['already begins', 'already began', 'had already begun', 'has already begun'],
+        answer: 2,
+        clue: 'By the time + V2 (arrived)',
+        viTrans: 'Vào thời điểm CEO đến địa điểm tổ chức, diễn giả chính đã bắt đầu bài thuyết trình rồi.',
+        explanation: '"By the time + quá khứ đơn (arrived)" đi với thì QUÁ KHỨ HOÀN THÀNH (had + V3) để chỉ hành động xảy ra trước một mốc quá khứ.'
+      },
+      {
+        id: 'p5_vt8', topic: 'verb_tenses', num: 130, difficulty: 'Trung bình',
+        text: 'The IT team ------- the payroll server right now, so access will be unavailable for an hour.',
+        options: ['updates', 'updated', 'is updating', 'will update'],
+        answer: 2,
+        clue: 'right now',
+        viTrans: 'Đội IT đang cập nhật máy chủ tính lương ngay lúc này, nên quyền truy cập sẽ tạm gián đoạn trong 1 giờ.',
+        explanation: '"right now" chỉ hành động đang diễn ra ngay thời điểm nói → chia thì Hiện tại tiếp diễn "is updating".'
+      },
+      {
+        id: 'p5_vt9', topic: 'verb_tenses', num: 131, difficulty: 'Nâng cao',
+        text: 'Over the past five years, online orders ------- steadily in both urban and suburban regions.',
+        options: ['grow', 'grew', 'have grown', 'had grown'],
+        answer: 2,
+        clue: 'Over the past five years',
+        viTrans: 'Trong suốt 5 năm qua, đơn hàng trực tuyến đã tăng trưởng ổn định ở cả khu vực thành thị lẫn ngoại ô.',
+        explanation: 'Cụm "Over the past [X] years" tính từ quá khứ kéo dài đến hiện tại → dùng thì Hiện tại hoàn thành "have grown".'
+      },
+      {
+        id: 'p5_vt10', topic: 'verb_tenses', num: 132, difficulty: 'Cơ bản',
+        text: 'We ------- the final vendor list tomorrow morning after reviewing the remaining quotes.',
+        options: ['announce', 'announced', 'will announce', 'have announced'],
+        answer: 2,
+        clue: 'tomorrow morning',
+        viTrans: 'Chúng tôi sẽ công bố danh sách nhà cung cấp cuối cùng vào sáng mai sau khi xem xét các báo giá còn lại.',
+        explanation: 'Mốc thời gian tương lai rõ ràng "tomorrow morning" → dùng thì Tương lai đơn "will announce".'
+      },
+      {
+        id: 'p5_5', topic: 'passive_voice', num: 105, difficulty: 'Cơ bản',
+        text: 'Final approval for the renovation budget ------- by the executive committee yesterday afternoon.',
+        options: ['granted', 'was granted', 'is granting', 'grants'],
+        answer: 1,
+        clue: 'by the executive committee yesterday',
+        viTrans: 'Sự phê duyệt cuối cùng cho ngân sách cải tạo đã được ban điều hành thông qua vào chiều hôm qua.',
+        explanation: 'Chủ ngữ "Final approval" là vật chịu tác động, phía sau có "by the executive committee" và mốc quá khứ "yesterday afternoon" → chia bị động quá khứ đơn: "was granted".'
+      },
+      {
+        id: 'p5_6', topic: 'passive_voice', num: 106, difficulty: 'Trung bình',
+        text: 'Please review the ------- schedule carefully to ensure there are no conflicts with your department meeting.',
+        options: ['revise', 'revising', 'revised', 'revises'],
+        answer: 2,
+        clue: 'the ------- schedule',
+        viTrans: 'Vui lòng xem kỹ lịch trình đã được chỉnh sửa để đảm bảo không trùng với cuộc họp phòng ban của bạn.',
+        explanation: 'Lịch trình "được chỉnh sửa" mang nghĩa bị động nên dùng quá khứ phân từ "revised" làm tính từ đứng trước danh từ "schedule".'
+      },
+      {
+        id: 'p5_pv3', topic: 'passive_voice', num: 133, difficulty: 'Cơ bản',
+        text: 'The revised safety guidelines ------- to all factory staff yesterday morning.',
+        options: ['distributed', 'were distributed', 'are distributing', 'distribute'],
+        answer: 1,
+        clue: 'guidelines ------- to all staff yesterday',
+        viTrans: 'Hướng dẫn an toàn sửa đổi đã được phát tới toàn bộ nhân viên nhà máy sáng hôm qua.',
+        explanation: '"guidelines" (số nhiều) không thể tự phát mà ĐƯỢC phát (không có tân ngữ sau chỗ trống) + "yesterday morning" → bị động quá khứ đơn "were distributed".'
+      },
+      {
+        id: 'p5_pv4', topic: 'passive_voice', num: 134, difficulty: 'Trung bình',
+        text: 'All visitors ------- to sign in at the reception desk before entering the research wing.',
+        options: ['require', 'are required', 'requiring', 'will requiring'],
+        answer: 1,
+        clue: 'visitors ------- to sign in',
+        viTrans: 'Tất cả khách tham quan được yêu cầu ký tên tại quầy lễ tân trước khi vào khu nghiên cứu.',
+        explanation: 'Cấu trúc bị động quen thuộc: "be required to + V0" (được yêu cầu làm gì). Chủ ngữ "All visitors" số nhiều → "are required".'
+      },
+      {
+        id: 'p5_pv5', topic: 'passive_voice', num: 135, difficulty: 'Trung bình',
+        text: 'Our company has always been ------- to providing fast and transparent customer support.',
+        options: ['commit', 'committing', 'committed', 'commitment'],
+        answer: 2,
+        clue: 'be ------- to + V-ing',
+        viTrans: 'Công ty chúng tôi luôn cam kết mang lại dịch vụ hỗ trợ khách hàng nhanh chóng và minh bạch.',
+        explanation: 'Cụm cố định "be committed to + V-ing / N" (cam kết làm gì) luôn dùng dạng quá khứ phân từ "committed".'
+      },
+      {
+        id: 'p5_pv6', topic: 'passive_voice', num: 136, difficulty: 'Nâng cao',
+        text: 'Please replace the ------- display screen before sending the demo tablet to the client.',
+        options: ['damage', 'damaging', 'damaged', 'damages'],
+        answer: 2,
+        clue: 'the ------- display screen',
+        viTrans: 'Vui lòng thay màn hình hiển thị bị hỏng trước khi gửi máy tính bảng dùng thử cho khách hàng.',
+        explanation: 'Màn hình "bị làm hỏng" mang nghĩa bị động nên dùng quá khứ phân từ "damaged" đứng trước danh từ.'
+      },
+      {
+        id: 'p5_pv7', topic: 'passive_voice', num: 137, difficulty: 'Nâng cao',
+        text: 'A sudden network outage ------- during the live product demonstration last Tuesday.',
+        options: ['occurred', 'was occurred', 'is occurred', 'has been occurred'],
+        answer: 0,
+        clue: 'occurred (nội động từ!)',
+        viTrans: 'Một sự cố mất mạng đột ngột đã xảy ra trong buổi giới thiệu sản phẩm trực tiếp thứ Ba tuần trước.',
+        explanation: 'Bẫy TOEIC kinh điển: "occur" (xảy ra) là NỘI ĐỘNG TỪ, KHÔNG BAO GIỜ chia thể bị động. Dùng quá khứ đơn chủ động "occurred".'
+      },
+      {
+        id: 'p5_pv8', topic: 'passive_voice', num: 138, difficulty: 'Cơ bản',
+        text: 'Attendees were visibly ------- by the new automated analytics dashboard.',
+        options: ['impress', 'impressing', 'impressed', 'impressive'],
+        answer: 2,
+        clue: 'Attendees were ------- by',
+        viTrans: 'Người tham dự rõ ràng đã bị ấn tượng bởi bảng điều khiển phân tích tự động mới.',
+        explanation: 'Chỉ cảm xúc của người bị tác động bởi "by..." dùng tính từ phân từ đuôi -ed: "impressed".'
+      },
+      {
+        id: 'p5_pv9', topic: 'passive_voice', num: 139, difficulty: 'Trung bình',
+        text: 'The keynote seminar delivered by Dr. Lee proved to be very ------- for new managers.',
+        options: ['inform', 'informed', 'informing', 'informative'],
+        answer: 3,
+        clue: 'seminar proved to be very -------',
+        viTrans: 'Buổi hội thảo chính do Tiến sĩ Lee trình bày tỏ ra rất giàu thông tin hữu ích cho các quản lý mới.',
+        explanation: 'Mô tả tính chất của sự vật ("seminar") mang thông tin hữu ích → chọn tính từ "informative" (không dùng "informed" vốn chỉ người được báo tin).'
+      },
+      {
+        id: 'p5_pv10', topic: 'passive_voice', num: 140, difficulty: 'Trung bình',
+        text: 'New payroll software will ------- across all regional branches early next quarter.',
+        options: ['install', 'be installed', 'installing', 'installed'],
+        answer: 1,
+        clue: 'software will ------- across all branches',
+        viTrans: 'Phần mềm tính lương mới sẽ được cài đặt tại tất cả chi nhánh khu vực vào đầu quý tới.',
+        explanation: 'Sau "will" không có tân ngữ mà chỉ có cụm giới từ "across all regional branches" → dùng bị động tương lai "will be installed".'
+      },
+      {
+        id: 'p5_7', topic: 'relative_clauses', num: 107, difficulty: 'Trung bình',
+        text: 'The technical specialist ------- presentation covered cybersecurity risks received very high ratings.',
+        options: ['who', 'whom', 'whose', 'which'],
+        answer: 2,
+        clue: 'specialist ------- presentation',
+        viTrans: 'Chuyên gia kỹ thuật có bài thuyết trình về rủi ro an ninh mạng đã nhận được đánh giá rất cao.',
+        explanation: 'Trước chỗ trống là danh từ chỉ người ("specialist"), ngay sau là danh từ thuộc sở hữu ("presentation") → dùng đại từ sở hữu "whose".'
+      },
+      {
+        id: 'p5_8', topic: 'relative_clauses', num: 108, difficulty: 'Nâng cao',
+        text: 'All invoices ------- after the 25th of the month will be processed in the following billing cycle.',
+        options: ['receive', 'receiving', 'received', 'are received'],
+        answer: 2,
+        clue: 'All invoices ------- after the 25th ... will be processed',
+        viTrans: 'Tất cả hóa đơn được nhận sau ngày 25 hàng tháng sẽ được xử lý trong chu kỳ thanh toán tiếp theo.',
+        explanation: 'Câu đã có động từ chính "will be processed". Cần rút gọn mệnh đề quan hệ bổ nghĩa cho "invoices" (mang nghĩa bị động: which are received) → chọn "received".'
+      },
+      {
+        id: 'p5_rc3', topic: 'relative_clauses', num: 141, difficulty: 'Cơ bản',
+        text: 'The manager ------- successfully negotiated the overseas partnership will be promoted soon.',
+        options: ['who', 'whom', 'which', 'whose'],
+        answer: 0,
+        clue: 'The manager ------- successfully negotiated',
+        viTrans: 'Người quản lý đã đàm phán thành công hợp tác nước ngoài sẽ sớm được thăng chức.',
+        explanation: 'Trước chỗ trống là người ("The manager"), sau là động từ ("negotiated") thiếu chủ ngữ → dùng "who".'
+      },
+      {
+        id: 'p5_rc4', topic: 'relative_clauses', num: 142, difficulty: 'Trung bình',
+        text: 'Conference Room B, ------- was renovated last month, can now hold up to 50 guests.',
+        options: ['that', 'which', 'who', 'where'],
+        answer: 1,
+        clue: ', ------- was renovated (sau dấu phẩy!)',
+        viTrans: 'Phòng họp B, nơi đã được cải tạo tháng trước, hiện có thể chứa tới 50 khách.',
+        explanation: 'Thay cho vật làm chủ ngữ và đứng sau dấu phẩy (mệnh đề quan hệ không xác định) → chọn "which". TUYỆT ĐỐI không dùng "that" sau dấu phẩy.'
+      },
+      {
+        id: 'p5_rc5', topic: 'relative_clauses', num: 143, difficulty: 'Nâng cao',
+        text: 'Applicants ------- a senior marketing role should attach a portfolio of past campaigns.',
+        options: ['seek', 'seeking', 'sought', 'are seeking'],
+        answer: 1,
+        clue: 'Applicants ------- a role ... should attach',
+        viTrans: 'Ứng viên đang tìm kiếm vị trí marketing cấp cao cần đính kèm hồ sơ các chiến dịch đã làm.',
+        explanation: 'Câu đã có động từ chính "should attach". Rút gọn mệnh đề quan hệ chủ động ("who seek") thành V-ing → "seeking".'
+      },
+      {
+        id: 'p5_rc6', topic: 'relative_clauses', num: 144, difficulty: 'Trung bình',
+        text: 'The supplier ------- our purchasing team contacted yesterday offered a 10 percent discount.',
+        options: ['whom', 'whose', 'which', 'what'],
+        answer: 0,
+        clue: 'The supplier ------- our team contacted',
+        viTrans: 'Nhà cung cấp mà đội mua hàng của chúng tôi liên hệ hôm qua đã đề xuất giảm giá 10%.',
+        explanation: 'Trước là danh từ chỉ người/đối tác, sau là mệnh đề S+V ("our purchasing team contacted") thiếu tân ngữ → chọn "whom".'
+      },
+      {
+        id: 'p5_rc7', topic: 'relative_clauses', num: 145, difficulty: 'Cơ bản',
+        text: 'Employees ------- wish to reserve a parking permit must apply before Friday.',
+        options: ['which', 'whose', 'who', 'whom'],
+        answer: 2,
+        clue: 'Employees ------- wish to reserve',
+        viTrans: 'Nhân viên muốn đăng ký thẻ gửi xe phải nộp đơn trước thứ Sáu.',
+        explanation: 'Thay thế cho "Employees" (chỉ người) làm chủ ngữ cho động từ "wish" → chọn "who".'
+      },
+      {
+        id: 'p5_rc8', topic: 'relative_clauses', num: 146, difficulty: 'Nâng cao',
+        text: 'The contract to ------- both legal teams agreed last week will take effect on January 1.',
+        options: ['that', 'which', 'what', 'who'],
+        answer: 1,
+        clue: 'to ------- (sau giới từ!)',
+        viTrans: 'Hợp đồng mà cả hai đội pháp lý đã đồng ý tuần trước sẽ có hiệu lực từ ngày 1/1.',
+        explanation: 'Sau giới từ ("to") thay cho danh từ chỉ vật ("The contract") luôn dùng "which" (KHÔNG dùng "that" sau giới từ).'
+      },
+      {
+        id: 'p5_rc9', topic: 'relative_clauses', num: 147, difficulty: 'Trung bình',
+        text: 'The policy applies to ------- employees whose commute exceeds thirty kilometers.',
+        options: ['them', 'those', 'who', 'which'],
+        answer: 1,
+        clue: '------- employees whose...',
+        viTrans: 'Chính sách áp dụng cho những nhân viên có quãng đường đi làm vượt quá 30 km.',
+        explanation: '"those + N số nhiều" (những ... mà) thường đi kèm mệnh đề quan hệ xác định ở phía sau → chọn "those".'
+      },
+      {
+        id: 'p5_rc10', topic: 'relative_clauses', num: 148, difficulty: 'Nâng cao',
+        text: 'Mr. Dao shared a useful checklist ------- helps new writers avoid common grammar traps.',
+        options: ['what', 'whose', 'which', 'whom'],
+        answer: 2,
+        clue: 'a useful checklist ------- helps',
+        viTrans: 'Anh Đào đã chia sẻ một danh sách kiểm tra hữu ích giúp người viết mới tránh các bẫy ngữ pháp thường gặp.',
+        explanation: 'Thay cho danh từ chỉ vật ("a useful checklist") làm chủ ngữ cho động từ "helps" → chọn "which".'
+      },
+      {
+        id: 'p5_9', topic: 'conjunctions_preps', num: 109, difficulty: 'Cơ bản',
+        text: '------- the minor supply chain delay, every customer received their holiday order on time.',
+        options: ['Although', 'Even though', 'Despite', 'Because'],
+        answer: 2,
+        clue: '------- the minor supply chain delay, (Cụm danh từ)',
+        viTrans: 'Mặc dù có sự chậm trễ nhỏ trong chuỗi cung ứng, mọi khách hàng đều nhận đơn hàng dịp lễ đúng hạn.',
+        explanation: 'Phía sau chỗ trống là cụm danh từ "the minor supply chain delay" (không có động từ chia thì) và nghĩa hai vế tương phản → chọn giới từ "Despite".'
+      },
+      {
+        id: 'p5_10', topic: 'conjunctions_preps', num: 110, difficulty: 'Trung bình',
+        text: 'Please remain seated ------- the safety briefing is in progress.',
+        options: ['during', 'while', 'throughout', 'because of'],
+        answer: 1,
+        clue: '------- the safety briefing is in progress (Mệnh đề S+V)',
+        viTrans: 'Vui lòng giữ nguyên vị trí ngồi trong khi buổi hướng dẫn an toàn đang diễn ra.',
+        explanation: 'Sau chỗ trống là một mệnh đề đầy đủ "the safety briefing is in progress" nên cần liên từ → chọn "while". (A/C/D) đều là giới từ chỉ đi với cụm danh từ.'
+      },
+      {
+        id: 'p5_cp3', topic: 'conjunctions_preps', num: 149, difficulty: 'Cơ bản',
+        text: '------- a brief power outage in the morning, the workshop ran completely on schedule.',
+        options: ['Although', 'Because', 'Except for', 'While'],
+        answer: 2,
+        clue: '------- a brief power outage (cụm N)',
+        viTrans: 'Ngoại trừ một lần mất điện ngắn buổi sáng, hội thảo vẫn diễn ra hoàn toàn đúng lịch.',
+        explanation: 'Theo sau chỗ trống là cụm danh từ "a brief power outage" nên cần giới từ. "Except for" (ngoại trừ) là đáp án hợp nghĩa và ngữ pháp nhất.'
+      },
+      {
+        id: 'p5_cp4', topic: 'conjunctions_preps', num: 150, difficulty: 'Trung bình',
+        text: 'The warehouse stayed open late ------- local couriers could pick up all urgent parcels.',
+        options: ['in order to', 'due to', 'so that', 'despite'],
+        answer: 2,
+        clue: '------- local couriers could pick up (S + V)',
+        viTrans: 'Nhà kho mở cửa muộn để các bên giao hàng địa phương có thể lấy hết các kiện hàng khẩn.',
+        explanation: 'Sau chỗ trống là mệnh đề S + V ("local couriers could pick up") diễn tả mục đích → chọn liên từ "so that".'
+      },
+      {
+        id: 'p5_cp5', topic: 'conjunctions_preps', num: 151, difficulty: 'Cơ bản',
+        text: 'The flight to Ho Chi Minh City was canceled ------- severe thunderstorms.',
+        options: ['because', 'because of', 'although', 'since'],
+        answer: 1,
+        clue: '------- severe thunderstorms (cụm N)',
+        viTrans: 'Chuyến bay tới TP.HCM bị hủy do giông bão nghiêm trọng.',
+        explanation: 'Sau chỗ trống là cụm danh từ "severe thunderstorms" (không có động từ chia thì) → dùng giới từ chỉ nguyên nhân "because of".'
+      },
+      {
+        id: 'p5_cp6', topic: 'conjunctions_preps', num: 152, difficulty: 'Trung bình',
+        text: 'Sales volume grew steadily; -------, net profit dipped slightly due to higher ad costs.',
+        options: ['however', 'because', 'despite', 'while'],
+        answer: 0,
+        clue: '; -------, (giữa dấu ; và dấu ,)',
+        viTrans: 'Sản lượng bán tăng ổn định; tuy nhiên, lợi nhuận ròng giảm nhẹ do chi phí quảng cáo tăng.',
+        explanation: 'Đứng giữa dấu chấm phẩy (;) và dấu phẩy (,) nối hai mệnh đề tương phản → dùng trạng từ liên kết "however".'
+      },
+      {
+        id: 'p5_cp7', topic: 'conjunctions_preps', num: 153, difficulty: 'Nâng cao',
+        text: '------- payment clears before 4:00 P.M., your order will ship out the same business day.',
+        options: ['Provided that', 'Despite', 'During', 'Whereas'],
+        answer: 0,
+        clue: '------- payment clears (điều kiện)',
+        viTrans: 'Miễn là thanh toán hoàn tất trước 4:00 chiều, đơn hàng sẽ được gửi đi trong cùng ngày làm việc.',
+        explanation: '"Provided that" (= as long as / if) là liên từ điều kiện đi với mệnh đề S+V → chọn "Provided that".'
+      },
+      {
+        id: 'p5_cp8', topic: 'conjunctions_preps', num: 154, difficulty: 'Cơ bản',
+        text: 'The conference room is available for booking ------- the entire month of March.',
+        options: ['while', 'throughout', 'although', 'unless'],
+        answer: 1,
+        clue: '------- the entire month of March',
+        viTrans: 'Phòng họp có sẵn để đặt trong suốt cả tháng Ba.',
+        explanation: 'Đi với cụm danh từ chỉ khoảng thời gian "the entire month of March" → chọn giới từ "throughout" (trong suốt).'
+      },
+      {
+        id: 'p5_cp9', topic: 'conjunctions_preps', num: 155, difficulty: 'Trung bình',
+        text: 'The new software is not only faster ------- much easier for beginners to navigate.',
+        options: ['and', 'or', 'but also', 'so'],
+        answer: 2,
+        clue: 'not only ... -------',
+        viTrans: 'Phần mềm mới không chỉ nhanh hơn mà còn dễ sử dụng hơn nhiều cho người mới bắt đầu.',
+        explanation: 'Cặp liên từ tương quan cố định: "not only A but also B" (không những A mà còn B).'
+      },
+      {
+        id: 'p5_cp10', topic: 'conjunctions_preps', num: 156, difficulty: 'Trung bình',
+        text: 'All interns must complete the online ethics module ------- starting client work.',
+        options: ['before', 'until', 'during', 'despite'],
+        answer: 0,
+        clue: '------- starting client work (V-ing)',
+        viTrans: 'Mọi thực tập sinh phải hoàn thành học phần đạo đức trực tuyến trước khi bắt đầu làm việc với khách hàng.',
+        explanation: '"before + V-ing" (trước khi làm gì) phù hợp cả ngữ pháp lẫn ngữ cảnh trình tự công việc.'
+      },
+      {
+        id: 'p5_11', topic: 'subject_verb', num: 111, difficulty: 'Trung bình',
+        text: 'A number of regional managers ------- scheduled to attend the leadership summit in Singapore next week.',
+        options: ['is', 'are', 'was', 'has been'],
+        answer: 1,
+        clue: 'A number of regional managers ... next week',
+        viTrans: 'Một số quản lý khu vực dự kiến sẽ tham dự hội nghị thượng đỉnh lãnh đạo tại Singapore vào tuần tới.',
+        explanation: '"A number of + danh từ số nhiều" (một số...) luôn đi với động từ số nhiều. Kết hợp "next week" → chọn "are". (Lưu ý: "The number of" mới dùng số ít).'
+      },
+      {
+        id: 'p5_12', topic: 'subject_verb', num: 112, difficulty: 'Cơ bản',
+        text: 'The updated handbook, along with several training videos, ------- available on the employee portal.',
+        options: ['are', 'is', 'were', 'have been'],
+        answer: 1,
+        clue: 'The updated handbook, along with ...,',
+        viTrans: 'Sổ tay cập nhật, cùng với một số video đào tạo, hiện đã có trên cổng thông tin nhân viên.',
+        explanation: 'Cụm "along with several training videos" chỉ là thông tin bổ sung. Chủ ngữ chính là "The updated handbook" (số ít) → chia động từ "is".'
+      },
+      {
+        id: 'p5_sv3', topic: 'subject_verb', num: 157, difficulty: 'Cơ bản',
+        text: 'One of the senior accountants ------- on annual leave until next Wednesday.',
+        options: ['is', 'are', 'were', 'have been'],
+        answer: 0,
+        clue: 'One of + N nhiều → V ít',
+        viTrans: 'Một trong các kế toán trưởng đang nghỉ phép năm cho đến thứ Tư tới.',
+        explanation: 'Cấu trúc "One of the + N số nhiều" luôn có chủ ngữ chính là "One" (số ít) → chia động từ "is".'
+      },
+      {
+        id: 'p5_sv4', topic: 'subject_verb', num: 158, difficulty: 'Trung bình',
+        text: 'The total cost of raw materials ------- risen noticeably over the past two quarters.',
+        options: ['have', 'has', 'are', 'were'],
+        answer: 1,
+        clue: 'The total cost of materials → V ít',
+        viTrans: 'Tổng chi phí nguyên liệu thô đã tăng rõ rệt trong hai quý vừa qua.',
+        explanation: 'Gạch bỏ cụm giới từ "of raw materials", chủ ngữ chính là "The total cost" (số ít) → chọn "has".'
+      },
+      {
+        id: 'p5_sv5', topic: 'subject_verb', num: 159, difficulty: 'Trung bình',
+        text: 'Either the printer or the network cables ------- to be replaced before the audit.',
+        options: ['needs', 'need', 'is needing', 'was needing'],
+        answer: 1,
+        clue: 'Either A or B (cables gần V nhất)',
+        viTrans: 'Hoặc máy in hoặc các dây cáp mạng cần được thay thế trước kỳ kiểm toán.',
+        explanation: 'Với "Either A or B", động từ chia theo chủ ngữ đứng GẦN ĐỘNG TỪ nhất ("network cables" — số nhiều) → "need".'
+      },
+      {
+        id: 'p5_sv6', topic: 'subject_verb', num: 160, difficulty: 'Nâng cao',
+        text: 'The number of applicants for the remote role ------- exceeded our expectations.',
+        options: ['have', 'has', 'are', 'were'],
+        answer: 1,
+        clue: 'The number of + N nhiều → V ít',
+        viTrans: 'Số lượng ứng viên cho vị trí làm việc từ xa đã vượt ngoài kỳ vọng của chúng tôi.',
+        explanation: 'Phân biệt rõ: "The number of + N nhiều" (con số, số lượng) chia động từ SỐ ÍT → "has". (Còn "A number of" mới dùng số nhiều).'
+      },
+      {
+        id: 'p5_sv7', topic: 'subject_verb', num: 161, difficulty: 'Cơ bản',
+        text: 'Managing multiple social media accounts ------- careful planning and daily tracking.',
+        options: ['require', 'requires', 'are requiring', 'have required'],
+        answer: 1,
+        clue: 'V-ing đầu câu làm chủ ngữ → V ít',
+        viTrans: 'Việc quản lý nhiều tài khoản mạng xã hội đòi hỏi lập kế hoạch kỹ và theo dõi hàng ngày.',
+        explanation: 'Danh động từ (V-ing) đứng đầu làm chủ ngữ luôn được xem là ngôi thứ 3 SỐ ÍT → "requires".'
+      },
+      {
+        id: 'p5_sv8', topic: 'subject_verb', num: 162, difficulty: 'Trung bình',
+        text: 'Every employee in the customer service division ------- scheduled for a refresher course.',
+        options: ['are', 'is', 'were', 'have been'],
+        answer: 1,
+        clue: 'Every + N ít → V ít',
+        viTrans: 'Mọi nhân viên trong bộ phận chăm sóc khách hàng đều được lên lịch học khóa bồi dưỡng.',
+        explanation: '"Each / Every + danh từ số ít" luôn đi với động từ SỐ ÍT → "is".'
+      },
+      {
+        id: 'p5_sv9', topic: 'subject_verb', num: 163, difficulty: 'Nâng cao',
+        text: 'Both the marketing brief and the final budget sheet ------- attached to this e-mail.',
+        options: ['is', 'are', 'was', 'has been'],
+        answer: 1,
+        clue: 'Both A and B → V nhiều',
+        viTrans: 'Cả bản tóm tắt marketing lẫn bảng ngân sách cuối cùng đều được đính kèm trong email này.',
+        explanation: 'Cấu trúc "Both A and B" luôn tạo thành chủ ngữ SỐ NHIỀU → chia động từ "are".'
+      },
+      {
+        id: 'p5_sv10', topic: 'subject_verb', num: 164, difficulty: 'Trung bình',
+        text: 'Neither the regional director nor her assistants ------- able to attend Friday’s dinner.',
+        options: ['is', 'are', 'was', 'has been'],
+        answer: 1,
+        clue: 'Neither A nor B (assistants gần V)',
+        viTrans: 'Cả giám đốc khu vực lẫn các trợ lý của bà ấy đều không thể dự bữa tối thứ Sáu.',
+        explanation: 'Với "Neither A nor B", chia động từ theo chủ ngữ đứng gần nhất ("her assistants" — số nhiều) → "are".'
+      },
+      {
+        id: 'p5_13', topic: 'pronouns', num: 113, difficulty: 'Cơ bản',
+        text: 'Our design agency finished redesigning the landing page ahead of schedule and sent ------- directly to the client.',
+        options: ['it', 'its', 'itself', 'they'],
+        answer: 0,
+        clue: 'sent ------- directly to the client',
+        viTrans: 'Công ty thiết kế của chúng tôi đã hoàn thành thiết kế lại trang đích sớm hơn kế hoạch và gửi nó trực tiếp cho khách hàng.',
+        explanation: 'Sau động từ "sent" cần một tân ngữ chỉ "the landing page" (số ít) → chọn đại từ tân ngữ "it".'
+      },
+      {
+        id: 'p5_14', topic: 'pronouns', num: 114, difficulty: 'Nâng cao',
+        text: 'We have shipped the first batch of laptops; the ------- units will leave the factory on Friday.',
+        options: ['another', 'others', 'other', 'the others'],
+        answer: 2,
+        clue: 'the ------- units',
+        viTrans: 'Chúng tôi đã giao lô máy tính xách tay đầu tiên; những chiếc còn lại sẽ rời nhà máy vào thứ Sáu.',
+        explanation: 'Phía sau có danh từ số nhiều "units" và phía trước đã có "the" → chỉ có "other" đi được trong cấu trúc "the other + N số nhiều" (những cái còn lại).'
+      },
+      {
+        id: 'p5_pr3', topic: 'pronouns', num: 165, difficulty: 'Cơ bản',
+        text: 'All sales representatives must submit ------- monthly mileage logs by Friday noon.',
+        options: ['they', 'them', 'their', 'theirs'],
+        answer: 2,
+        clue: '------- monthly mileage logs (N)',
+        viTrans: 'Tất cả đại diện kinh doanh phải nộp nhật ký đi lại hàng tháng trước trưa thứ Sáu.',
+        explanation: 'Trước cụm danh từ "monthly mileage logs" cần tính từ sở hữu → "their".'
+      },
+      {
+        id: 'p5_pr4', topic: 'pronouns', num: 166, difficulty: 'Trung bình',
+        text: 'This visitor badge belongs to our department; ------- is kept at the second-floor desk.',
+        options: ['they', 'them', 'their', 'theirs'],
+        answer: 3,
+        clue: '; ------- is kept (đứng độc lập)',
+        viTrans: 'Thẻ khách này thuộc phòng chúng tôi; thẻ của họ được giữ ở quầy tầng hai.',
+        explanation: 'Chỗ trống đứng độc lập làm chủ ngữ (thay cho "their badge") nên cần đại từ sở hữu → "theirs".'
+      },
+      {
+        id: 'p5_pr5', topic: 'pronouns', num: 167, difficulty: 'Trung bình',
+        text: 'The CEO ------- welcomed the international partners at the lobby this morning.',
+        options: ['she', 'her', 'hers', 'herself'],
+        answer: 3,
+        clue: 'The CEO ------- welcomed',
+        viTrans: 'Chính nữ CEO đã đích thân chào đón các đối tác quốc tế tại sảnh sáng nay.',
+        explanation: 'Đại từ phản thân "herself" dùng ngay sau chủ ngữ để nhấn mạnh đích thân người đó thực hiện hành động.'
+      },
+      {
+        id: 'p5_pr6', topic: 'pronouns', num: 168, difficulty: 'Cơ bản',
+        text: 'The airline apologized to ------- passengers for the unexpected weather delay.',
+        options: ['it', 'its', 'itself', 'it’s'],
+        answer: 1,
+        clue: 'to ------- passengers',
+        viTrans: 'Hãng hàng không đã xin lỗi hành khách của mình vì sự chậm trễ bất ngờ do thời tiết.',
+        explanation: 'Trước danh từ "passengers" cần tính từ sở hữu của "the airline" → "its". (Tránh bẫy "it’s" = it is).'
+      },
+      {
+        id: 'p5_pr7', topic: 'pronouns', num: 169, difficulty: 'Nâng cao',
+        text: 'If this projector is still busy, we can reserve ------- conference room on the fifth floor.',
+        options: ['another', 'other', 'others', 'the others'],
+        answer: 0,
+        clue: '------- conference room (N ít)',
+        viTrans: 'Nếu máy chiếu này vẫn bận, chúng ta có thể đặt một phòng họp khác ở tầng năm.',
+        explanation: 'Trước danh từ đếm được số ít "conference room" → dùng "another" (một cái khác).'
+      },
+      {
+        id: 'p5_pr8', topic: 'pronouns', num: 170, difficulty: 'Trung bình',
+        text: 'New trainees are encouraged to complete the orientation checklist by -------.',
+        options: ['they', 'them', 'their', 'themselves'],
+        answer: 3,
+        clue: 'by ------- (= tự mình làm)',
+        viTrans: 'Các thực tập sinh mới được khuyến khích tự mình hoàn thành danh sách hội nhập.',
+        explanation: 'Cụm cố định "by + đại từ phản thân" mang nghĩa "tự mình làm" → "by themselves".'
+      },
+      {
+        id: 'p5_pr9', topic: 'pronouns', num: 171, difficulty: 'Nâng cao',
+        text: 'Some clients requested printed catalogs, while ------- preferred a downloadable PDF link.',
+        options: ['other', 'another', 'others', 'the other'],
+        answer: 2,
+        clue: 'Some ..., while ------- preferred',
+        viTrans: 'Một số khách hàng yêu cầu catalog bản in, trong khi những người khác thích đường link PDF.',
+        explanation: 'Đứng một mình thay cho "other clients" (đối chiếu với "Some clients") → dùng "others".'
+      },
+      {
+        id: 'p5_pr10', topic: 'pronouns', num: 172, difficulty: 'Cơ bản',
+        text: 'Please forward the updated shipping invoice directly to ------- before noon.',
+        options: ['we', 'us', 'our', 'ours'],
+        answer: 1,
+        clue: 'directly to ------- (sau giới từ)',
+        viTrans: 'Vui lòng chuyển tiếp hóa đơn vận chuyển đã cập nhật trực tiếp cho chúng tôi trước buổi trưa.',
+        explanation: 'Sau giới từ "to" cần một đại từ tân ngữ → chọn "us".'
+      },
+      {
+        id: 'p5_15', topic: 'conditionals', num: 115, difficulty: 'Nâng cao',
+        text: '------- you experience any technical difficulties with the mobile app, please reach out to our help desk.',
+        options: ['Should', 'Would', 'Had', 'Unless'],
+        answer: 0,
+        clue: '------- you experience ..., please reach out',
+        viTrans: 'Nếu bạn gặp bất kỳ sự cố kỹ thuật nào với ứng dụng di động, vui lòng liên hệ bộ phận hỗ trợ của chúng tôi.',
+        explanation: 'Đây là đảo ngữ câu điều kiện loại 1: "Should + S + V0, please + V0" (tương đương "If you should experience...").'
+      },
+      {
+        id: 'p5_16', topic: 'conditionals', num: 116, difficulty: 'Nâng cao',
+        text: 'The operations director requested that every department head ------- the Q3 staffing plan by Friday.',
+        options: ['submits', 'submitted', 'submit', 'submitting'],
+        answer: 2,
+        clue: 'requested that every department head -------',
+        viTrans: 'Giám đốc vận hành yêu cầu mọi trưởng bộ phận nộp kế hoạch nhân sự quý 3 trước thứ Sáu.',
+        explanation: 'Thể giả định (Subjunctive): "request/recommend/suggest/insist + that + S + (should) + V0". Dù chủ ngữ số ít "every department head", động từ vẫn giữ nguyên mẫu "submit".'
+      },
+      {
+        id: 'p5_cd3', topic: 'conditionals', num: 173, difficulty: 'Nâng cao',
+        text: '------- the vendor notified us earlier, we could have avoided the two-day shipping delay.',
+        options: ['Should', 'Were', 'Had', 'If'],
+        answer: 2,
+        clue: '------- S + V3, could have V3',
+        viTrans: 'Nếu nhà cung cấp thông báo sớm hơn, chúng tôi đã có thể tránh được việc giao hàng trễ hai ngày.',
+        explanation: 'Đảo ngữ câu điều kiện loại 3: "Had + S + V3/ed, S + would/could have + V3/ed".'
+      },
+      {
+        id: 'p5_cd4', topic: 'conditionals', num: 174, difficulty: 'Trung bình',
+        text: 'It is essential that every intern ------- present for Monday’s workplace safety briefing.',
+        options: ['is', 'are', 'be', 'was'],
+        answer: 2,
+        clue: 'It is essential that + S + V0',
+        viTrans: 'Điều bắt buộc là mọi thực tập sinh phải có mặt tại buổi hướng dẫn an toàn lao động thứ Hai.',
+        explanation: 'Thể giả định (Subjunctive): "It is essential/important/necessary + that + S + (should) + V0" → dùng nguyên mẫu "be".'
+      },
+      {
+        id: 'p5_cd5', topic: 'conditionals', num: 175, difficulty: 'Nâng cao',
+        text: '------- the renovation budget approved today, construction would begin next Monday.',
+        options: ['Should', 'Were', 'Had', 'Unless'],
+        answer: 1,
+        clue: '------- S + V3, would begin',
+        viTrans: 'Nếu ngân sách cải tạo được duyệt hôm nay, việc thi công sẽ bắt đầu vào thứ Hai tới.',
+        explanation: 'Đảo ngữ câu điều kiện loại 2: "Were + S + ..., S + would + V0".'
+      },
+      {
+        id: 'p5_cd6', topic: 'conditionals', num: 176, difficulty: 'Cơ bản',
+        text: 'We cannot finalize the vendor agreement ------- the legal team approves the payment terms.',
+        options: ['if', 'unless', 'should', 'had'],
+        answer: 1,
+        clue: 'cannot finalize ------- legal approves',
+        viTrans: 'Chúng tôi không thể chốt thỏa thuận nhà cung cấp trừ khi đội pháp lý duyệt điều khoản thanh toán.',
+        explanation: '"unless" = "if ... not" (trừ khi / nếu không), khớp nghĩa phủ định với vế "cannot finalize".'
+      },
+      {
+        id: 'p5_cd7', topic: 'conditionals', num: 177, difficulty: 'Trung bình',
+        text: 'The consultant recommended that our team ------- a simpler checkout form on mobile.',
+        options: ['uses', 'used', 'use', 'using'],
+        answer: 2,
+        clue: 'recommended that our team -------',
+        viTrans: 'Chuyên gia tư vấn đề nghị đội của chúng tôi dùng biểu mẫu thanh toán đơn giản hơn trên điện thoại.',
+        explanation: 'Sau "recommend/suggest/insist/request + that + S", động từ luôn giữ nguyên mẫu không chia (V0) → "use".'
+      },
+      {
+        id: 'p5_cd8', topic: 'conditionals', num: 178, difficulty: 'Cơ bản',
+        text: 'If you ------- your order before 2:00 P.M., our courier will deliver it the next day.',
+        options: ['place', 'placed', 'would place', 'had placed'],
+        answer: 0,
+        clue: 'If you -------, will deliver',
+        viTrans: 'Nếu bạn đặt hàng trước 2:00 chiều, bên giao hàng sẽ giao vào ngày hôm sau.',
+        explanation: 'Câu điều kiện loại 1 diễn tả khả năng thực tế ở hiện tại/tương lai: "If + S + V(HTĐ), S + will + V0" → "place".'
+      },
+      {
+        id: 'p5_cd9', topic: 'conditionals', num: 179, difficulty: 'Nâng cao',
+        text: '------- you need further assistance with your invoice, please call our billing hotline.',
+        options: ['Had', 'Were', 'Should', 'Unless'],
+        answer: 2,
+        clue: '------- you need ..., please call',
+        viTrans: 'Nếu bạn cần hỗ trợ thêm về hóa đơn, vui lòng gọi đường dây nóng thanh toán của chúng tôi.',
+        explanation: 'Đảo ngữ câu điều kiện loại 1: "Should + S + V0, please + V0" (lịch sự, cực kỳ phổ biến trong email TOEIC).'
+      },
+      {
+        id: 'p5_cd10', topic: 'conditionals', num: 180, difficulty: 'Trung bình',
+        text: 'If our team had noticed the typo earlier, we ------- the brochure before printing.',
+        options: ['correct', 'corrected', 'will correct', 'would have corrected'],
+        answer: 3,
+        clue: 'If ... had noticed (V3)',
+        viTrans: 'Nếu đội của chúng tôi nhận ra lỗi đánh máy sớm hơn, chúng tôi đã sửa tờ rơi trước khi in rồi.',
+        explanation: 'Câu điều kiện loại 3 (giả định trái thực tế quá khứ): "If + S + had + V3, S + would have + V3" → "would have corrected".'
+      }
+    ];
+
+
+    // =========================================================================
+    // 2B. AI-STYLE QUESTION GENERATOR FOR PART 5 (PER TOPIC)
+    // =========================================================================
+    const PART5_AI_RESERVE = {
+      word_forms: [
+        {
+          text: 'The operations manager spoke ------- about the benefits of migrating to cloud storage.',
+          options: ['persuade', 'persuasive', 'persuasively', 'persuasion'],
+          answer: 2, clue: 'spoke ------- about', source: 'ETS 2026 style',
+          viTrans: 'Giám đốc vận hành đã nói một cách thuyết phục về lợi ích của việc chuyển sang lưu trữ đám mây.',
+          explanation: 'Sau động từ thường "spoke" và trước giới từ "about" cần một trạng từ bổ nghĩa cho hành động nói → chọn "persuasively".'
+        },
+        {
+          text: 'Before making a ------- commitment, please review the vendor’s cancellation policy.',
+          options: ['finance', 'financial', 'financially', 'finances'],
+          answer: 1, clue: 'a ------- commitment', source: 'Zenlish/ETS style',
+          viTrans: 'Trước khi đưa ra cam kết tài chính, vui lòng xem lại chính sách hủy của nhà cung cấp.',
+          explanation: 'Giữa mạo từ "a" và danh từ "commitment" cần tính từ bổ nghĩa → chọn "financial".'
+        }
+      ],
+      verb_tenses: [
+        {
+          text: 'Our logistics partner ------- over 1,200 parcels to northern provinces so far this week.',
+          options: ['delivers', 'delivered', 'has delivered', 'will deliver'],
+          answer: 2, clue: 'so far this week', source: 'ETS 2026 style',
+          viTrans: 'Đối tác vận chuyển đã giao hơn 1.200 kiện hàng tới các tỉnh phía Bắc tính đến thời điểm này trong tuần.',
+          explanation: '"so far" (cho đến nay) là dấu hiệu chuẩn của thì Hiện tại hoàn thành → chọn "has delivered".'
+        },
+        {
+          text: 'While the technician ------- the conference projector, please review the printed agenda.',
+          options: ['repairs', 'repaired', 'is repairing', 'had repaired'],
+          answer: 2, clue: 'While ..., please review', source: 'Study4/ETS style',
+          viTrans: 'Trong lúc kỹ thuật viên đang sửa máy chiếu phòng họp, vui lòng xem qua chương trình bản in.',
+          explanation: 'Hành động đang diễn ra song song ở hiện tại ("While..., please...") → dùng Hiện tại tiếp diễn "is repairing".'
+        }
+      ],
+      passive_voice: [
+        {
+          text: 'All expense receipts must ------- within five business days after returning from a trip.',
+          options: ['submit', 'be submitted', 'submitting', 'submitted'],
+          answer: 1, clue: 'must ------- within five days', source: 'ETS 2026 style',
+          viTrans: 'Tất cả hóa đơn chi phí phải được nộp trong vòng 5 ngày làm việc sau chuyến công tác.',
+          explanation: 'Chủ ngữ là vật ("All expense receipts") không có tân ngữ theo sau → bị động với động từ khuyết thiếu: "must be submitted".'
+        },
+        {
+          text: 'The ------- agenda has been posted on the team workspace for everyone to check.',
+          options: ['finalize', 'finalizing', 'finalized', 'finalizes'],
+          answer: 2, clue: 'The ------- agenda', source: 'Zenlish/ETS style',
+          viTrans: 'Chương trình họp đã được chốt cuối cùng đã đăng lên không gian làm việc nhóm.',
+          explanation: 'Chương trình "được chốt" mang nghĩa bị động → dùng quá khứ phân từ "finalized" làm tính từ.'
+        }
+      ],
+      relative_clauses: [
+        {
+          text: 'The consultant ------- we hired last quarter helped lower our cost per lead by 22 percent.',
+          options: ['whose', 'which', 'whom', 'what'],
+          answer: 2, clue: 'consultant ------- we hired', source: 'ETS 2026 style',
+          viTrans: 'Chuyên gia tư vấn mà chúng tôi thuê quý trước đã giúp giảm 22% chi phí mỗi khách tiềm năng.',
+          explanation: 'Trước là danh từ chỉ người ("consultant"), sau là S+V ("we hired") thiếu tân ngữ → chọn "whom".'
+        },
+        {
+          text: 'Documents ------- confidential client records must be stored in locked cabinets.',
+          options: ['contain', 'containing', 'contained', 'are contained'],
+          answer: 1, clue: 'Documents ------- confidential records', source: 'Study4/ETS style',
+          viTrans: 'Tài liệu chứa hồ sơ bảo mật của khách hàng phải được cất trong tủ có khóa.',
+          explanation: 'Câu đã có động từ chính "must be stored". Rút gọn mệnh đề quan hệ chủ động ("which contain") → "containing".'
+        }
+      ],
+      conjunctions_preps: [
+        {
+          text: '------- the high advertising budget, the webinar generated fewer leads than expected.',
+          options: ['Although', 'Despite', 'Because', 'Since'],
+          answer: 1, clue: '------- the high budget (cụm N)', source: 'ETS 2026 style',
+          viTrans: 'Mặc dù ngân sách quảng cáo cao, buổi hội thảo tạo ra ít khách tiềm năng hơn dự kiến.',
+          explanation: 'Sau chỗ trống là cụm danh từ "the high advertising budget" và nghĩa tương phản → chọn giới từ "Despite".'
+        },
+        {
+          text: 'Please double-check the invoice totals ------- sending the payment request to finance.',
+          options: ['prior to', 'because', 'although', 'unless'],
+          answer: 0, clue: '------- sending (V-ing)', source: 'Zenlish/ETS style',
+          viTrans: 'Vui lòng kiểm tra lại tổng hóa đơn trước khi gửi yêu cầu thanh toán sang phòng tài chính.',
+          explanation: '"prior to + V-ing / N" (= before) là cụm giới từ cực kỳ hay gặp trong TOEIC Part 5.'
+        }
+      ],
+      subject_verb: [
+        {
+          text: 'A list of recommended hotels near the convention center ------- available upon request.',
+          options: ['are', 'is', 'were', 'have been'],
+          answer: 1, clue: 'A list of hotels → V ít', source: 'ETS 2026 style',
+          viTrans: 'Danh sách các khách sạn gợi ý gần trung tâm hội nghị có sẵn khi yêu cầu.',
+          explanation: 'Gạch bỏ cụm "of recommended hotels...", chủ ngữ chính là "A list" (số ít) → chọn "is".'
+        },
+        {
+          text: 'Several updates to the mobile application ------- scheduled for release next Monday.',
+          options: ['is', 'are', 'was', 'has been'],
+          answer: 1, clue: 'Several updates → V nhiều', source: 'Study4/ETS style',
+          viTrans: 'Một vài bản cập nhật cho ứng dụng di động được lên lịch phát hành thứ Hai tới.',
+          explanation: 'Chủ ngữ chính là "Several updates" (số nhiều) → chia động từ "are".'
+        }
+      ],
+      pronouns: [
+        {
+          text: 'Ms. Hanh organized the entire client summit ------- without hiring an external agency.',
+          options: ['she', 'her', 'hers', 'herself'],
+          answer: 3, clue: 'organized ... ------- without hiring', source: 'ETS 2026 style',
+          viTrans: 'Cô Hạnh đã tự mình tổ chức toàn bộ hội nghị khách hàng mà không cần thuê đơn vị bên ngoài.',
+          explanation: 'Đại từ phản thân "herself" dùng để nhấn mạnh chủ ngữ tự thực hiện hành động.'
+        },
+        {
+          text: 'We reviewed two vendor proposals yesterday and decided to accept ------- with lower fees.',
+          options: ['the one', 'other', 'another', 'others'],
+          answer: 0, clue: 'accept ------- with lower fees', source: 'Zenlish/ETS style',
+          viTrans: 'Chúng tôi xem xét hai đề xuất hôm qua và quyết định chọn cái có mức phí thấp hơn.',
+          explanation: '"the one" thay cho danh từ số ít đã xác định ("proposal") đi kèm cụm mô tả phía sau.'
+        }
+      ],
+      conditionals: [
+        {
+          text: '------- any shipping items arrive damaged, please attach photos to your claim e-mail.',
+          options: ['Should', 'Were', 'Had', 'Unless'],
+          answer: 0, clue: '------- items arrive ..., please attach', source: 'ETS 2026 style',
+          viTrans: 'Nếu bất kỳ kiện hàng nào bị hư hỏng khi giao tới, vui lòng đính kèm ảnh trong email khiếu nại.',
+          explanation: 'Đảo ngữ câu điều kiện loại 1: "Should + S + V0, please + V0".'
+        },
+        {
+          text: 'The legal advisor insisted that the supplier ------- the defective batch immediately.',
+          options: ['replaces', 'replaced', 'replace', 'replacing'],
+          answer: 2, clue: 'insisted that the supplier -------', source: 'Study4/ETS style',
+          viTrans: 'Cố vấn pháp lý yêu cầu nhà cung cấp thay thế lô hàng lỗi ngay lập tức.',
+          explanation: 'Thể giả định (Subjunctive): "insist that + S + V0" → giữ nguyên mẫu "replace".'
+        }
+      ]
+    };
+
+    const AI_TEMPLATES = {
+      word_forms: [
+        () => {
+          const pairs = [
+            { adj: 'accurate', n: 'accuracy', adv: 'accurately', v: 'accurize', ctx: 'forecast of Q4 revenue', vi: 'dự báo doanh thu quý 4', key: 'an ------- forecast' },
+            { adj: 'productive', n: 'production', adv: 'productively', v: 'produce', ctx: 'meeting with regional directors', vi: 'cuộc họp với các giám đốc khu vực', key: 'a ------- meeting' },
+            { adj: 'reliable', n: 'reliability', adv: 'reliably', v: 'rely', ctx: 'supplier for office equipment', vi: 'nhà cung cấp thiết bị văn phòng', key: 'a ------- supplier' },
+            { adj: 'competitive', n: 'competition', adv: 'competitively', v: 'compete', ctx: 'pricing strategy for new leads', vi: 'chiến lược giá cho khách mới', key: 'a ------- pricing' }
+          ];
+          const p = pairs[Math.floor(Math.random() * pairs.length)];
+          return {
+            text: `Our team developed a ------- ${p.ctx} to strengthen overall performance.`,
+            options: [p.n, p.adj, p.adv, p.v],
+            answer: 1, clue: p.key, source: 'AI • Đề mới TOEIC',
+            viTrans: `Đội của chúng tôi đã xây dựng một ${p.vi} để nâng cao hiệu suất chung.`,
+            explanation: `Giữa mạo từ "a" và cụm danh từ cần một TÍNH TỪ bổ nghĩa → chọn "${p.adj}".`
+          };
+        },
+        () => {
+          const pairs = [
+            { adv: 'promptly', adj: 'prompt', n: 'promptness', v: 'prompts', verb: 'responded to the client inquiry' },
+            { adv: 'carefully', adj: 'careful', n: 'carefulness', v: 'care', verb: 'reviewed the revised contract' },
+            { adv: 'smoothly', adj: 'smooth', n: 'smoothness', v: 'smooth', verb: 'completed the software migration' },
+            { adv: 'efficiently', adj: 'efficient', n: 'efficiency', v: 'efficientize', verb: 'allocated the marketing budget' }
+          ];
+          const p = pairs[Math.floor(Math.random() * pairs.length)];
+          return {
+            text: `The project coordinator ------- ${p.verb} before the afternoon deadline.`,
+            options: [p.adj, p.n, p.adv, p.v],
+            answer: 2, clue: `coordinator ------- ${p.verb.split(' ')[0]}`, source: 'AI • Đề mới TOEIC',
+            viTrans: `Điều phối viên dự án đã thực hiện công việc một cách ${p.adv === 'promptly' ? 'nhanh chóng' : p.adv === 'carefully' ? 'cẩn thận' : p.adv === 'smoothly' ? 'trơn tru' : 'hiệu quả'} trước hạn buổi chiều.`,
+            explanation: `Vị trí đứng trước động từ thường "${p.verb.split(' ')[0]}" cần TRẠNG TỪ để bổ nghĩa → chọn "${p.adv}".`
+          };
+        }
+      ],
+      verb_tenses: [
+        () => {
+          const items = [
+            { subj: 'The warehouse team', past: 'completed', pp: 'has completed', pres: 'completes', fut: 'will complete', marker: 'over the past six months', vi: 'Đội kho vận đã hoàn tất kiểm kê trong suốt 6 tháng qua.' },
+            { subj: 'Our agency', past: 'launched', pp: 'has launched', pres: 'launches', fut: 'will launch', marker: 'since early this year', vi: 'Công ty chúng tôi đã triển khai nhiều chiến dịch từ đầu năm nay.' }
+          ];
+          const p = items[Math.floor(Math.random() * items.length)];
+          return {
+            text: `${p.subj} ------- several major process upgrades ${p.marker}.`,
+            options: [p.pres, p.past, p.pp, p.fut],
+            answer: 2, clue: p.marker, source: 'AI • Đề mới TOEIC',
+            viTrans: p.vi,
+            explanation: `Dấu hiệu "${p.marker}" kéo dài từ quá khứ tới hiện tại → chia Hiện tại hoàn thành "${p.pp}".`
+          };
+        }
+      ],
+      passive_voice: [
+        () => {
+          const items = [
+            { obj: 'All vendor invoices', v: 'reviewed', base: 'review', ing: 'reviewing', by: 'by the accounting manager' },
+            { obj: 'The quarterly sales slides', v: 'approved', base: 'approve', ing: 'approving', by: 'by the marketing director' }
+          ];
+          const p = items[Math.floor(Math.random() * items.length)];
+          return {
+            text: `${p.obj} must be ------- ${p.by} prior to final submission.`,
+            options: [p.base, p.ing, p.v, p.base + 's'],
+            answer: 2, clue: `must be ------- ${p.by}`, source: 'AI • Đề mới TOEIC',
+            viTrans: `Tài liệu phải được kiểm duyệt ${p.by === 'by the accounting manager' ? 'bởi trưởng phòng kế toán' : 'bởi giám đốc marketing'} trước khi nộp bản cuối.`,
+            explanation: `Cấu trúc bị động sau "must be" luôn đi với quá khứ phân từ (V3/ed) → chọn "${p.v}".`
+          };
+        }
+      ],
+      relative_clauses: [
+        () => {
+          const items = [
+            { noun: 'The engineer', rest: 'redesigned our checkout API', vi: 'Kỹ sư đã thiết kế lại API thanh toán' },
+            { noun: 'The specialist', rest: 'led yesterday’s SEO workshop', vi: 'Chuyên gia đã dẫn dắt buổi hội thảo SEO hôm qua' }
+          ];
+          const p = items[Math.floor(Math.random() * items.length)];
+          return {
+            text: `${p.noun} ------- ${p.rest} will present key metrics tomorrow.`,
+            options: ['who', 'which', 'whose', 'whom'],
+            answer: 0, clue: `${p.noun} ------- ${p.rest.split(' ')[0]}`, source: 'AI • Đề mới TOEIC',
+            viTrans: `${p.vi} sẽ trình bày các chỉ số quan trọng vào ngày mai.`,
+            explanation: `Danh từ đứng trước chỉ người ("${p.noun}") và sau là động từ chia thì → dùng đại từ quan hệ "who".`
+          };
+        }
+      ],
+      conjunctions_preps: [
+        () => {
+          const items = [
+            { np: 'the tight launch timeline', vi: 'mặc dù tiến độ ra mắt gấp rút' },
+            { np: 'unexpected traffic disruptions', vi: 'mặc dù gián đoạn giao thông bất ngờ' }
+          ];
+          const p = items[Math.floor(Math.random() * items.length)];
+          return {
+            text: `------- ${p.np}, every regional team delivered its deliverables on time.`,
+            options: ['Although', 'Even though', 'Despite', 'Because'],
+            answer: 2, clue: `------- ${p.np} (cụm N)`, source: 'AI • Đề mới TOEIC',
+            viTrans: `${p.vi}, mọi đội khu vực đều bàn giao đúng hạn.`,
+            explanation: `Phía sau chỉ là cụm danh từ ("${p.np}") và hai vế tương phản → dùng giới từ "Despite".`
+          };
+        }
+      ],
+      subject_verb: [
+        () => {
+          const items = [
+            { head: 'The quality', tail: 'of the printed marketing brochures', vi: 'Chất lượng của các tờ rơi marketing in ấn' },
+            { head: 'The schedule', tail: 'of the upcoming regional training sessions', vi: 'Lịch trình của các buổi đào tạo khu vực sắp tới' }
+          ];
+          const p = items[Math.floor(Math.random() * items.length)];
+          return {
+            text: `${p.head} ${p.tail} ------- been verified by operations.`,
+            options: ['have', 'has', 'are', 'were'],
+            answer: 1, clue: `${p.head} of ... → V ít`, source: 'AI • Đề mới TOEIC',
+            viTrans: `${p.vi} đã được bộ phận vận hành xác minh.`,
+            explanation: `Chủ ngữ chính đứng trước "of" là "${p.head}" (số ít) → chia động từ "has".`
+          };
+        }
+      ],
+      pronouns: [
+        () => {
+          const items = [
+            { role: 'Every branch manager', poss: 'his or her', obj: 'their', refl: 'himself or herself', noun: 'updated staffing report' },
+            { role: 'All newly hired analysts', poss: 'their', obj: 'them', refl: 'themselves', noun: 'laptop access credentials' }
+          ];
+          const p = items[1];
+          return {
+            text: `${p.role} should keep ------- ${p.noun} strictly confidential.`,
+            options: ['they', 'them', 'their', 'theirs'],
+            answer: 2, clue: `------- ${p.noun}`, source: 'AI • Đề mới TOEIC',
+            viTrans: 'Tất cả chuyên viên mới tuyển cần giữ bảo mật tuyệt đối thông tin truy cập máy tính của mình.',
+            explanation: `Trước cụm danh từ "${p.noun}" cần tính từ sở hữu → chọn "their".`
+          };
+        }
+      ],
+      conditionals: [
+        () => {
+          const items = [
+            { verb: 'submit', base: 'submit', s: 'submits', ed: 'submitted', ing: 'submitting', lead: 'The director suggested that each team lead' },
+            { verb: 'verify', base: 'verify', s: 'verifies', ed: 'verified', ing: 'verifying', lead: 'The auditor requested that every manager' }
+          ];
+          const p = items[Math.floor(Math.random() * items.length)];
+          return {
+            text: `${p.lead} ------- all invoices before Friday afternoon.`,
+            options: [p.s, p.ed, p.base, p.ing],
+            answer: 2, clue: `suggested/requested that ... -------`, source: 'AI • Đề mới TOEIC',
+            viTrans: 'Quản lý/kiểm toán viên đề nghị mỗi trưởng nhóm kiểm tra/nộp toàn bộ hóa đơn trước chiều thứ Sáu.',
+            explanation: `Thể giả định (Subjunctive): sau suggest/request/recommend + that + S luôn dùng động từ nguyên mẫu V0 → "${p.base}".`
+          };
+        }
+      ]
+    };
+
+    function createAiP5Question(topicId) {
+      const targetTopic = (topicId && topicId !== 'all')
+        ? topicId
+        : GRAMMAR_TOPICS[Math.floor(Math.random() * GRAMMAR_TOPICS.length)].id;
+
+      const existingTexts = new Set(getAllP5Questions().map(q => q.text));
+      const reserve = PART5_AI_RESERVE[targetTopic] || [];
+      const unusedReserve = reserve.find(r => !existingTexts.has(r.text));
+
+      const nextNum = 101 + getAllP5Questions().length;
+      const newId = `p5_ai_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+
+      if (unusedReserve) {
+        return { id: newId, topic: targetTopic, num: nextNum, difficulty: 'AI Mới', isAi: true, ...unusedReserve };
+      }
+
+      const tplList = AI_TEMPLATES[targetTopic] || AI_TEMPLATES.word_forms;
+      for (let i = 0; i < 6; i++) {
+        const candidate = tplList[Math.floor(Math.random() * tplList.length)]();
+        if (!existingTexts.has(candidate.text)) {
+          return { id: newId, topic: targetTopic, num: nextNum, difficulty: 'AI Mới', isAi: true, ...candidate };
+        }
+      }
+      const fallback = tplList[0]();
+      return { id: newId, topic: targetTopic, num: nextNum, difficulty: 'AI Mới', isAi: true, ...fallback };
+    }
+
+    // =========================================================================
+    // 3. DATA: PART 6 PASSAGES (2 PASSAGES — 4 BLANKS EACH = 8 QUESTIONS)
+    // =========================================================================
+    const PART6_PASSAGES = [
+      {
+        id: 'p6_set1',
+        title: 'Email nội bộ: Dời lịch họp ra mắt sản phẩm',
+        type: 'Internal Email',
+        meta: 'To: All Marketing Staff  |  From: Minh Tran, Project Lead  |  Subject: Updated Launch Review Meeting',
+        paragraphs: [
+          'Dear Team,',
+          'I am writing to inform you that our upcoming Q4 product launch review has been rescheduled. Due to a venue conflict on the fourth floor, the meeting will now take place this Thursday at 2:00 P.M. in Conference Room B. {{131}}',
+          'Before attending, please ensure that your updated slide decks are uploaded to the shared drive no later than Wednesday at noon. This will give everyone enough time to review the figures and prepare {{132}} feedback.',
+          'In addition, we have arranged for light refreshments to be served during the session. If you have any specific dietary restrictions, please notify Ms. Hoa {{133}} the end of the day Tuesday.',
+          'I apologize for any inconvenience this change may cause and appreciate your {{134}} as we prepare for a successful launch.'
+        ],
+        blanks: [
+          {
+            num: 131, id: 'p6_131', topic: 'context_sentence',
+            options: [
+              'Please update your calendars accordingly.',
+              'The catering menu was finalized last month.',
+              'Our sales target increased by ten percent.',
+              'Conference Room B is currently being painted.'
+            ],
+            answer: 0,
+            explanation: 'Câu trước thông báo đổi lịch và phòng họp. Câu nối mạch tự nhiên nhất là nhắc mọi người cập nhật lại lịch: "Please update your calendars accordingly."'
+          },
+          {
+            num: 132, id: 'p6_132', topic: 'word_forms',
+            options: ['construct', 'constructive', 'constructively', 'construction'],
+            answer: 1,
+            explanation: 'Trước danh từ "feedback" (phản hồi) cần một tính từ bổ nghĩa → "constructive feedback" (phản hồi mang tính xây dựng).'
+          },
+          {
+            num: 133, id: 'p6_133', topic: 'conjunctions_preps',
+            options: ['until', 'by', 'during', 'since'],
+            answer: 1,
+            explanation: 'Diễn tả hạn chót (deadline) cho hành động thông báo → dùng giới từ "by" (trước/chậm nhất là cuối ngày thứ Ba).'
+          },
+          {
+            num: 134, id: 'p6_134', topic: 'word_forms',
+            options: ['flex', 'flexible', 'flexibility', 'flexibly'],
+            answer: 2,
+            explanation: 'Sau tính từ sở hữu "your" cần một danh từ → "flexibility" (sự linh hoạt).'
+          }
+        ]
+      },
+      {
+        id: 'p6_set2',
+        title: 'Thông báo khách hàng: Nâng cấp trung tâm vận chuyển',
+        type: 'Customer Notice',
+        meta: 'VietHome Appliances  |  Official Service Update  |  November 12',
+        paragraphs: [
+          'Valued Customers,',
+          'We are pleased to announce the opening of our newly expanded fulfillment center in Hai Phong. The facility {{135}} with automated sorting technology designed to speed up order processing by nearly 50 percent.',
+          'Beginning December 1, all standard orders placed before 3:00 P.M. will be eligible for next-day delivery across northern provinces. {{136}}',
+          '{{137}}, standard shipping rates will remain completely unchanged for orders over 500,000 VND. Customers who spend less than that amount will continue to enjoy a flat delivery fee of 30,000 VND.',
+          'Thank you for choosing VietHome Appliances. We remain committed to {{138}} your shopping experience faster and more convenient.'
+        ],
+        blanks: [
+          {
+            num: 135, id: 'p6_135', topic: 'passive_voice',
+            options: ['equips', 'equipped', 'is equipped', 'equipping'],
+            answer: 2,
+            explanation: 'Chủ ngữ "The facility" (cơ sở vật chất) được trang bị công nghệ → cấu trúc cố định "be equipped with" (hiện tại đơn bị động): "is equipped".'
+          },
+          {
+            num: 136, id: 'p6_136', topic: 'context_sentence',
+            options: [
+              'Orders placed after that time will ship the following business day.',
+              'Our store in Da Nang closed permanently in August.',
+              'Employees are reminded to wear identification badges.',
+              'Refund requests require an original paper receipt.'
+            ],
+            answer: 0,
+            explanation: 'Câu trước nói về đơn đặt trước 3:00 P.M. được giao ngày hôm sau. Câu tiếp theo hợp lý nhất bổ sung quy định cho đơn đặt sau khung giờ đó ("after that time").'
+          },
+          {
+            num: 137, id: 'p6_137', topic: 'conjunctions_preps',
+            options: ['However', 'Therefore', 'Furthermore', 'Otherwise'],
+            answer: 2,
+            explanation: 'Đoạn trước nói tin vui về giao nhanh hơn; câu này bổ sung thêm tin vui là phí ship không đổi → dùng trạng từ liên kết bổ sung "Furthermore" (Hơn nữa).'
+          },
+          {
+            num: 138, id: 'p6_138', topic: 'word_forms',
+            options: ['make', 'making', 'made', 'makes'],
+            answer: 1,
+            explanation: 'Cụm cố định "be committed to + V-ing / N" (cam kết làm gì) → chọn "making".'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. DATA: PART 7 SETS (1 SINGLE + 1 DOUBLE = 8 QUESTIONS)
+    // =========================================================================
+    const PART7_SETS = [
+      {
+        id: 'p7_set1',
+        title: 'Đoạn đơn: Thông báo Hội thảo Marketing Số',
+        badge: 'Single Passage • 4 câu',
+        passages: [
+          {
+            label: 'MEMORANDUM',
+            header: 'To: All Department Managers  |  From: Lan Pham, Director of HR  |  Date: October 8  |  Subject: Upcoming Digital Marketing Workshop',
+            body: [
+              'I am writing to invite members of your teams to attend a full-day workshop on Short-Form Video & Performance Advertising, scheduled for Friday, October 23, from 9:00 A.M. to 4:30 P.M. in the Grand Auditorium.',
+              'The workshop will be led by guest instructor David Chen, a senior growth strategist with twelve years of experience managing e-commerce campaigns. Participants will learn practical frameworks for structuring high-converting video hooks, analyzing audience retention data, and reducing cost-per-lead across social platforms.',
+              '<span data-ev="p7_141">Please note that seating is limited to 60 employees, so priority will be given to staff who work directly with marketing, content creation, or customer acquisition.</span> <span data-ev="p7_142">Managers must submit the names of their nominees via the internal HR portal no later than Wednesday, October 14.</span>',
+              'Lunch and coffee breaks will be provided at no cost. <span data-ev="p7_143">Attendees are kindly asked to bring a fully charged laptop, as the afternoon session includes a live campaign optimization lab.</span> <span data-ev="p7_144">Those who complete the full workshop will receive a digital certificate of completion signed by our training partner.</span>'
+            ]
+          }
+        ],
+        glossary: [
+          { term: 'nominee', meaning: 'người được đề cử tham gia' },
+          { term: 'retention data', meaning: 'dữ liệu giữ chân người xem' },
+          { term: 'cost-per-lead', meaning: 'chi phí trên mỗi khách hàng tiềm năng' },
+          { term: 'at no cost', meaning: 'hoàn toàn miễn phí' }
+        ],
+        questions: [
+          {
+            id: 'p7_141', num: 141, type: 'Chi tiết',
+            text: 'Who will receive priority registration for the workshop?',
+            options: [
+              'Senior executives from branch offices',
+              'Employees involved in marketing or content roles',
+              'Newly hired interns in the HR department',
+              'Guest instructors from partner agencies'
+            ],
+            answer: 1,
+            explanation: 'Dẫn chứng: "...priority will be given to staff who work directly with marketing, content creation, or customer acquisition." → Ưu tiên nhân sự làm marketing, sáng tạo nội dung.'
+          },
+          {
+            id: 'p7_142', num: 142, type: 'Thời hạn',
+            text: 'What is the deadline for managers to submit employee names?',
+            options: ['October 8', 'October 14', 'October 20', 'October 23'],
+            answer: 1,
+            explanation: 'Dẫn chứng: "Managers must submit the names of their nominees via the internal HR portal no later than Wednesday, October 14."'
+          },
+          {
+            id: 'p7_143', num: 143, type: 'Chi tiết',
+            text: 'Why should participants bring a laptop to the event?',
+            options: [
+              'To register at the front desk',
+              'To take an online certification exam',
+              'To join a live campaign optimization session',
+              'To download the lunch voucher'
+            ],
+            answer: 2,
+            explanation: 'Dẫn chứng: "Attendees are kindly asked to bring a fully charged laptop, as the afternoon session includes a live campaign optimization lab."'
+          },
+          {
+            id: 'p7_144', num: 144, type: 'Suy luận',
+            text: 'What is indicated about attendees who finish the entire workshop?',
+            options: [
+              'They will receive a salary bonus.',
+              'They will earn a digital certificate.',
+              'They must pay for afternoon refreshments.',
+              'They will be promoted to senior strategists.'
+            ],
+            answer: 1,
+            explanation: 'Dẫn chứng: "Those who complete the full workshop will receive a digital certificate of completion..."'
+          }
+        ]
+      },
+      {
+        id: 'p7_set2',
+        title: 'Đoạn đôi: Email khách hàng & Chính sách đổi trả',
+        badge: 'Double Passage • 4 câu',
+        passages: [
+          {
+            label: 'EMAIL',
+            header: 'From: Hoang Le <hoang.le@email.vn>  |  To: support@techgear.vn  |  Date: November 18  |  Subject: Order #TG-88421 Return Request',
+            body: [
+              'Hello TechGear Support,',
+              'I am writing regarding Order #TG-88421, which consists of a wireless ergonomic mouse (650,000 VND) and a mechanical keyboard (1,450,000 VND). <span data-ev="p7_145">My package was delivered on November 10, and while the keyboard works great, the mouse frequently disconnects from my laptop.</span>',
+              'I have kept the original box, USB receiver, and paper receipt. <span data-ev="p7_147">Rather than receiving a refund, I would prefer to exchange the mouse for a different model of equal value if possible.</span>',
+              'Could you please confirm whether my order qualifies for a free exchange and let me know the next steps?'
+            ]
+          },
+          {
+            label: 'TECHGEAR RETURN & EXCHANGE POLICY',
+            isTable: true,
+            rows: [
+              { item: 'Window (Refund)', rule: 'Within 14 calendar days of delivery date' },
+              { item: 'Window (Exchange)', rule: 'Within 30 calendar days of delivery date' },
+              { item: 'Condition Required', rule: 'Original packaging, all accessories, and proof of purchase' },
+              { item: 'Defective Item Fee', rule: '0 VND (TechGear covers return shipping)' },
+              { item: 'Change-of-Mind Fee', rule: '35,000 VND return pickup fee' }
+            ]
+          }
+        ],
+        glossary: [
+          { term: 'ergonomic', meaning: 'công thái học (thiết kế đỡ mỏi tay)' },
+          { term: 'proof of purchase', meaning: 'bằng chứng mua hàng / hóa đơn' },
+          { term: 'defective item', meaning: 'sản phẩm bị lỗi kỹ thuật' },
+          { term: 'qualify for', meaning: 'đủ điều kiện nhận' }
+        ],
+        questions: [
+          {
+            id: 'p7_145', num: 145, type: 'Mục đích',
+            text: 'What problem does Mr. Le report in his e-mail?',
+            options: [
+              'His order never arrived.',
+              'The keyboard is missing several keys.',
+              'The wireless mouse keeps disconnecting.',
+              'He was charged twice for the same item.'
+            ],
+            answer: 2,
+            explanation: 'Dẫn chứng: "...while the keyboard works great, the mouse frequently disconnects from my laptop."'
+          },
+          {
+            id: 'p7_146', num: 146, type: 'Đối chiếu 2 đoạn',
+            text: 'By what date must Mr. Le request an exchange under the policy?',
+            options: ['November 18', 'November 24', 'December 10', 'December 18'],
+            answer: 2,
+            explanation: 'Đoạn 1: Hàng giao ngày 10/11. Đoạn 2 (Bảng chính sách): Thời hạn đổi hàng (Exchange) là 30 ngày kể từ ngày giao → 10/11 + 30 ngày = 10/12 (December 10).'
+          },
+          {
+            id: 'p7_147', num: 147, type: 'Đối chiếu 2 đoạn',
+            text: 'How much return shipping fee will Mr. Le have to pay?',
+            options: ['0 VND', '35,000 VND', '650,000 VND', '1,450,000 VND'],
+            answer: 0,
+            explanation: 'Con chuột bị lỗi kỹ thuật (frequently disconnects → Defective Item). Theo bảng chính sách, sản phẩm lỗi có phí đổi trả là 0 VND (TechGear chịu phí ship).'
+          },
+          {
+            id: 'p7_148', num: 148, type: 'Chi tiết',
+            text: 'Which of the following is NOT required by TechGear for an exchange?',
+            options: [
+              'Original packaging',
+              'Proof of purchase',
+              'All included accessories',
+              'A video recorded before unboxing'
+            ],
+            answer: 3,
+            explanation: 'Bảng chính sách yêu cầu: hộp gốc (original packaging), phụ kiện (all accessories) và hóa đơn (proof of purchase). Không yêu cầu video trước khi mở hộp.'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 5. STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'toeic_567_studio_v1';
+
+    const DEFAULT_STATE = {
+      activeTab: 'dashboard',
+      darkMode: false,
+      learnedTopics: [],
+      customExamples: {},
+      customP5Questions: [],
+      expandedGrammarCards: {},
+      openAddFormTopic: null,
+      bookmarks: [],
+      answers: {}, // { questionId: { selected: number, correct: boolean, part: 5|6|7, topic?: string } }
+      p5FilterTopic: 'all',
+      p5Mode: 'instant', // 'instant' | 'exam'
+      p5Index: 0,
+      p5ExamSubmitted: false,
+      p6SetIndex: 0,
+      p6Checked: {}, // { setId: true }
+      p7SetIndex: 0,
+      p7Checked: {}, // { setId: true }
+      p7ShowEvidence: true,
+      reviewFilter: 'wrong', // 'wrong' | 'bookmarked'
+      reviewPart: 'all',
+      timerRunning: false,
+      timerSeconds: 0
+    };
+
+    let state = loadState();
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_STATE };
+        const parsed = JSON.parse(raw);
+        return { ...DEFAULT_STATE, ...parsed, answers: parsed.answers || {}, learnedTopics: parsed.learnedTopics || [], customExamples: parsed.customExamples || {}, customP5Questions: parsed.customP5Questions || [], bookmarks: parsed.bookmarks || [], p6Checked: parsed.p6Checked || {}, p7Checked: parsed.p7Checked || {} };
+      } catch (e) {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          darkMode: state.darkMode,
+          learnedTopics: state.learnedTopics,
+          customExamples: state.customExamples,
+          customP5Questions: state.customP5Questions,
+          bookmarks: state.bookmarks,
+          answers: state.answers,
+          p6Checked: state.p6Checked,
+          p7Checked: state.p7Checked
+        }));
+      } catch (e) { /* ignore storage restrictions */ }
+    }
+
+    // Lookup helpers
+    function getAllP5Questions() {
+      return [...PART5_QUESTIONS, ...(state.customP5Questions || [])];
+    }
+
+    function getAllQuestionsFlat() {
+      const list = [];
+      getAllP5Questions().forEach(q => list.push({ ...q, part: 5 }));
+      PART6_PASSAGES.forEach(set => set.blanks.forEach(b => list.push({
+        ...b, part: 6, setId: set.id, setTitle: set.title,
+        text: `[${set.title}] Chỗ trống (${b.num})`
+      })));
+      PART7_SETS.forEach(set => set.questions.forEach(q => list.push({
+        ...q, part: 7, setId: set.id, setTitle: set.title
+      })));
+      return list;
+    }
+
+    function getTopicTitle(topicId) {
+      if (topicId === 'context_sentence') return 'Điền câu theo ngữ cảnh';
+      const found = GRAMMAR_TOPICS.find(t => t.id === topicId);
+      return found ? found.title : 'Ngữ pháp';
+    }
+
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    function formatExampleEn(en) {
+      if (en.includes('<mark')) return en; // built-in trusted markup
+      const safe = escapeHtml(en);
+      return safe.replace(/==([^=]+)==/g, '<mark class="bg-indigo-100 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-200 px-1 rounded font-semibold">$1</mark>');
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900'
+      };
+      const el = document.createElement('div');
+      el.className = `px-4 py-2.5 rounded-xl text-sm font-medium shadow-lg pointer-events-auto transition-all duration-200 fade-in ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        setTimeout(() => el.remove(), 200);
+      }, 2200);
+    }
+
+    // Timer
+    function toggleTimer() {
+      state.timerRunning = !state.timerRunning;
+      if (state.timerRunning) {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+          state.timerSeconds += 1;
+          const tEl = document.getElementById('headerTimerText');
+          if (tEl) tEl.textContent = formatTime(state.timerSeconds);
+        }, 1000);
+        showToast('Đã bật đồng hồ bấm giờ', 'info');
+      } else {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        showToast('Đã tạm dừng đồng hồ', 'info');
+      }
+      updateTimerButtonStyle();
+    }
+
+    function updateTimerButtonStyle() {
+      const btn = document.getElementById('timerToggleBtn');
+      if (!btn) return;
+      if (state.timerRunning) {
+        btn.className = 'hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-brand-500 bg-brand-50 dark:bg-brand-900/30 text-xs font-semibold text-brand-700 dark:text-brand-200 transition';
+      } else {
+        btn.className = 'hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+      }
+    }
+
+    // Stats computation
+    function computeStats() {
+      const all = getAllQuestionsFlat();
+      const totalQuestions = all.length;
+      const answeredIds = Object.keys(state.answers);
+      const answeredCount = answeredIds.length;
+      const correctCount = answeredIds.filter(id => state.answers[id]?.correct).length;
+      const wrongCount = answeredCount - correctCount;
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+
+      const byPart = [5, 6, 7].map(part => {
+        const pQs = all.filter(q => q.part === part);
+        const done = pQs.filter(q => state.answers[q.id] !== undefined).length;
+        const ok = pQs.filter(q => state.answers[q.id]?.correct).length;
+        return { part, total: pQs.length, done, ok, pct: done ? Math.round((ok / done) * 100) : 0 };
+      });
+
+      return { totalQuestions, answeredCount, correctCount, wrongCount, accuracy, byPart };
+    }
+
+    // Navigation & Theme
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', Boolean(state.darkMode));
+    }
+
+    function updateNavActive() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === state.activeTab;
+        if (active) {
+          btn.className = 'nav-btn px-3 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-200 transition';
+        } else {
+          btn.className = 'nav-btn px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+        }
+      });
+      const stats = computeStats();
+      const reviewBadge = document.getElementById('reviewBadge');
+      const totalReview = stats.wrongCount + state.bookmarks.length;
+      if (reviewBadge) {
+        if (totalReview > 0) {
+          reviewBadge.textContent = String(totalReview);
+          reviewBadge.classList.remove('hidden');
+        } else {
+          reviewBadge.classList.add('hidden');
+        }
+      }
+    }
+
+    function setTab(tab) {
+      state.activeTab = tab;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 6. VIEW RENDERERS
+    // =========================================================================
+    function renderDashboard() {
+      const stats = computeStats();
+      const learnedPct = Math.round((state.learnedTopics.length / GRAMMAR_TOPICS.length) * 100);
+      const overallPct = stats.totalQuestions ? Math.round((stats.answeredCount / stats.totalQuestions) * 100) : 0;
+
+      const partInfo = [
+        { part: 5, title: 'Part 5: Hoàn thành câu', desc: `${getAllP5Questions().length} câu (8 chủ điểm × 10+ câu, có tạo câu AI)`, pacing: 'Mục tiêu: ~30 giây/câu', tab: 'part5', icon: 'zap', color: 'indigo' },
+        { part: 6, title: 'Part 6: Hoàn thành đoạn văn', desc: '2 đoạn email/thông báo (8 chỗ trống)', pacing: 'Mục tiêu: ~6 phút/đoạn', tab: 'part6', icon: 'file-text', color: 'emerald' },
+        { part: 7, title: 'Part 7: Đọc hiểu thực chiến', desc: '1 đoạn đơn + 1 đoạn đôi (8 câu hỏi)', pacing: 'Mục tiêu: ~1.2 phút/câu', tab: 'part7', icon: 'layers', color: 'amber' }
+      ];
+
+      return `
+        <div class="space-y-6 fade-in">
+          <!-- Hero Banner -->
+          <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 via-indigo-600 to-violet-700 text-white p-6 sm:p-8 shadow-md">
+            <div class="relative z-10 max-w-2xl">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-semibold mb-3">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                Lộ trình Reading 3-trong-1
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
+                Chinh phục Ngữ pháp &amp; TOEIC Part 5, 6, 7
+              </h1>
+              <p class="text-indigo-100 text-sm sm:text-base leading-relaxed mb-6">
+                Học nhanh 8 chủ điểm ngữ pháp hay ra thi nhất, luyện câu hỏi có mẹo nhận diện dấu hiệu trong 3 giây và rà soát dẫn chứng trực tiếp ngay trên đoạn văn.
+              </p>
+              <div class="flex flex-wrap gap-2.5">
+                <button data-goto="grammar" class="px-4 py-2.5 rounded-xl bg-white text-brand-700 font-semibold text-sm hover:bg-indigo-50 transition flex items-center gap-2 shadow-sm">
+                  <i data-lucide="graduation-cap" class="w-4 h-4"></i>Học ngữ pháp ngay
+                </button>
+                <button data-goto="part5" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm transition flex items-center gap-2 border border-white/25">
+                  <i data-lucide="play" class="w-4 h-4"></i>Luyện Part 5
+                </button>
+                <button data-goto="part7" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm transition flex items-center gap-2 border border-white/25">
+                  <i data-lucide="layers" class="w-4 h-4"></i>Thử sức Part 7
+                </button>
+              </div>
+            </div>
+            <div class="absolute -right-12 -bottom-12 w-64 h-64 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Ngữ pháp đã thuộc</span>
+                <span class="p-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-900/40 text-brand-600 dark:text-brand-300"><i data-lucide="book-marked" class="w-4 h-4"></i></span>
+              </div>
+              <div class="text-2xl font-extrabold text-slate-900 dark:text-white">${state.learnedTopics.length}<span class="text-sm font-medium text-slate-400">/${GRAMMAR_TOPICS.length}</span></div>
+              <div class="mt-2.5 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-brand-600 rounded-full transition-all" style="width:${learnedPct}%"></div>
+              </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Câu hỏi đã làm</span>
+                <span class="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-300"><i data-lucide="check-circle-2" class="w-4 h-4"></i></span>
+              </div>
+              <div class="text-2xl font-extrabold text-slate-900 dark:text-white">${stats.answeredCount}<span class="text-sm font-medium text-slate-400">/${stats.totalQuestions}</span></div>
+              <div class="mt-2.5 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-emerald-500 rounded-full transition-all" style="width:${overallPct}%"></div>
+              </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Độ chính xác</span>
+                <span class="p-1.5 rounded-lg bg-amber-50 dark:bg-amber-900/40 text-amber-600 dark:text-amber-300"><i data-lucide="target" class="w-4 h-4"></i></span>
+              </div>
+              <div class="text-2xl font-extrabold text-slate-900 dark:text-white">${stats.accuracy}%</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">${stats.correctCount} đúng · ${stats.wrongCount} sai</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Sổ tay ôn lại</span>
+                <span class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-900/40 text-rose-600 dark:text-rose-300"><i data-lucide="bookmark" class="w-4 h-4"></i></span>
+              </div>
+              <div class="text-2xl font-extrabold text-slate-900 dark:text-white">${stats.wrongCount + state.bookmarks.length}</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">${state.bookmarks.length} câu đã đánh dấu</p>
+            </div>
+          </div>
+
+          <!-- Progress by Part -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-lg font-bold text-slate-900 dark:text-white">Luyện tập theo từng Part</h2>
+              <button id="openResetModalBtn" class="text-xs font-medium text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 flex items-center gap-1 transition">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>Đặt lại tiến độ
+              </button>
+            </div>
+            <div class="grid md:grid-cols-3 gap-4">
+              ${partInfo.map(info => {
+                const st = stats.byPart.find(b => b.part === info.part);
+                const donePct = st.total ? Math.round((st.done / st.total) * 100) : 0;
+                return `
+                  <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between hover:border-brand-300 dark:hover:border-brand-700 transition">
+                    <div>
+                      <div class="flex items-start justify-between gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-300 flex items-center justify-center shrink-0">
+                          <i data-lucide="${info.icon}" class="w-5 h-5"></i>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${info.pacing}</span>
+                      </div>
+                      <h3 class="font-bold text-slate-900 dark:text-white text-base mb-1">${info.title}</h3>
+                      <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">${info.desc}</p>
+                    </div>
+                    <div>
+                      <div class="flex items-center justify-between text-xs font-medium mb-1.5">
+                        <span class="text-slate-600 dark:text-slate-300">Tiến độ: ${st.done}/${st.total} câu</span>
+                        <span class="text-brand-600 dark:text-brand-300 font-semibold">${st.done > 0 ? st.pct + '% đúng' : 'Chưa làm'}</span>
+                      </div>
+                      <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-4">
+                        <div class="h-full bg-brand-600 rounded-full transition-all" style="width:${donePct}%"></div>
+                      </div>
+                      <button data-goto="${info.tab}" class="w-full py-2.5 rounded-xl bg-slate-900 dark:bg-brand-600 text-white text-sm font-semibold hover:bg-slate-800 dark:hover:bg-brand-700 transition">
+                        Bắt đầu Part ${info.part} →
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Study Tip Footer Box -->
+          <div class="bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+            <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0">
+              <i data-lucide="clock" class="w-5 h-5"></i>
+            </div>
+            <div class="flex-1">
+              <h3 class="font-bold text-slate-900 dark:text-white text-sm mb-0.5">Chiến lược phân bổ thời gian TOEIC Reading (75 phút)</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                Giải quyết nhanh <strong>Part 5 (10–12 phút)</strong> bằng mẹo nhìn dấu hiệu trước/sau chỗ trống → <strong>Part 6 (8–10 phút)</strong> đọc lướt ngữ cảnh để chọn câu điền → Dành <strong>50+ phút cho Part 7</strong>, đọc câu hỏi trước rồi mới quét dẫn chứng trong bài.
+              </p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGrammar() {
+      const colorBadges = {
+        indigo: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300',
+        emerald: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300',
+        sky: 'bg-sky-50 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300',
+        violet: 'bg-violet-50 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300',
+        amber: 'bg-amber-50 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300',
+        rose: 'bg-rose-50 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300',
+        teal: 'bg-teal-50 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300',
+        orange: 'bg-orange-50 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300'
+      };
+
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">8 Chủ điểm Ngữ pháp Trọng tâm</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Tổng hợp công thức, mẹo làm nhanh 3 giây và bẫy thường gặp trong TOEIC Part 5 &amp; 6.</p>
+            </div>
+            <div class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 shrink-0">
+              Đã thuộc: <span class="text-brand-600 dark:text-brand-300">${state.learnedTopics.length}/${GRAMMAR_TOPICS.length}</span> chủ điểm
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-5">
+            ${GRAMMAR_TOPICS.map(t => {
+              const learned = state.learnedTopics.includes(t.id);
+              const badgeCls = colorBadges[t.color] || colorBadges.indigo;
+              return `
+                <article class="bg-white dark:bg-slate-900 rounded-2xl border ${learned ? 'border-emerald-300 dark:border-emerald-800' : 'border-slate-200 dark:border-slate-800'} shadow-sm p-5 flex flex-col gap-4">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold mb-2 ${badgeCls}">${t.badge}</span>
+                      <h2 class="text-lg font-bold text-slate-900 dark:text-white">${t.title}</h2>
+                    </div>
+                    <button data-toggle-learned="${t.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition shrink-0 ${learned ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 hover:bg-emerald-50 hover:text-emerald-700'}">
+                      <i data-lucide="${learned ? 'check-circle' : 'circle'}" class="w-3.5 h-3.5"></i>
+                      ${learned ? 'Đã thuộc' : 'Đánh dấu thuộc'}
+                    </button>
+                  </div>
+
+                  <!-- 3-second tip -->
+                  <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200 flex items-start gap-2.5">
+                    <i data-lucide="zap" class="w-4 h-4 text-amber-500 shrink-0 mt-0.5"></i>
+                    <span><strong>Mẹo nhanh:</strong> ${t.tip}</span>
+                  </div>
+
+                  <!-- Formulas -->
+                  <div class="grid sm:grid-cols-2 gap-2.5">
+                    ${t.formulas.map(f => `
+                      <div class="rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 p-3">
+                        <div class="text-xs font-bold text-slate-900 dark:text-white mb-0.5">${f.label}</div>
+                        <div class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${f.detail}</div>
+                      </div>
+                    `).join('')}
+                  </div>
+
+                  <!-- Examples -->
+                  ${(() => {
+                    const customList = (state.customExamples && state.customExamples[t.id]) || [];
+                    const allEx = [
+                      ...t.examples.map((ex, i) => ({ ...ex, isCustom: false, source: ex.source || 'Chuẩn TOEIC', uid: `${t.id}_d_${i}` })),
+                      ...customList.map((ex, i) => ({ ...ex, isCustom: true, customIdx: i }))
+                    ];
+                    const isExpanded = Boolean(state.expandedGrammarCards && state.expandedGrammarCards[t.id]);
+                    const visibleEx = isExpanded ? allEx : allEx.slice(0, 2);
+                    const pool = EXTRA_EXAMPLES_POOL[t.id] || [];
+                    const remainingPool = pool.filter(p => !customList.some(c => c.en === p.en));
+                    const isAddOpen = state.openAddFormTopic === t.id;
+
+                    return `
+                      <div class="space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                            Ví dụ thực chiến (${allEx.length})
+                          </div>
+                          <div class="flex items-center gap-1.5">
+                            <button data-gen-example="${t.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-900/40 text-brand-700 dark:text-brand-200 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition flex items-center gap-1" title="Thêm ví dụ mới từ ngân hàng dạng đề Zenlish & Study4">
+                              <i data-lucide="sparkles" class="w-3 h-3"></i>Tạo ví dụ mới${remainingPool.length > 0 ? ` (${remainingPool.length})` : ''}
+                            </button>
+                            <button data-open-add="${t.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center gap-1">
+                              <i data-lucide="${isAddOpen ? 'x' : 'plus'}" class="w-3 h-3"></i>${isAddOpen ? 'Đóng' : 'Tự thêm'}
+                            </button>
+                          </div>
+                        </div>
+
+                        ${visibleEx.map(ex => `
+                          <div class="text-xs sm:text-sm border-l-2 ${ex.isCustom ? 'border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/20 rounded-r-lg pr-2 py-1.5' : 'border-brand-500 py-0.5'} pl-3 relative group">
+                            <div class="flex items-start justify-between gap-2">
+                              <p class="text-slate-800 dark:text-slate-100 font-medium leading-snug">${formatExampleEn(ex.en)}</p>
+                              <div class="flex items-center gap-1 shrink-0">
+                                <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${ex.isCustom ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300' : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'}">${escapeHtml(ex.source || 'TOEIC')}</span>
+                                ${ex.isCustom ? `<button data-del-example="${t.id}" data-del-idx="${ex.customIdx}" title="Xóa ví dụ này" class="p-0.5 text-slate-400 hover:text-rose-500 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+                              </div>
+                            </div>
+                            <p class="text-slate-500 dark:text-slate-400 text-xs mt-0.5">${escapeHtml(ex.vi)}</p>
+                          </div>
+                        `).join('')}
+
+                        ${allEx.length > 2 ? `
+                          <button data-toggle-expand="${t.id}" class="text-xs font-semibold text-brand-600 dark:text-brand-300 hover:underline flex items-center gap-1">
+                            <i data-lucide="${isExpanded ? 'chevron-up' : 'chevron-down'}" class="w-3.5 h-3.5"></i>
+                            ${isExpanded ? 'Thu gọn bớt ví dụ' : `Xem thêm ${allEx.length - 2} ví dụ khác`}
+                          </button>
+                        ` : ''}
+
+                        ${isAddOpen ? `
+                          <form data-add-form="${t.id}" class="rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/40 dark:bg-indigo-950/25 p-3 space-y-2.5 fade-in">
+                            <div class="text-[11px] font-semibold text-brand-700 dark:text-brand-300">
+                              Dán ví dụ từ Zenlish / Study4 (dùng <code class="px-1 py-0.5 bg-white dark:bg-slate-900 rounded">==từ khóa==</code> để tô đậm dấu hiệu)
+                            </div>
+                            <input name="en" required placeholder="VD: The report sounds ==reasonable== to all managers." class="w-full px-3 py-2 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                            <input name="vi" required placeholder="Nghĩa tiếng Việt & giải thích ngắn..." class="w-full px-3 py-2 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                            <div class="flex items-center justify-between gap-2">
+                              <select name="source" class="px-2.5 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                                <option value="Zenlish">Nguồn: Zenlish</option>
+                                <option value="Study4">Nguồn: Study4</option>
+                                <option value="ETS 2026">Nguồn: ETS 2026</option>
+                                <option value="Tự ghi chú">Nguồn: Tự ghi chú</option>
+                              </select>
+                              <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">Lưu ví dụ</button>
+                            </div>
+                          </form>
+                        ` : ''}
+                      </div>
+                    `;
+                  })()}
+
+                  <!-- Traps -->
+                  <div class="rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-100 dark:border-rose-900/50 p-3">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-1 flex items-center gap-1">
+                      <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>Bẫy hay gặp
+                    </div>
+                    <ul class="space-y-1 text-xs text-rose-900/90 dark:text-rose-200 list-disc pl-4">
+                      ${t.traps.map(tr => `<li>${tr}</li>`).join('')}
+                    </ul>
+                  </div>
+
+                  <div class="pt-1 mt-auto">
+                    <button data-practice-topic="${t.id}" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition flex items-center justify-center gap-1.5">
+                      Luyện bài tập Part 5 chủ điểm này <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function getFilteredP5() {
+      const all = getAllP5Questions();
+      if (state.p5FilterTopic === 'all') return all;
+      return all.filter(q => q.topic === state.p5FilterTopic);
+    }
+
+    function renderPart5() {
+      const list = getFilteredP5();
+      if (state.p5Index >= list.length) state.p5Index = 0;
+      const q = list[state.p5Index];
+      const ans = state.answers[q.id];
+      const isBookmarked = state.bookmarks.includes(q.id);
+      const showFeedback = (state.p5Mode === 'instant' && ans !== undefined) || (state.p5Mode === 'exam' && state.p5ExamSubmitted);
+      const letters = ['A', 'B', 'C', 'D'];
+
+      // Exam summary if submitted
+      const examDoneCount = list.filter(x => state.answers[x.id] !== undefined).length;
+      const examCorrectCount = list.filter(x => state.answers[x.id]?.correct).length;
+
+      return `
+        <div class="space-y-5 fade-in max-w-4xl mx-auto">
+          <!-- Controls Bar -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="p5TopicSelect" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Chủ điểm:</label>
+              <select id="p5TopicSelect" class="text-sm font-medium bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <option value="all" ${state.p5FilterTopic === 'all' ? 'selected' : ''}>Tất cả (${getAllP5Questions().length} câu)</option>
+                ${GRAMMAR_TOPICS.map(t => {
+                  const cnt = getAllP5Questions().filter(x => x.topic === t.id).length;
+                  return `<option value="${t.id}" ${state.p5FilterTopic === t.id ? 'selected' : ''}>${t.title} (${cnt})</option>`;
+                }).join('')}
+              </select>
+            </div>
+            <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl self-start md:self-auto">
+              <button data-p5mode="instant" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.p5Mode === 'instant' ? 'bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-300 shadow-sm' : 'text-slate-600 dark:text-slate-400'}">Xem đáp án ngay</button>
+              <button data-p5mode="exam" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.p5Mode === 'exam' ? 'bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-300 shadow-sm' : 'text-slate-600 dark:text-slate-400'}">Chế độ thi thử</button>
+            </div>
+          </div>
+
+          ${state.p5Mode === 'exam' ? `
+            <div class="rounded-2xl border ${state.p5ExamSubmitted ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800' : 'bg-indigo-50/70 dark:bg-indigo-950/30 border-indigo-100 dark:border-indigo-900'} px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+              <div class="text-sm font-medium text-slate-700 dark:text-slate-200">
+                ${state.p5ExamSubmitted
+                  ? `Kết quả thi thử: <strong>${examCorrectCount}/${list.length}</strong> câu đúng (${Math.round((examCorrectCount/list.length)*100)}%). Xem lại giải thích từng câu bên dưới.`
+                  : `Đã chọn <strong>${examDoneCount}/${list.length}</strong> câu. Đáp án sẽ hiện sau khi bạn nộp bài.`}
+              </div>
+              <button id="p5ExamSubmitBtn" class="px-4 py-1.5 rounded-lg text-xs font-semibold ${state.p5ExamSubmitted ? 'bg-slate-800 text-white' : 'bg-brand-600 text-white hover:bg-brand-700'} transition">
+                ${state.p5ExamSubmitted ? 'Làm lại bộ này' : 'Nộp bài & Chấm điểm'}
+              </button>
+            </div>
+          ` : ''}
+
+          <!-- Mastery Bar for Current Filter -->
+          ${(() => {
+            const doneHere = list.filter(x => state.answers[x.id] !== undefined).length;
+            const okHere = list.filter(x => state.answers[x.id]?.correct).length;
+            const wrongHere = doneHere - okHere;
+            const pctHere = list.length ? Math.round((okHere / list.length) * 100) : 0;
+            return `
+              <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex-1 min-w-[200px]">
+                  <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                    <span class="text-slate-600 dark:text-slate-300">Độ thuộc chủ điểm này: <span class="text-brand-600 dark:text-brand-300">${okHere}/${list.length} đúng (${pctHere}%)</span></span>
+                    ${okHere === list.length && list.length > 0 ? '<span class="text-emerald-600 dark:text-emerald-400">★ Đã thuộc hết!</span>' : ''}
+                  </div>
+                  <div class="h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full ${okHere === list.length ? 'bg-emerald-500' : 'bg-brand-600'} rounded-full transition-all" style="width:${pctHere}%"></div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button id="p5GenAiBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition flex items-center gap-1.5 shadow-sm">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>Tạo câu mới (AI)
+                  </button>
+                  ${wrongHere > 0 ? `<button id="p5RetryWrongBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300 border border-rose-200 dark:border-rose-800 hover:bg-rose-100 transition">Làm lại ${wrongHere} câu sai</button>` : ''}
+                  ${doneHere > 0 ? `<button id="p5RetryAllBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Làm lại bộ này</button>` : ''}
+                </div>
+              </div>
+            `;
+          })()}
+
+          <!-- Question Number Navigator -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${list.map((item, idx) => {
+              const a = state.answers[item.id];
+              const isCur = idx === state.p5Index;
+              let cls = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300';
+              if (a !== undefined) {
+                if (state.p5Mode === 'instant' || state.p5ExamSubmitted) {
+                  cls = a.correct
+                    ? 'bg-emerald-100 dark:bg-emerald-900/40 border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-200'
+                    : 'bg-rose-100 dark:bg-rose-900/40 border-rose-300 dark:border-rose-700 text-rose-800 dark:text-rose-200';
+                } else {
+                  cls = 'bg-brand-100 dark:bg-brand-900/40 border-brand-300 dark:border-brand-700 text-brand-800 dark:text-brand-200';
+                }
+              }
+              return `
+                <button data-p5jump="${idx}" class="w-9 h-9 rounded-lg border text-xs font-bold transition ${cls} ${isCur ? 'ring-2 ring-brand-500 ring-offset-2 dark:ring-offset-slate-950' : ''}">
+                  ${idx + 1}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Question Card -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-200 text-xs font-bold">Câu ${q.num}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium">${getTopicTitle(q.topic)}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 text-xs font-medium">${q.difficulty}</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${q.isAi ? `<button data-del-p5="${q.id}" title="Xóa câu AI này" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-rose-500 hover:border-rose-300 transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
+                <button data-bookmark="${q.id}" title="Đánh dấu lưu câu này" class="p-2 rounded-lg border transition ${isBookmarked ? 'bg-amber-50 border-amber-300 text-amber-600 dark:bg-amber-900/40 dark:border-amber-700' : 'border-slate-200 dark:border-slate-700 text-slate-400 hover:text-amber-500'}">
+                  <i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? 'fill-current' : ''}"></i>
+                </button>
+              </div>
+            </div>
+
+            <p class="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white leading-relaxed mb-6">
+              ${q.text.replace('-------', '<span class="inline-block min-w-[84px] border-b-2 border-brand-500 mx-1 text-center text-brand-600 dark:text-brand-300 font-bold">' + (ans !== undefined && showFeedback ? q.options[q.answer] : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;') + '</span>')}
+            </p>
+
+            <!-- Options -->
+            <div class="grid sm:grid-cols-2 gap-3 mb-6">
+              ${q.options.map((opt, idx) => {
+                const selected = ans?.selected === idx;
+                const isCorrectOpt = idx === q.answer;
+                let cls = 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-brand-400 hover:bg-brand-50/40 dark:hover:bg-brand-950/30';
+                let badgeCls = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+                if (showFeedback) {
+                  if (isCorrectOpt) {
+                    cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-100';
+                    badgeCls = 'bg-emerald-600 text-white';
+                  } else if (selected && !isCorrectOpt) {
+                    cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-100';
+                    badgeCls = 'bg-rose-600 text-white';
+                  } else {
+                    cls = 'border-slate-200 dark:border-slate-800 opacity-60';
+                  }
+                } else if (selected) {
+                  cls = 'border-brand-600 bg-brand-50 dark:bg-brand-950/40 text-brand-900 dark:text-brand-100';
+                  badgeCls = 'bg-brand-600 text-white';
+                }
+                return `
+                  <button data-p5opt="${idx}" data-qid="${q.id}" class="flex items-center gap-3 p-3.5 rounded-xl border-2 text-left transition ${cls}">
+                    <span class="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold shrink-0 ${badgeCls}">${letters[idx]}</span>
+                    <span class="font-medium text-sm sm:text-base">${opt}</span>
+                    ${showFeedback && isCorrectOpt ? '<i data-lucide="check" class="w-5 h-5 text-emerald-600 ml-auto shrink-0"></i>' : ''}
+                    ${showFeedback && selected && !isCorrectOpt ? '<i data-lucide="x" class="w-5 h-5 text-rose-600 ml-auto shrink-0"></i>' : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Feedback Explanation -->
+            ${showFeedback ? `
+              <div class="rounded-2xl p-4 sm:p-5 border ${ans?.correct ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800' : 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800'} space-y-2.5 fade-in">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-bold text-sm ${ans?.correct ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'} flex items-center gap-1.5">
+                    <i data-lucide="${ans?.correct ? 'check-circle-2' : 'x-circle'}" class="w-4 h-4"></i>
+                    ${ans?.correct ? 'Chính xác!' : `Đáp án đúng là (${letters[q.answer]}) ${q.options[q.answer]}`}
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/80 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                    Dấu hiệu: ${q.clue}
+                  </span>
+                </div>
+                <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed"><strong>Giải thích:</strong> ${q.explanation}</p>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 italic"><strong>Dịch nghĩa:</strong> ${q.viTrans}</p>
+              </div>
+            ` : `
+              <div class="text-xs text-slate-400 flex items-center gap-2">
+                <i data-lucide="keyboard" class="w-3.5 h-3.5"></i>
+                Phím tắt: nhấn <strong>A / B / C / D</strong> để chọn nhanh, <strong>← / →</strong> để chuyển câu.
+              </div>
+            `}
+
+            <!-- Prev / Next -->
+            <div class="flex items-center justify-between pt-6 mt-6 border-t border-slate-100 dark:border-slate-800">
+              <button id="p5PrevBtn" ${state.p5Index === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1.5">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>Câu trước
+              </button>
+              <span class="text-xs font-semibold text-slate-500">${state.p5Index + 1} / ${list.length}</span>
+              <button id="p5NextBtn" ${state.p5Index === list.length - 1 ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1.5">
+                Câu tiếp <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPart6() {
+      const set = PART6_PASSAGES[state.p6SetIndex];
+      const isChecked = Boolean(state.p6Checked[set.id]);
+      const letters = ['A', 'B', 'C', 'D'];
+      const correctCount = set.blanks.filter(b => state.answers[b.id]?.correct).length;
+      const doneCount = set.blanks.filter(b => state.answers[b.id] !== undefined).length;
+
+      function formatParagraph(p) {
+        return p.replace(/\{\{(\d+)\}\}/g, (_, numStr) => {
+          const num = Number(numStr);
+          const b = set.blanks.find(x => x.num === num);
+          const a = state.answers[b.id];
+          let cls = 'bg-brand-100 text-brand-700 dark:bg-brand-900/50 dark:text-brand-200 border border-brand-200 dark:border-brand-700';
+          let label = `[${num}]`;
+          if (a !== undefined) {
+            const chosenShort = b.options[a.selected].length > 26 ? b.options[a.selected].slice(0, 24) + '…' : b.options[a.selected];
+            label = `[${num}] ${chosenShort}`;
+            if (isChecked) {
+              cls = a.correct
+                ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700'
+                : 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200 border border-rose-300 dark:border-rose-700';
+            }
+          }
+          return `<span data-focus-blank="${b.id}" class="blank-pill ${cls}">${label}</span>`;
+        });
+      }
+
+      return `
+        <div class="space-y-5 fade-in">
+          <!-- Set Selector -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2">
+              ${PART6_PASSAGES.map((s, idx) => `
+                <button data-p6set="${idx}" class="px-4 py-2 rounded-xl text-sm font-semibold border transition ${idx === state.p6SetIndex ? 'bg-brand-600 text-white border-brand-600' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-brand-400'}">
+                  Đoạn ${idx + 1}: ${s.type}
+                </button>
+              `).join('')}
+            </div>
+            <div class="flex items-center gap-2">
+              ${isChecked ? `<span class="px-3 py-1.5 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200 text-xs font-bold">Đúng ${correctCount}/${set.blanks.length}</span>` : ''}
+              <button id="p6CheckBtn" class="px-4 py-2 rounded-xl text-sm font-semibold transition ${isChecked ? 'bg-slate-800 text-white hover:bg-slate-700' : 'bg-brand-600 text-white hover:bg-brand-700'}">
+                ${isChecked ? 'Làm lại đoạn này' : `Kiểm tra đáp án (${doneCount}/${set.blanks.length})`}
+              </button>
+            </div>
+          </div>
+
+          <!-- Split View -->
+          <div class="grid lg:grid-cols-12 gap-5 items-start">
+            <!-- Passage -->
+            <div class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm lg:sticky lg:top-20">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-bold uppercase">${set.type}</span>
+              </div>
+              <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-1">${set.title}</h2>
+              <div class="text-xs text-slate-500 dark:text-slate-400 pb-4 mb-4 border-b border-slate-100 dark:border-slate-800">${set.meta}</div>
+              <div class="space-y-3.5 text-sm sm:text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">
+                ${set.paragraphs.map(p => `<p>${formatParagraph(p)}</p>`).join('')}
+              </div>
+            </div>
+
+            <!-- Blank Questions -->
+            <div class="lg:col-span-6 space-y-4">
+              ${set.blanks.map(b => {
+                const a = state.answers[b.id];
+                const isBookmarked = state.bookmarks.includes(b.id);
+                return `
+                  <div id="card_${b.id}" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-lg bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-200 text-xs font-bold">Chỗ trống ${b.num}</span>
+                        <span class="text-xs font-medium text-slate-500 dark:text-slate-400">${getTopicTitle(b.topic)}</span>
+                      </div>
+                      <button data-bookmark="${b.id}" class="p-1.5 rounded-lg border transition ${isBookmarked ? 'bg-amber-50 border-amber-300 text-amber-600 dark:bg-amber-900/40 dark:border-amber-700' : 'border-slate-200 dark:border-slate-700 text-slate-400 hover:text-amber-500'}">
+                        <i data-lucide="bookmark" class="w-3.5 h-3.5 ${isBookmarked ? 'fill-current' : ''}"></i>
+                      </button>
+                    </div>
+                    <div class="space-y-2">
+                      ${b.options.map((opt, idx) => {
+                        const selected = a?.selected === idx;
+                        const isOk = idx === b.answer;
+                        let cls = 'border-slate-200 dark:border-slate-700 hover:border-brand-400';
+                        if (isChecked) {
+                          if (isOk) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-100';
+                          else if (selected) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-100';
+                          else cls = 'border-slate-200 dark:border-slate-800 opacity-60';
+                        } else if (selected) {
+                          cls = 'border-brand-600 bg-brand-50 dark:bg-brand-950/40 text-brand-900 dark:text-brand-100';
+                        }
+                        return `
+                          <button data-p6opt="${idx}" data-bid="${b.id}" data-topic="${b.topic}" class="w-full flex items-center gap-2.5 p-2.5 rounded-xl border text-left text-sm transition ${cls}">
+                            <span class="w-6 h-6 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xs font-bold shrink-0">${letters[idx]}</span>
+                            <span class="font-medium">${opt}</span>
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                    ${isChecked ? `
+                      <div class="mt-3 p-3 rounded-xl text-xs leading-relaxed ${a?.correct ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200' : 'bg-rose-50 dark:bg-rose-950/30 text-rose-900 dark:text-rose-200'}">
+                        <strong>${a?.correct ? 'Chính xác!' : `Đáp án đúng: (${letters[b.answer]}).`}</strong> ${b.explanation}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPart7() {
+      const set = PART7_SETS[state.p7SetIndex];
+      const isChecked = Boolean(state.p7Checked[set.id]);
+      const letters = ['A', 'B', 'C', 'D'];
+      const correctCount = set.questions.filter(q => state.answers[q.id]?.correct).length;
+      const doneCount = set.questions.filter(q => state.answers[q.id] !== undefined).length;
+
+      function applyEvidenceHighlight(html) {
+        if (!isChecked || !state.p7ShowEvidence) return html;
+        return html.replace(/<span data-ev="[^"]+">(.*?)<\/span>/g, '<span class="evidence-hl">$1</span>');
+      }
+
+      return `
+        <div class="space-y-5 fade-in">
+          <!-- Set Selector -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2">
+              ${PART7_SETS.map((s, idx) => `
+                <button data-p7set="${idx}" class="px-4 py-2 rounded-xl text-sm font-semibold border transition ${idx === state.p7SetIndex ? 'bg-brand-600 text-white border-brand-600' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-brand-400'}">
+                  Bộ ${idx + 1}: ${idx === 0 ? 'Đoạn đơn' : 'Đoạn đôi'}
+                </button>
+              `).join('')}
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              ${isChecked ? `
+                <button id="toggleEvidenceBtn" class="px-3 py-2 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 ${state.p7ShowEvidence ? 'bg-amber-100 border-amber-300 text-amber-800 dark:bg-amber-900/40 dark:border-amber-700 dark:text-amber-200' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}">
+                  <i data-lucide="highlighter" class="w-3.5 h-3.5"></i>
+                  ${state.p7ShowEvidence ? 'Ẩn dẫn chứng' : 'Hiện dẫn chứng'}
+                </button>
+                <span class="px-3 py-1.5 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200 text-xs font-bold">Đúng ${correctCount}/${set.questions.length}</span>
+              ` : ''}
+              <button id="p7CheckBtn" class="px-4 py-2 rounded-xl text-sm font-semibold transition ${isChecked ? 'bg-slate-800 text-white hover:bg-slate-700' : 'bg-brand-600 text-white hover:bg-brand-700'}">
+                ${isChecked ? 'Làm lại bộ này' : `Chấm điểm (${doneCount}/${set.questions.length})`}
+              </button>
+            </div>
+          </div>
+
+          <!-- Split View -->
+          <div class="grid lg:grid-cols-12 gap-5 items-start">
+            <!-- Passages + Glossary -->
+            <div class="lg:col-span-7 space-y-4 lg:sticky lg:top-20">
+              ${set.passages.map(p => `
+                <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+                  <div class="inline-block px-2.5 py-0.5 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-200 text-[11px] font-bold uppercase mb-2">${p.label}</div>
+                  ${p.header ? `<div class="text-xs text-slate-500 dark:text-slate-400 pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">${p.header}</div>` : ''}
+                  ${p.isTable ? `
+                    <div class="overflow-x-auto">
+                      <table class="w-full text-sm border-collapse">
+                        <tbody>
+                          ${p.rows.map(r => `
+                            <tr class="border-b border-slate-100 dark:border-slate-800 last:border-0">
+                              <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">${r.item}</td>
+                              <td class="py-2.5 text-slate-600 dark:text-slate-300">${r.rule}</td>
+                            </tr>
+                          `).join('')}
+                        </tbody>
+                      </table>
+                    </div>
+                  ` : `
+                    <div class="space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+                      ${p.body.map(line => `<p>${applyEvidenceHighlight(line)}</p>`).join('')}
+                    </div>
+                  `}
+                </div>
+              `).join('')}
+
+              <!-- Vocabulary Box -->
+              <div class="bg-slate-100/80 dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-1.5">
+                  <i data-lucide="book-a" class="w-3.5 h-3.5"></i>Từ vựng trọng tâm trong bài
+                </div>
+                <div class="grid sm:grid-cols-2 gap-2">
+                  ${set.glossary.map(g => `
+                    <div class="text-xs text-slate-700 dark:text-slate-300">
+                      <strong class="text-slate-900 dark:text-white">${g.term}:</strong> ${g.meaning}
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Questions -->
+            <div class="lg:col-span-5 space-y-4">
+              ${set.questions.map(q => {
+                const a = state.answers[q.id];
+                const isBookmarked = state.bookmarks.includes(q.id);
+                return `
+                  <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                      <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-lg bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-200 text-xs font-bold">Câu ${q.num}</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">${q.type}</span>
+                      </div>
+                      <button data-bookmark="${q.id}" class="p-1.5 rounded-lg border transition ${isBookmarked ? 'bg-amber-50 border-amber-300 text-amber-600 dark:bg-amber-900/40 dark:border-amber-700' : 'border-slate-200 dark:border-slate-700 text-slate-400 hover:text-amber-500'}">
+                        <i data-lucide="bookmark" class="w-3.5 h-3.5 ${isBookmarked ? 'fill-current' : ''}"></i>
+                      </button>
+                    </div>
+                    <p class="font-semibold text-sm text-slate-900 dark:text-white mb-3 leading-snug">${q.text}</p>
+                    <div class="space-y-2">
+                      ${q.options.map((opt, idx) => {
+                        const selected = a?.selected === idx;
+                        const isOk = idx === q.answer;
+                        let cls = 'border-slate-200 dark:border-slate-700 hover:border-brand-400';
+                        if (isChecked) {
+                          if (isOk) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-100';
+                          else if (selected) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-100';
+                          else cls = 'border-slate-200 dark:border-slate-800 opacity-60';
+                        } else if (selected) {
+                          cls = 'border-brand-600 bg-brand-50 dark:bg-brand-950/40 text-brand-900 dark:text-brand-100';
+                        }
+                        return `
+                          <button data-p7opt="${idx}" data-qid="${q.id}" class="w-full flex items-start gap-2.5 p-2.5 rounded-xl border text-left text-xs sm:text-sm transition ${cls}">
+                            <span class="w-6 h-6 rounded-md bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xs font-bold shrink-0">${letters[idx]}</span>
+                            <span class="font-medium leading-snug pt-0.5">${opt}</span>
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                    ${isChecked ? `
+                      <div class="mt-3 p-3 rounded-xl text-xs leading-relaxed ${a?.correct ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200' : 'bg-rose-50 dark:bg-rose-950/30 text-rose-900 dark:text-rose-200'}">
+                        <strong>${a?.correct ? 'Chính xác!' : `Đáp án đúng: (${letters[q.answer]}).`}</strong> ${q.explanation}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderReview() {
+      const all = getAllQuestionsFlat();
+      const letters = ['A', 'B', 'C', 'D'];
+      let filtered = all.filter(q => {
+        if (state.reviewPart !== 'all' && q.part !== Number(state.reviewPart)) return false;
+        if (state.reviewFilter === 'wrong') return state.answers[q.id] && !state.answers[q.id].correct;
+        return state.bookmarks.includes(q.id);
+      });
+
+      const wrongTotal = all.filter(q => state.answers[q.id] && !state.answers[q.id].correct).length;
+      const bmTotal = state.bookmarks.length;
+
+      return `
+        <div class="space-y-5 fade-in max-w-4xl mx-auto">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Sổ tay Ôn tập &amp; Câu làm sai</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Tự động gom các câu trả lời sai và câu bạn đã đánh dấu sao để ôn nhanh trước ngày thi.</p>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+              <button data-revfilter="wrong" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${state.reviewFilter === 'wrong' ? 'bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-300 shadow-sm' : 'text-slate-600 dark:text-slate-400'}">Câu làm sai (${wrongTotal})</button>
+              <button data-revfilter="bookmarked" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${state.reviewFilter === 'bookmarked' ? 'bg-white dark:bg-slate-900 text-amber-600 dark:text-amber-300 shadow-sm' : 'text-slate-600 dark:text-slate-400'}">Đã đánh dấu (${bmTotal})</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              ${['all', '5', '6', '7'].map(p => `
+                <button data-revpart="${p}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${state.reviewPart === p ? 'bg-brand-600 text-white border-brand-600' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">
+                  ${p === 'all' ? 'Tất cả' : 'Part ' + p}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-10 text-center">
+              <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 mx-auto flex items-center justify-center mb-3">
+                <i data-lucide="inbox" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 dark:text-white mb-1">Chưa có câu hỏi nào ở mục này</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">
+                ${state.reviewFilter === 'wrong' ? 'Tuyệt vời! Bạn chưa có câu làm sai nào trong bộ lọc này.' : 'Nhấn biểu tượng dấu trang (Bookmark) ở bất kỳ câu hỏi nào để lưu lại ôn tập.'}
+              </p>
+              <button data-goto="part5" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition">Luyện Part 5 ngay</button>
+            </div>
+          ` : `
+            <div class="space-y-4">
+              ${filtered.map(q => {
+                const a = state.answers[q.id];
+                const isBm = state.bookmarks.includes(q.id);
+                return `
+                  <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold">Part ${q.part} · Câu ${q.num}</span>
+                        ${q.topic ? `<span class="px-2.5 py-0.5 rounded-lg bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-200 text-xs font-medium">${getTopicTitle(q.topic)}</span>` : ''}
+                      </div>
+                      <button data-bookmark="${q.id}" class="p-1.5 rounded-lg border transition ${isBm ? 'bg-amber-50 border-amber-300 text-amber-600 dark:bg-amber-900/40 dark:border-amber-700' : 'border-slate-200 dark:border-slate-700 text-slate-400'}">
+                        <i data-lucide="bookmark" class="w-3.5 h-3.5 ${isBm ? 'fill-current' : ''}"></i>
+                      </button>
+                    </div>
+                    <p class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">${q.text}</p>
+                    <div class="text-xs sm:text-sm space-y-1">
+                      ${a ? `<div class="text-rose-600 dark:text-rose-400">Bạn đã chọn: <strong>(${letters[a.selected]}) ${q.options[a.selected]}</strong></div>` : ''}
+                      <div class="text-emerald-700 dark:text-emerald-300">Đáp án đúng: <strong>(${letters[q.answer]}) ${q.options[q.answer]}</strong></div>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                      <strong>Giải thích:</strong> ${q.explanation}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. MASTER RENDER & EVENT BINDING
+    // =========================================================================
+    function render() {
+      applyTheme();
+      updateNavActive();
+      updateTimerButtonStyle();
+      const root = document.getElementById('appRoot');
+      if (state.activeTab === 'dashboard') root.innerHTML = renderDashboard();
+      else if (state.activeTab === 'grammar') root.innerHTML = renderGrammar();
+      else if (state.activeTab === 'part5') root.innerHTML = renderPart5();
+      else if (state.activeTab === 'part6') root.innerHTML = renderPart6();
+      else if (state.activeTab === 'part7') root.innerHTML = renderPart7();
+      else if (state.activeTab === 'review') root.innerHTML = renderReview();
+
+      bindViewEvents();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function bindViewEvents() {
+      // Quick go-to buttons
+      document.querySelectorAll('[data-goto]').forEach(el => {
+        el.addEventListener('click', () => setTab(el.dataset.goto));
+      });
+
+      // Reset modal
+      const openResetBtn = document.getElementById('openResetModalBtn');
+      if (openResetBtn) {
+        openResetBtn.addEventListener('click', () => {
+          document.getElementById('resetModal').classList.remove('hidden');
+        });
+      }
+
+      // Grammar: learned toggle & practice jump
+      document.querySelectorAll('[data-toggle-learned]').forEach(el => {
+        el.addEventListener('click', () => {
+          const id = el.dataset.toggleLearned;
+          if (state.learnedTopics.includes(id)) {
+            state.learnedTopics = state.learnedTopics.filter(x => x !== id);
+            showToast('Đã bỏ đánh dấu chủ điểm', 'info');
+          } else {
+            state.learnedTopics.push(id);
+            showToast('Đã đánh dấu thuộc chủ điểm!', 'success');
+          }
+          saveState();
+          render();
+        });
+      });
+
+      // Grammar: generate new example from curated pool (Zenlish / Study4 / ETS patterns)
+      document.querySelectorAll('[data-gen-example]').forEach(el => {
+        el.addEventListener('click', () => {
+          const tid = el.dataset.genExample;
+          const pool = EXTRA_EXAMPLES_POOL[tid] || [];
+          const existing = state.customExamples[tid] || [];
+          const available = pool.filter(p => !existing.some(c => c.en === p.en));
+          if (available.length === 0) {
+            state.openAddFormTopic = tid;
+            state.expandedGrammarCards[tid] = true;
+            showToast('Đã nạp hết ngân hàng mẫu — hãy dán thêm câu mới từ Zenlish/Study4!', 'info');
+            render();
+            return;
+          }
+          const picked = available[0];
+          state.customExamples[tid] = [...existing, { ...picked }];
+          state.expandedGrammarCards[tid] = true;
+          saveState();
+          showToast(`Đã thêm ví dụ mới (${picked.source})!`, 'success');
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-open-add]').forEach(el => {
+        el.addEventListener('click', () => {
+          const tid = el.dataset.openAdd;
+          state.openAddFormTopic = state.openAddFormTopic === tid ? null : tid;
+          if (state.openAddFormTopic === tid) state.expandedGrammarCards[tid] = true;
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-toggle-expand]').forEach(el => {
+        el.addEventListener('click', () => {
+          const tid = el.dataset.toggleExpand;
+          state.expandedGrammarCards[tid] = !state.expandedGrammarCards[tid];
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-del-example]').forEach(el => {
+        el.addEventListener('click', () => {
+          const tid = el.dataset.delExample;
+          const idx = Number(el.dataset.delIdx);
+          const existing = state.customExamples[tid] || [];
+          state.customExamples[tid] = existing.filter((_, i) => i !== idx);
+          saveState();
+          showToast('Đã xóa ví dụ tùy chỉnh', 'info');
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-add-form]').forEach(form => {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const tid = form.dataset.addForm;
+          const fd = new FormData(form);
+          const en = String(fd.get('en') || '').trim();
+          const vi = String(fd.get('vi') || '').trim();
+          const source = String(fd.get('source') || 'Tự ghi chú');
+          if (!en || !vi) return;
+          const existing = state.customExamples[tid] || [];
+          state.customExamples[tid] = [...existing, { en, vi, source }];
+          state.expandedGrammarCards[tid] = true;
+          state.openAddFormTopic = null;
+          saveState();
+          showToast(`Đã lưu ví dụ mới từ ${source}!`, 'success');
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-practice-topic]').forEach(el => {
+        el.addEventListener('click', () => {
+          state.p5FilterTopic = el.dataset.practiceTopic;
+          state.p5Index = 0;
+          state.p5ExamSubmitted = false;
+          setTab('part5');
+        });
+      });
+
+      // Bookmark toggles
+      document.querySelectorAll('[data-bookmark]').forEach(el => {
+        el.addEventListener('click', () => {
+          const id = el.dataset.bookmark;
+          if (state.bookmarks.includes(id)) {
+            state.bookmarks = state.bookmarks.filter(x => x !== id);
+            showToast('Đã bỏ lưu câu hỏi', 'info');
+          } else {
+            state.bookmarks.push(id);
+            showToast('Đã lưu vào Sổ tay Ôn tập', 'success');
+          }
+          saveState();
+          render();
+        });
+      });
+
+      // Part 5 controls
+      const p5Select = document.getElementById('p5TopicSelect');
+      if (p5Select) {
+        p5Select.addEventListener('change', (e) => {
+          state.p5FilterTopic = e.target.value;
+          state.p5Index = 0;
+          state.p5ExamSubmitted = false;
+          render();
+        });
+      }
+      document.querySelectorAll('[data-p5mode]').forEach(el => {
+        el.addEventListener('click', () => {
+          state.p5Mode = el.dataset.p5mode;
+          state.p5ExamSubmitted = false;
+          render();
+        });
+      });
+      document.querySelectorAll('[data-p5jump]').forEach(el => {
+        el.addEventListener('click', () => {
+          state.p5Index = Number(el.dataset.p5jump);
+          render();
+        });
+      });
+      document.querySelectorAll('[data-p5opt]').forEach(el => {
+        el.addEventListener('click', () => {
+          const qid = el.dataset.qid;
+          const idx = Number(el.dataset.p5opt);
+          const q = getAllP5Questions().find(x => x.id === qid);
+          if (!q) return;
+          state.answers[qid] = { selected: idx, correct: idx === q.answer, part: 5, topic: q.topic };
+          saveState();
+          render();
+        });
+      });
+      const p5Prev = document.getElementById('p5PrevBtn');
+      if (p5Prev) p5Prev.addEventListener('click', () => { if (state.p5Index > 0) { state.p5Index -= 1; render(); } });
+      const p5Next = document.getElementById('p5NextBtn');
+      if (p5Next) p5Next.addEventListener('click', () => { if (state.p5Index < getFilteredP5().length - 1) { state.p5Index += 1; render(); } });
+      const p5GenAi = document.getElementById('p5GenAiBtn');
+      if (p5GenAi) {
+        p5GenAi.addEventListener('click', () => {
+          const newQ = createAiP5Question(state.p5FilterTopic);
+          state.customP5Questions = [...(state.customP5Questions || []), newQ];
+          const updatedList = getFilteredP5();
+          state.p5Index = Math.max(0, updatedList.length - 1);
+          state.p5ExamSubmitted = false;
+          saveState();
+          showToast(`Đã tạo câu hỏi mới (${getTopicTitle(newQ.topic)})!`, 'success');
+          render();
+        });
+      }
+      document.querySelectorAll('[data-del-p5]').forEach(el => {
+        el.addEventListener('click', () => {
+          const id = el.dataset.delP5;
+          state.customP5Questions = (state.customP5Questions || []).filter(q => q.id !== id);
+          delete state.answers[id];
+          state.bookmarks = state.bookmarks.filter(x => x !== id);
+          const list = getFilteredP5();
+          if (state.p5Index >= list.length) state.p5Index = Math.max(0, list.length - 1);
+          saveState();
+          showToast('Đã xóa câu hỏi AI', 'info');
+          render();
+        });
+      });
+      const p5RetryWrong = document.getElementById('p5RetryWrongBtn');
+      if (p5RetryWrong) {
+        p5RetryWrong.addEventListener('click', () => {
+          const list = getFilteredP5();
+          const firstWrongIdx = list.findIndex(q => state.answers[q.id] && !state.answers[q.id].correct);
+          list.forEach(q => {
+            if (state.answers[q.id] && !state.answers[q.id].correct) delete state.answers[q.id];
+          });
+          if (firstWrongIdx >= 0) state.p5Index = firstWrongIdx;
+          state.p5ExamSubmitted = false;
+          saveState();
+          showToast('Đã xóa đáp án các câu sai để bạn làm lại cho thuộc!', 'info');
+          render();
+        });
+      }
+      const p5RetryAll = document.getElementById('p5RetryAllBtn');
+      if (p5RetryAll) {
+        p5RetryAll.addEventListener('click', () => {
+          getFilteredP5().forEach(q => { delete state.answers[q.id]; });
+          state.p5Index = 0;
+          state.p5ExamSubmitted = false;
+          saveState();
+          showToast('Đã đặt lại bộ câu hỏi để luyện lại từ đầu!', 'info');
+          render();
+        });
+      }
+      const p5Submit = document.getElementById('p5ExamSubmitBtn');
+      if (p5Submit) {
+        p5Submit.addEventListener('click', () => {
+          if (state.p5ExamSubmitted) {
+            getFilteredP5().forEach(q => { delete state.answers[q.id]; });
+            state.p5ExamSubmitted = false;
+            state.p5Index = 0;
+            saveState();
+            showToast('Đã xóa bài làm cũ để làm lại', 'info');
+          } else {
+            state.p5ExamSubmitted = true;
+            showToast('Đã nộp bài! Kiểm tra giải thích bên dưới.', 'success');
+          }
+          render();
+        });
+      }
+
+      // Part 6 controls
+      document.querySelectorAll('[data-p6set]').forEach(el => {
+        el.addEventListener('click', () => {
+          state.p6SetIndex = Number(el.dataset.p6set);
+          render();
+        });
+      });
+      document.querySelectorAll('[data-p6opt]').forEach(el => {
+        el.addEventListener('click', () => {
+          const bid = el.dataset.bid;
+          const idx = Number(el.dataset.p6opt);
+          const set = PART6_PASSAGES[state.p6SetIndex];
+          if (state.p6Checked[set.id]) return; // lock while reviewing
+          const b = set.blanks.find(x => x.id === bid);
+          state.answers[bid] = { selected: idx, correct: idx === b.answer, part: 6, topic: b.topic };
+          saveState();
+          render();
+        });
+      });
+      document.querySelectorAll('[data-focus-blank]').forEach(el => {
+        el.addEventListener('click', () => {
+          const target = document.getElementById('card_' + el.dataset.focusBlank);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            target.classList.add('ring-2', 'ring-brand-500');
+            setTimeout(() => target.classList.remove('ring-2', 'ring-brand-500'), 1200);
+          }
+        });
+      });
+      const p6Check = document.getElementById('p6CheckBtn');
+      if (p6Check) {
+        p6Check.addEventListener('click', () => {
+          const set = PART6_PASSAGES[state.p6SetIndex];
+          if (state.p6Checked[set.id]) {
+            set.blanks.forEach(b => delete state.answers[b.id]);
+            delete state.p6Checked[set.id];
+            showToast('Đã đặt lại đoạn văn để làm lại', 'info');
+          } else {
+            state.p6Checked[set.id] = true;
+            showToast('Đã chấm điểm đoạn văn Part 6!', 'success');
+          }
+          saveState();
+          render();
+        });
+      }
+
+      // Part 7 controls
+      document.querySelectorAll('[data-p7set]').forEach(el => {
+        el.addEventListener('click', () => {
+          state.p7SetIndex = Number(el.dataset.p7set);
+          render();
+        });
+      });
+      document.querySelectorAll('[data-p7opt]').forEach(el => {
+        el.addEventListener('click', () => {
+          const qid = el.dataset.qid;
+          const idx = Number(el.dataset.p7opt);
+          const set = PART7_SETS[state.p7SetIndex];
+          if (state.p7Checked[set.id]) return;
+          const q = set.questions.find(x => x.id === qid);
+          state.answers[qid] = { selected: idx, correct: idx === q.answer, part: 7 };
+          saveState();
+          render();
+        });
+      });
+      const p7Check = document.getElementById('p7CheckBtn');
+      if (p7Check) {
+        p7Check.addEventListener('click', () => {
+          const set = PART7_SETS[state.p7SetIndex];
+          if (state.p7Checked[set.id]) {
+            set.questions.forEach(q => delete state.answers[q.id]);
+            delete state.p7Checked[set.id];
+            showToast('Đã đặt lại bộ đọc hiểu Part 7', 'info');
+          } else {
+            state.p7Checked[set.id] = true;
+            showToast('Đã chấm điểm & làm nổi bật dẫn chứng!', 'success');
+          }
+          saveState();
+          render();
+        });
+      }
+      const evToggle = document.getElementById('toggleEvidenceBtn');
+      if (evToggle) {
+        evToggle.addEventListener('click', () => {
+          state.p7ShowEvidence = !state.p7ShowEvidence;
+          render();
+        });
+      }
+
+      // Review filters
+      document.querySelectorAll('[data-revfilter]').forEach(el => {
+        el.addEventListener('click', () => {
+          state.reviewFilter = el.dataset.revfilter;
+          render();
+        });
+      });
+      document.querySelectorAll('[data-revpart]').forEach(el => {
+        el.addEventListener('click', () => {
+          state.reviewPart = el.dataset.revpart;
+          render();
+        });
+      });
+    }
+
+    // Global static listeners
+    document.getElementById('brandBtn').addEventListener('click', () => setTab('dashboard'));
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => setTab(btn.dataset.tab));
+    });
+    document.getElementById('darkModeBtn').addEventListener('click', () => {
+      state.darkMode = !state.darkMode;
+      saveState();
+      applyTheme();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+    });
+    document.getElementById('timerToggleBtn').addEventListener('click', toggleTimer);
+
+    // Reset modal buttons
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      document.getElementById('resetModal').classList.add('hidden');
+    });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      state.learnedTopics = [];
+      state.customExamples = {};
+      state.customP5Questions = [];
+      state.expandedGrammarCards = {};
+      state.openAddFormTopic = null;
+      state.bookmarks = [];
+      state.answers = {};
+      state.p6Checked = {};
+      state.p7Checked = {};
+      state.p5ExamSubmitted = false;
+      state.p5Index = 0;
+      state.timerSeconds = 0;
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; state.timerRunning = false; }
+      const tEl = document.getElementById('headerTimerText');
+      if (tEl) tEl.textContent = '00:00';
+      saveState();
+      document.getElementById('resetModal').classList.add('hidden');
+      showToast('Đã đặt lại toàn bộ tiến độ học', 'info');
+      render();
+    });
+
+    // Keyboard shortcuts for Part 5
+    document.addEventListener('keydown', (e) => {
+      if (state.activeTab !== 'part5') return;
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+      const list = getFilteredP5();
+      const q = list[state.p5Index];
+      if (!q) return;
+      const key = e.key.toLowerCase();
+      const map = { a: 0, b: 1, c: 2, d: 3 };
+      if (key in map) {
+        state.answers[q.id] = { selected: map[key], correct: map[key] === q.answer, part: 5, topic: q.topic };
+        saveState();
+        render();
+      } else if (e.key === 'ArrowRight') {
+        if (state.p5Index < list.length - 1) { state.p5Index += 1; render(); }
+      } else if (e.key === 'ArrowLeft') {
+        if (state.p5Index > 0) { state.p5Index -= 1; render(); }
+      }
+    });
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
