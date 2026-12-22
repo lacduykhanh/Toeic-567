@@ -124,6 +124,9 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6" id="appRoot"></main>
 
+  <!-- Global Floating AI TOEIC Drawer (shown on non-Part-5 tabs) -->
+  <div id="globalChatRoot"></div>
+
   <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
@@ -1694,6 +1697,486 @@
       }
     ];
 
+
+    // =========================================================================
+    // 4B. AI TUTOR CHAT ENGINE (BUILTIN SMART ANALYZER + OPTIONAL GEMINI API)
+    // =========================================================================
+    const EXACT_POS_DICT = {
+      // Word form tricky & common options
+      approve: ['Động từ (V)', 'phê duyệt'],
+      approved: ['Động từ V2/V3 hoặc Tính từ', 'đã phê duyệt / được phê duyệt'],
+      approval: ['Danh từ (N) — bẫy đuôi -al!', 'sự phê duyệt'],
+      approvingly: ['Trạng từ (Adv)', 'một cách tán thành'],
+      detail: ['Danh từ (N) / Động từ (V)', 'chi tiết / nêu chi tiết'],
+      details: ['Danh từ số nhiều (N) / Động từ (V-s)', 'các chi tiết'],
+      detailed: ['Tính từ (Adj — dạng V-ed)', 'chi tiết, kỹ lưỡng'],
+      detailedly: ['Trạng từ (Adv)', 'một cách chi tiết (ít dùng)'],
+      consistent: ['Tính từ (Adj)', 'nhất quán, liên tục'],
+      consistently: ['Trạng từ (Adv)', 'một cách nhất quán'],
+      consistency: ['Danh từ (N)', 'tính nhất quán'],
+      consist: ['Động từ (V)', 'bao gồm (consist of)'],
+      reason: ['Danh từ (N) / Động từ (V)', 'lý do / suy luận'],
+      reasonable: ['Tính từ (Adj)', 'hợp lý'],
+      reasonably: ['Trạng từ (Adv)', 'một cách hợp lý'],
+      reasoning: ['Danh từ (N) / V-ing', 'lập luận'],
+      satisfy: ['Động từ (V)', 'làm hài lòng'],
+      satisfies: ['Động từ (V-s)', 'làm hài lòng'],
+      satisfactory: ['Tính từ (Adj)', 'đạt yêu cầu, hài lòng'],
+      satisfaction: ['Danh từ (N)', 'sự hài lòng'],
+      efficiency: ['Danh từ (N)', 'hiệu suất, tính hiệu quả'],
+      efficiencies: ['Danh từ số nhiều (N)', 'các hiệu quả'],
+      efficient: ['Tính từ (Adj)', 'hiệu quả, năng suất'],
+      efficiently: ['Trạng từ (Adv)', 'một cách hiệu quả'],
+      unusual: ['Tính từ (Adj)', 'bất thường'],
+      unusually: ['Trạng từ (Adv)', 'một cách bất thường'],
+      unusualness: ['Danh từ (N)', 'sự bất thường'],
+      usualness: ['Danh từ (N)', 'tính thông thường'],
+      profession: ['Danh từ (N)', 'nghề nghiệp'],
+      professional: ['Tính từ (Adj) / Danh từ (N)', 'chuyên nghiệp'],
+      professionally: ['Trạng từ (Adv)', 'một cách chuyên nghiệp'],
+      professionalism: ['Danh từ (N)', 'tính chuyên nghiệp'],
+      cost: ['Danh từ (N) / Động từ (V)', 'chi phí / tốn'],
+      costs: ['Danh từ số nhiều / Động từ V-s', 'các chi phí'],
+      costing: ['Danh từ / V-ing', 'việc tính chi phí'],
+      costly: ['Tính từ (Adj) — bẫy đuôi -ly!', 'tốn kém, đắt đỏ'],
+      final: ['Tính từ (Adj)', 'cuối cùng'],
+      finally: ['Trạng từ (Adv)', 'cuối cùng thì'],
+      finality: ['Danh từ (N)', 'tính chung cuộc'],
+      finalize: ['Động từ (V)', 'chốt lại, hoàn tất'],
+      finalized: ['Tính từ / V2-V3', 'đã được chốt'],
+      finalizing: ['V-ing', 'đang chốt lại'],
+      finance: ['Danh từ (N) / Động từ (V)', 'tài chính / cấp vốn'],
+      finances: ['Danh từ số nhiều (N)', 'nguồn tài chính'],
+      financial: ['Tính từ (Adj)', 'thuộc tài chính'],
+      financially: ['Trạng từ (Adv)', 'về mặt tài chính'],
+      persuade: ['Động từ (V)', 'thuyết phục'],
+      persuasive: ['Tính từ (Adj)', 'có tính thuyết phục'],
+      persuasively: ['Trạng từ (Adv)', 'một cách thuyết phục'],
+      persuasion: ['Danh từ (N)', 'sự thuyết phục'],
+      accurate: ['Tính từ (Adj)', 'chính xác'],
+      accuracy: ['Danh từ (N)', 'độ chính xác'],
+      accurately: ['Trạng từ (Adv)', 'một cách chính xác'],
+      productive: ['Tính từ (Adj)', 'năng suất, hiệu quả'],
+      production: ['Danh từ (N)', 'sự sản xuất'],
+      productively: ['Trạng từ (Adv)', 'một cách năng suất'],
+      produce: ['Động từ (V)', 'sản xuất'],
+      reliable: ['Tính từ (Adj)', 'đáng tin cậy'],
+      reliability: ['Danh từ (N)', 'độ tin cậy'],
+      reliably: ['Trạng từ (Adv)', 'một cách đáng tin cậy'],
+      rely: ['Động từ (V)', 'dựa vào (rely on)'],
+      competitive: ['Tính từ (Adj)', 'có tính cạnh tranh'],
+      competition: ['Danh từ (N)', 'sự cạnh tranh'],
+      competitively: ['Trạng từ (Adv)', 'một cách cạnh tranh'],
+      compete: ['Động từ (V)', 'cạnh tranh'],
+      prompt: ['Tính từ (Adj) / Động từ (V)', 'nhanh chóng, kịp thời'],
+      promptly: ['Trạng từ (Adv)', 'ngay lập tức'],
+      promptness: ['Danh từ (N)', 'sự nhanh chóng'],
+      careful: ['Tính từ (Adj)', 'cẩn thận'],
+      carefully: ['Trạng từ (Adv)', 'một cách cẩn thận'],
+      carefulness: ['Danh từ (N)', 'sự cẩn thận'],
+      smooth: ['Tính từ (Adj)', 'trơn tru'],
+      smoothly: ['Trạng từ (Adv)', 'một cách trơn tru'],
+      smoothness: ['Danh từ (N)', 'sự trơn tru'],
+      informative: ['Tính từ (Adj)', 'nhiều thông tin hữu ích'],
+      inform: ['Động từ (V)', 'thông báo'],
+      informed: ['Tính từ (người được báo)', 'có nắm thông tin'],
+      informing: ['V-ing', 'đang thông báo'],
+      // Conjunctions / Preps / Pronouns / Relative
+      although: ['Liên từ (+ S+V)', 'mặc dù'],
+      'even though': ['Liên từ (+ S+V)', 'mặc dù'],
+      though: ['Liên từ (+ S+V)', 'mặc dù'],
+      despite: ['Giới từ (+ N/V-ing)', 'mặc dù'],
+      'in spite of': ['Giới từ (+ N/V-ing)', 'mặc dù'],
+      because: ['Liên từ (+ S+V)', 'bởi vì'],
+      since: ['Liên từ (+ S+V) / Giới từ', 'bởi vì / kể từ khi'],
+      'because of': ['Giới từ (+ N/V-ing)', 'bởi vì'],
+      'due to': ['Giới từ (+ N/V-ing)', 'do, bởi vì'],
+      'except for': ['Giới từ (+ N/V-ing)', 'ngoại trừ'],
+      'prior to': ['Giới từ (+ N/V-ing)', 'trước khi (= before)'],
+      'so that': ['Liên từ (+ S+V)', 'để mà (mục đích)'],
+      'in order to': ['Cụm giới từ (+ V0)', 'để làm gì'],
+      while: ['Liên từ (+ S+V)', 'trong khi / mặc dù'],
+      during: ['Giới từ (+ cụm N)', 'trong suốt (một sự kiện)'],
+      throughout: ['Giới từ (+ cụm N)', 'trong suốt (khắp/toàn bộ)'],
+      before: ['Liên từ / Giới từ (+ N/V-ing)', 'trước khi'],
+      until: ['Liên từ / Giới từ', 'cho đến khi'],
+      unless: ['Liên từ điều kiện (= if not)', 'trừ khi'],
+      'provided that': ['Liên từ điều kiện', 'miễn là'],
+      whereas: ['Liên từ tương phản (+ S+V)', 'trong khi đó'],
+      however: ['Trạng từ liên kết (; however,)', 'tuy nhiên'],
+      'but also': ['Liên từ tương quan', 'mà còn (đi với not only)'],
+      who: ['Đại từ quan hệ (người — S)', 'người mà (theo sau là V)'],
+      whom: ['Đại từ quan hệ (người — O)', 'người mà (theo sau là S+V)'],
+      whose: ['Đại từ quan hệ (sở hữu)', 'của người/vật (+ N)'],
+      which: ['Đại từ quan hệ (vật)', 'cái mà (dùng được sau dấu phẩy/giới từ)'],
+      that: ['Đại từ quan hệ (người/vật)', 'không dùng sau dấu phẩy (,) hay giới từ'],
+      what: ['Đại từ nghi vấn/mệnh đề N', 'cái gì / điều mà'],
+      where: ['Trạng từ quan hệ (nơi chốn)', 'nơi mà (+ S+V)'],
+      those: ['Đại từ chỉ định số nhiều', 'những người/cái đó'],
+      it: ['Đại từ tân ngữ / chủ ngữ', 'nó'],
+      its: ['Tính từ sở hữu (+ N)', 'của nó'],
+      "it’s": ['Viết tắt của it is / it has', 'nó là / nó đã'],
+      "it's": ['Viết tắt của it is / it has', 'nó là / nó đã'],
+      itself: ['Đại từ phản thân', 'chính nó'],
+      they: ['Đại từ chủ ngữ', 'họ'],
+      them: ['Đại từ tân ngữ', 'họ (sau V / giới từ)'],
+      their: ['Tính từ sở hữu (+ N)', 'của họ'],
+      theirs: ['Đại từ sở hữu (đứng 1 mình)', 'cái của họ'],
+      themselves: ['Đại từ phản thân', 'tự họ / chính họ'],
+      we: ['Đại từ chủ ngữ', 'chúng tôi'],
+      us: ['Đại từ tân ngữ', 'chúng tôi (sau V / giới từ)'],
+      our: ['Tính từ sở hữu (+ N)', 'của chúng tôi'],
+      ours: ['Đại từ sở hữu (đứng 1 mình)', 'cái của chúng tôi'],
+      she: ['Đại từ chủ ngữ', 'cô ấy'],
+      her: ['Tính từ sở hữu / Tân ngữ', 'của cô ấy / cô ấy'],
+      hers: ['Đại từ sở hữu (đứng 1 mình)', 'cái của cô ấy'],
+      herself: ['Đại từ phản thân', 'chính cô ấy'],
+      another: ['Từ hạn định (+ N số ít)', 'một cái khác'],
+      other: ['Từ hạn định (+ N nhiều/không đếm)', 'các ... khác'],
+      others: ['Đại từ (đứng 1 mình)', 'những người/cái khác'],
+      'the others': ['Đại từ (đã xác định)', 'những cái còn lại cuối cùng'],
+      should: ['Đảo ngữ điều kiện loại 1', 'Nếu... (Should + S + V0)'],
+      were: ['Đảo ngữ điều kiện loại 2', 'Nếu... (Were + S + ...)'],
+      had: ['Đảo ngữ điều kiện loại 3', 'Nếu... (Had + S + V3)'],
+      if: ['Liên từ điều kiện', 'nếu']
+    };
+
+    function classifyOptionPOS(word, topic) {
+      const w = String(word || '').trim().toLowerCase();
+      if (EXACT_POS_DICT[w]) return EXACT_POS_DICT[w];
+      if (topic === 'verb_tenses' || topic === 'passive_voice' || topic === 'subject_verb') {
+        if (w.startsWith('will have ')) return ['Thì Tương lai hoàn thành', 'chủ động'];
+        if (w.startsWith('will be ')) return ['Bị động Tương lai', 'be + V3/ed'];
+        if (w.startsWith('will ')) return ['Thì Tương lai đơn', 'will + V0'];
+        if (w.startsWith('had ')) return ['Thì Quá khứ hoàn thành', 'had + V3/ed'];
+        if (w.startsWith('has been ') || w.startsWith('have been ')) return ['Thì Hiện tại hoàn thành (bị động/tiếp diễn)', ''];
+        if (w.startsWith('has ') || w.startsWith('have ')) return ['Thì Hiện tại hoàn thành', 'has/have + V3/ed'];
+        if (w.startsWith('was ') || w.startsWith('were ')) return ['Quá khứ đơn (bị động)', 'was/were + V3/ed'];
+        if (w.startsWith('is ') || w.startsWith('are ')) return ['Hiện tại (bị động / tiếp diễn)', 'be + V3/V-ing'];
+        if (w.startsWith('be ')) return ['Động từ nguyên mẫu bị động', 'be + V3/ed'];
+      }
+      if (/ly$/.test(w) && !['friendly','timely','costly','likely','daily','monthly','weekly'].includes(w)) {
+        return ['Trạng từ (Adv)', 'nhận diện đuôi -ly'];
+      }
+      if (/(tion|sion|ment|ness|ity|ance|ence|ship|ism|acy)$/.test(w)) {
+        return ['Danh từ (N)', 'nhận diện hậu tố danh từ'];
+      }
+      if (/(ive|ous|able|ible|ful|less|ic|ical|ary|ory|ent|ant)$/.test(w)) {
+        return ['Tính từ (Adj)', 'nhận diện hậu tố tính từ'];
+      }
+      if (/al$/.test(w)) {
+        return ['Tính từ (Adj) — lưu ý vài từ là N (approval, proposal...)', 'hậu tố -al'];
+      }
+      if (/(ize|ise|ify|ate)$/.test(w)) {
+        return ['Động từ (V)', 'nhận diện hậu tố động từ'];
+      }
+      if (/ing$/.test(w)) {
+        return ['Dạng V-ing (Danh động từ / Phân từ chủ động)', 'đuôi -ing'];
+      }
+      if (/ed$/.test(w)) {
+        return ['Dạng V2/V3 hoặc Tính từ bị động (-ed)', 'đuôi -ed'];
+      }
+      return ['Dạng từ / Cấu trúc câu', 'xem vai trò trong ngữ cảnh câu'];
+    }
+
+    function buildBuiltinTutorReply(userMsg, q, userAnswerObj) {
+      const letters = ['A', 'B', 'C', 'D'];
+      const msg = String(userMsg || '').toLowerCase();
+      const topicObj = GRAMMAR_TOPICS.find(t => t.id === q.topic);
+
+      const formatBreakdown = () => {
+        const lines = q.options.map((opt, idx) => {
+          const [pos, note] = classifyOptionPOS(opt, q.topic);
+          const tag = idx === q.answer ? '✅ ĐÚNG' : (userAnswerObj && userAnswerObj.selected === idx ? '❌ Bạn chọn' : '•');
+          return `<div><strong>${tag} (${letters[idx]}) ${escapeHtml(opt)}:</strong> <span class="text-brand-700 dark:text-brand-300 font-medium">${escapeHtml(pos)}</span>${note ? ` — ${escapeHtml(note)}` : ''}</div>`;
+        }).join('');
+        return `<div class="space-y-1.5">
+          <div class="font-semibold text-slate-900 dark:text-white">Phân loại từ loại / chức năng 4 đáp án câu ${q.num}:</div>
+          ${lines}
+          <div class="pt-1.5 mt-1.5 border-t border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300">
+            <strong>Kết luận:</strong> Dấu hiệu <em>"${escapeHtml(q.clue)}"</em> → chọn <strong>(${letters[q.answer]}) ${escapeHtml(q.options[q.answer])}</strong>.
+          </div>
+        </div>`;
+      };
+
+      // Check if user asks about a specific word in the options
+      const matchedOptIdx = q.options.findIndex(opt => msg.includes(opt.toLowerCase()));
+      if (matchedOptIdx >= 0 && !/(cả|tất cả|còn lại|a b c|4 đáp án|abcd)/.test(msg)) {
+        const opt = q.options[matchedOptIdx];
+        const [pos, note] = classifyOptionPOS(opt, q.topic);
+        const isCorrect = matchedOptIdx === q.answer;
+        return `<div class="space-y-1.5">
+          <div><strong>(${letters[matchedOptIdx]}) ${escapeHtml(opt)}</strong> là <strong class="text-brand-700 dark:text-brand-300">${escapeHtml(pos)}</strong>${note ? ` (${escapeHtml(note)})` : ''}.</div>
+          <div>${isCorrect
+            ? `Đây là <strong>đáp án đúng</strong> vì khớp với dấu hiệu <em>"${escapeHtml(q.clue)}"</em>. ${escapeHtml(q.explanation)}`
+            : `Đáp án này <strong>chưa đúng</strong> cho vị trí chỗ trống. Câu này cần <strong>(${letters[q.answer]}) ${escapeHtml(q.options[q.answer])}</strong>. ${escapeHtml(q.explanation)}`}
+          </div>
+        </div>`;
+      }
+
+      // 1) Explicit request to break down the 4 options of THIS question
+      if (/(a\/b\/c\/d|a b c d|abcd|4 đáp án|bốn đáp án|phân loại|còn lại|mỗi đáp án|các đáp án|đáp án [abcd])/.test(msg)) {
+        return formatBreakdown();
+      }
+      // 2) General grammar / suffix / position / TOEIC concept questions FIRST (never hijack with A/B/C/D!)
+      if (/(đuôi|hậu tố|vị trí|đứng ở đâu|động từ nối|linking verb|để làm gì|khác nhau|phân biệt|cấu trúc đề|75 phút|part 7|part 6|collocation|bẫy)/.test(msg)) {
+        const gHit = buildGeneralToeicReply(userMsg);
+        if (gHit) return gHit;
+      }
+      if (/(tại sao|vì sao|sai|đúng|chọn|giải thích)/.test(msg)) {
+        const wrongPart = (userAnswerObj && !userAnswerObj.correct)
+          ? (() => {
+              const wrongWord = q.options[userAnswerObj.selected];
+              const [pos] = classifyOptionPOS(wrongWord, q.topic);
+              return `<div>Bạn đã chọn <strong>(${letters[userAnswerObj.selected]}) ${escapeHtml(wrongWord)}</strong> (${escapeHtml(pos)}) nên chưa khớp vị trí ngữ pháp.</div>`;
+            })()
+          : '';
+        return `<div class="space-y-1.5">
+          ${wrongPart}
+          <div><strong>Vì sao chọn (${letters[q.answer]}) ${escapeHtml(q.options[q.answer])}?</strong></div>
+          <div>${escapeHtml(q.explanation)}</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Dấu hiệu nhận biết: <em>${escapeHtml(q.clue)}</em></div>
+        </div>`;
+      }
+      if (/(mẹo|nhớ|nhanh|bẫy|công thức)/.test(msg)) {
+        const trap = topicObj && topicObj.traps && topicObj.traps[0] ? topicObj.traps[0] : '';
+        return `<div class="space-y-1.5">
+          <div><strong>Mẹo 3 giây cho ${escapeHtml(getTopicTitle(q.topic))}:</strong></div>
+          <div>${topicObj ? escapeHtml(topicObj.tip) : 'Nhìn 1 từ trước và 1 từ sau chỗ trống để xác định loại từ trước khi dịch.'}</div>
+          ${trap ? `<div class="text-xs bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 p-2 rounded-lg"><strong>Bẫy hay gặp:</strong> ${trap}</div>` : ''}
+        </div>`;
+      }
+      if (/(dịch|nghĩa|từ vựng)/.test(msg)) {
+        return `<div class="space-y-1.5">
+          <div><strong>Dịch nghĩa câu ${q.num}:</strong> ${escapeHtml(q.viTrans)}</div>
+          <div class="text-xs text-slate-600 dark:text-slate-300">Đáp án điền vào: <strong>${escapeHtml(q.options[q.answer])}</strong> (${escapeHtml(classifyOptionPOS(q.options[q.answer], q.topic)[0])}).</div>
+        </div>`;
+      }
+      // Check broader TOEIC grammar knowledge (e.g., linking verbs, tenses, traps...)
+      const generalMatch = buildGeneralToeicReply(userMsg);
+      if (generalMatch) return generalMatch;
+
+      // Honest fallback instead of random A/B/C/D dump!
+      return `<div class="space-y-2">
+        <div>Câu hỏi này nằm ngoài bộ giải thích ngoại tuyến nên mình chưa trả lời tự do chuẩn như Gemini được.</div>
+        <div class="text-xs text-slate-600 dark:text-slate-300">Bạn có 2 cách để có câu trả lời chuẩn như chat trực tiếp với Gemini:</div>
+        <div class="flex flex-wrap gap-1.5">
+          <button data-open-key-setup class="px-2.5 py-1.5 rounded-lg bg-brand-600 text-white text-[11px] font-semibold hover:bg-brand-700 transition">⚙️ Gắn Gemini API Key miễn phí</button>
+          <button data-copy-to-gemini="${escapeHtml(userMsg)}" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100 text-[11px] font-semibold hover:bg-slate-300 transition">↗ Copy gửi thẳng sang Gemini</button>
+        </div>
+      </div>`;
+    }
+
+
+    function buildGeneralToeicReply(userMsg) {
+      const msg = String(userMsg || '').toLowerCase();
+
+      // Specific word lookup even in general mode!
+      const words = msg.replace(/[?!.,;:()]/g, ' ').split(/\s+/).filter(w => w.length >= 2);
+      for (const w of words) {
+        if (EXACT_POS_DICT[w] && /(là gì|loại từ|danh|động|tính|trạng|nghĩa|đuôi)/.test(msg)) {
+          const [pos, note] = EXACT_POS_DICT[w];
+          return `<div class="space-y-1">
+            <div><strong>"${escapeHtml(w)}"</strong> thuộc loại: <strong class="text-brand-700 dark:text-brand-300">${escapeHtml(pos)}</strong></div>
+            ${note ? `<div class="text-xs text-slate-600 dark:text-slate-300">Nghĩa / lưu ý: ${escapeHtml(note)}.</div>` : ''}
+          </div>`;
+        }
+      }
+
+      if (/(cấu trúc|bao nhiêu câu|thời gian|phân bổ|75 phút|120 phút|điểm|thang điểm)/.test(msg)) {
+        return `<div class="space-y-1.5">
+          <div class="font-semibold text-slate-900 dark:text-white">Cấu trúc & phân bổ thời gian TOEIC Reading (75 phút / 100 câu):</div>
+          <div>• <strong>Part 5 (30 câu: 101–130):</strong> ~10–12 phút (20–25s/câu ngữ pháp, 30–40s/câu từ vựng).</div>
+          <div>• <strong>Part 6 (16 câu: 131–146):</strong> ~8–10 phút (đọc mạch để điền câu & từ nối).</div>
+          <div>• <strong>Part 7 (54 câu: 147–200):</strong> ~53–57 phút (29 câu đoạn đơn + 25 câu đoạn đôi/ba).</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Tổng cả Listening + Reading là 200 câu / 120 phút (thang 990 điểm).</div>
+        </div>`;
+      }
+      if (/(part 7|đọc hiểu|đoạn đôi|đoạn ba|nhanh hơn|skimming|scanning|paraphrase)/.test(msg)) {
+        return `<div class="space-y-1.5">
+          <div class="font-semibold text-slate-900 dark:text-white">Chiến lược làm TOEIC Part 7 nhanh & chính xác:</div>
+          <div>1. <strong>Đọc câu hỏi trước</strong>, gạch chân từ khóa riêng (tên, ngày, số tiền, email).</div>
+          <div>2. <strong>Quét bài theo vị trí:</strong> Câu đầu thường ở đoạn 1, câu chi tiết đi lần lượt từ trên xuống.</div>
+          <div>3. <strong>Cảnh giác paraphrase:</strong> Đáp án đúng hiếm khi chép nguyên văn (vd: <em>at no cost</em> = <em>free</em>; <em>refund</em> = <em>money back</em>).</div>
+          <div>4. <strong>Câu NOT / EXCEPT:</strong> Để làm cuối sau khi đã nắm hết thông tin đoạn văn.</div>
+        </div>`;
+      }
+      if (/(part 6|điền câu|điền đoạn)/.test(msg)) {
+        return `<div class="space-y-1.5">
+          <div class="font-semibold text-slate-900 dark:text-white">Mẹo làm TOEIC Part 6 ăn trọn điểm:</div>
+          <div>• Với chỗ trống <strong>ngữ pháp/từ loại</strong>: vẫn nhìn trước/sau chỗ trống như Part 5.</div>
+          <div>• Với chỗ trống <strong>điền cả câu</strong>: đọc kỹ <strong>1 câu TRƯỚC</strong> và <strong>1 câu SAU</strong> để bắt đại từ thay thế (<em>this/these/it/such</em>) và mạch ý.</div>
+          <div>• Với <strong>trạng từ liên kết</strong> (<em>However, Therefore, Furthermore</em>): so sánh nghĩa 2 câu liền kề (tương phản / kết quả / bổ sung).</div>
+        </div>`;
+      }
+      if (/(tính từ.*(đuôi|hậu tố)|(đuôi|hậu tố).*tính từ)/.test(msg)) {
+        return `<div class="space-y-1.5">
+          <div class="font-semibold text-slate-900 dark:text-white">Các đuôi Tính từ (Adjective) hay gặp nhất trong TOEIC:</div>
+          <div>• <strong>-ive:</strong> effective, competitive, productive, informative</div>
+          <div>• <strong>-al / -ial:</strong> financial, professional, annual, regional</div>
+          <div>• <strong>-able / -ible:</strong> available, reliable, reasonable, flexible</div>
+          <div>• <strong>-ous / -ful / -less:</strong> various, successful, useful, seamless</div>
+          <div>• <strong>-ic / -ent / -ant / -ary:</strong> economic, efficient, consistent, temporary</div>
+          <div>• <strong>V-ed / V-ing:</strong> detailed, revised, attached, promising</div>
+          <div class="text-xs bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 p-2 rounded-lg"><strong>Bẫy đuôi -ly là Tính từ:</strong> <em>costly, timely, friendly, likely, daily, monthly</em>.</div>
+        </div>`;
+      }
+      if (/(danh từ.*(đuôi|hậu tố)|(đuôi|hậu tố).*danh từ)/.test(msg)) {
+        return `<div class="space-y-1.5">
+          <div class="font-semibold text-slate-900 dark:text-white">Các đuôi Danh từ (Noun) hay gặp nhất trong TOEIC:</div>
+          <div>• <strong>-tion / -sion:</strong> satisfaction, competition, production, decision</div>
+          <div>• <strong>-ment:</strong> agreement, department, equipment, improvement</div>
+          <div>• <strong>-ity / -ty:</strong> flexibility, reliability, quality, safety</div>
+          <div>• <strong>-ance / -ence / -cy:</strong> performance, convenience, efficiency, accuracy</div>
+          <div>• <strong>-ness / -ship / -er/-or/-ist:</strong> awareness, leadership, manager, specialist</div>
+          <div class="text-xs bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 p-2 rounded-lg"><strong>Bẫy đuôi -al là Danh từ:</strong> <em>approval, proposal, renewal, arrival, refusal, potential</em>.</div>
+        </div>`;
+      }
+      if (/(trạng từ.*(đuôi|hậu tố)|(đuôi|hậu tố).*trạng từ)/.test(msg)) {
+        return `<div class="space-y-1.5">
+          <div class="font-semibold text-slate-900 dark:text-white">Đuôi & vị trí Trạng từ (Adverb) trong TOEIC:</div>
+          <div>• Hầu hết trạng từ có dạng <strong>Tính từ + -ly</strong>: <em>efficiently, consistently, promptly, thoroughly, professionally</em>.</div>
+          <div>• <strong>Vị trí đứng:</strong> trước/sau động từ thường, trước tính từ (<em>highly competitive</em>), giữa trợ động từ & V chính (<em>has thoroughly reviewed</em>), hoặc đầu câu trước dấu phẩy.</div>
+          <div class="text-xs bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 p-2 rounded-lg"><strong>Tránh bẫy:</strong> <em>costly, timely, friendly, likely</em> có đuôi -ly nhưng là <strong>Tính từ</strong>!</div>
+        </div>`;
+      }
+      if (/(động từ.*(đuôi|hậu tố)|(đuôi|hậu tố).*động từ)/.test(msg)) {
+        return `<div class="space-y-1.5">
+          <div class="font-semibold text-slate-900 dark:text-white">Các đuôi Động từ (Verb) hay gặp nhất trong TOEIC:</div>
+          <div>• <strong>-ize / -ise:</strong> finalize, optimize, organize, authorize</div>
+          <div>• <strong>-ify:</strong> notify, verify, clarify, simplify</div>
+          <div>• <strong>-ate:</strong> evaluate, coordinate, allocate, negotiate</div>
+          <div>• <strong>-en:</strong> strengthen, widen, shorten, broaden</div>
+        </div>`;
+      }
+      if (/(hậu tố|đuôi|từ loại|word form|vị trí|đứng ở đâu|phân biệt -al|-ly)/.test(msg)) {
+        return `<div class="space-y-1.5">
+          <div class="font-semibold text-slate-900 dark:text-white">Bảng nhận diện nhanh hậu tố từ loại TOEIC:</div>
+          <div>• <strong>Danh từ (N):</strong> -tion, -sion, -ment, -ness, -ity, -ance/-ence.</div>
+          <div>• <strong>Tính từ (Adj):</strong> -ive, -al, -ous, -able/-ible, -ful, -ic, -ent.</div>
+          <div>• <strong>Trạng từ (Adv):</strong> Adj + -ly.</div>
+          <div>• <strong>Động từ (V):</strong> -ize, -ify, -ate, -en.</div>
+          <div class="text-xs bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 p-2 rounded-lg"><strong>Bẫy kinh điển:</strong> Đuôi <em>-al</em> nhưng là <strong>N</strong>: <em>approval, proposal, renewal, arrival, refusal</em>. Đuôi <em>-ly</em> nhưng là <strong>Adj</strong>: <em>costly, timely, friendly, likely</em>.</div>
+        </div>`;
+      }
+      if (/(thì|tense|since|for|by the time|as soon as|quá khứ|hiện tại|tương lai)/.test(msg)) {
+        return `<div class="space-y-1.5">
+          <div class="font-semibold text-slate-900 dark:text-white">Dấu hiệu chia thì hay ra nhất trong TOEIC:</div>
+          <div>• <strong>HTHT (have/has V3):</strong> since, for, recently, over the past [X] years, so far.</div>
+          <div>• <strong>TLHT (will have V3):</strong> by + mốc tương lai / by the time + S + V(HTĐ).</div>
+          <div>• <strong>QKHT (had V3):</strong> by the time + S + V2/ed.</div>
+          <div>• <strong>Bẫy:</strong> Sau <em>when, before, after, as soon as, until</em> chỉ tương lai → luôn dùng <strong>Hiện tại đơn</strong> (không dùng <em>will</em>).</div>
+        </div>`;
+      }
+      if (/(bị động|passive|chủ động|v-ing|v3|-ed|-ing|phân từ)/.test(msg)) {
+        return `<div class="space-y-1.5">
+          <div class="font-semibold text-slate-900 dark:text-white">Mẹo phân biệt Chủ động / Bị động & Phân từ:</div>
+          <div>• Nhìn <strong>ngay sau chỗ trống</strong>: Có tân ngữ (N) → ưu tiên Chủ động; Không có tân ngữ (gặp giới từ, <em>by</em>, <em>to V</em>, dấu câu) → ưu tiên <strong>Bị động</strong>.</div>
+          <div>• Nội động từ (<em>occur, happen, arrive, remain, consist of</em>) <strong>không bao giờ</strong> chia bị động.</div>
+          <div>• <strong>V-ing</strong> = tính chất gây ra; <strong>V3/ed</strong> = cảm xúc/trạng thái bị tác động.</div>
+        </div>`;
+      }
+      if (/(liên từ|giới từ|although|despite|because|while|during|however|therefore)/.test(msg)) {
+        return `<div class="space-y-1.5">
+          <div class="font-semibold text-slate-900 dark:text-white">Liên từ vs. Giới từ (bài chốt điểm Part 5):</div>
+          <div>• <strong>+ Mệnh đề (S + V) → Liên từ:</strong> although, even though, because, since, while, so that, provided that.</div>
+          <div>• <strong>+ Cụm N / V-ing → Giới từ:</strong> despite, in spite of, because of, due to, during, throughout, prior to.</div>
+          <div>• <strong>Trạng từ liên kết:</strong> however, therefore, furthermore (đứng sau dấu <code>;</code> hoặc <code>.</code> và trước dấu <code>,</code>).</div>
+        </div>`;
+      }
+      if (/(quan hệ|who|whom|whose|which|that|rút gọn)/.test(msg)) {
+        return `<div class="space-y-1.5">
+          <div class="font-semibold text-slate-900 dark:text-white">Mệnh đề quan hệ & Rút gọn:</div>
+          <div>• <strong>who</strong> + V (người làm S) | <strong>whom</strong> + S+V (người làm O)</div>
+          <div>• <strong>whose</strong> + Danh từ (sở hữu của người/vật)</div>
+          <div>• <strong>which</strong> (vật; dùng được sau dấu phẩy & giới từ) — <strong>that</strong> KHÔNG dùng sau dấu phẩy/giới từ.</div>
+          <div>• <strong>Rút gọn:</strong> Chủ động → V-ing; Bị động → V3/ed.</div>
+        </div>`;
+      }
+      if (/(hòa hợp|chủ ngữ|a number of|the number of|either|neither|each|every)/.test(msg)) {
+        return `<div class="space-y-1.5">
+          <div class="font-semibold text-slate-900 dark:text-white">Sự hòa hợp Chủ ngữ – Động từ:</div>
+          <div>• <strong>V số ít:</strong> Each / Every / One of + N nhiều / The number of + N nhiều / V-ing đầu câu.</div>
+          <div>• <strong>V số nhiều:</strong> A number of + N nhiều / Both A and B.</div>
+          <div>• <strong>Either/Neither A or/nor B:</strong> chia theo chủ ngữ đứng <strong>gần động từ nhất</strong>.</div>
+          <div>• <strong>A along with / together with B:</strong> chia theo chủ ngữ <strong>A</strong>.</div>
+        </div>`;
+      }
+      if (/(điều kiện|đảo ngữ|giả định|should|were|had|unless|suggest|recommend)/.test(msg)) {
+        return `<div class="space-y-1.5">
+          <div class="font-semibold text-slate-900 dark:text-white">Đảo ngữ điều kiện & Thể giả định TOEIC:</div>
+          <div>• Loại 1: <strong>Should</strong> + S + V0, S + will/please V0.</div>
+          <div>• Loại 2: <strong>Were</strong> + S + ..., S + would V0.</div>
+          <div>• Loại 3: <strong>Had</strong> + S + V3, S + would have V3.</div>
+          <div>• <strong>Thể giả định:</strong> suggest/recommend/request/insist/essential + that + S + <strong>V0</strong> (nguyên mẫu không chia).</div>
+        </div>`;
+      }
+      if (/(đại từ|pronoun|another|other|others|their|theirs|its|phản thân)/.test(msg)) {
+        return `<div class="space-y-1.5">
+          <div class="font-semibold text-slate-900 dark:text-white">Mẹo chọn Đại từ & Từ hạn định:</div>
+          <div>• Tính từ sở hữu (<em>their/our/its</em>) + <strong>bắt buộc có N sau</strong>.</div>
+          <div>• Đại từ sở hữu (<em>theirs/ours/hers</em>) đứng độc lập.</div>
+          <div>• <strong>another</strong> + N ít | <strong>other</strong> + N nhiều | <strong>others</strong> đứng 1 mình.</div>
+          <div>• <strong>by + -self/-selves</strong> = tự mình làm.</div>
+        </div>`;
+      }
+      if (/(động từ nối|linking verb|sound|seem|remain|become|appear|look|feel|taste|smell|stay)/.test(msg)) {
+        return `<div class="space-y-1.5">
+          <div class="font-semibold text-slate-900 dark:text-white">Động từ nối (Linking Verbs) dùng để làm gì?</div>
+          <div>Nó <strong>không diễn tả hành động</strong>, mà dùng để <strong>nối chủ ngữ với tính chất / trạng thái của chủ ngữ</strong> (hiểu nôm na có thể thay bằng <em>"is/are"</em>).</div>
+          <div>• <strong>Các từ hay ra TOEIC:</strong> <em>be, seem, appear, remain, stay, become, sound, look, feel, smell, taste, prove, grow</em>.</div>
+          <div>• <strong>Quy tắc vàng:</strong> Sau động từ nối luôn dùng <strong>Tính từ (Adj)</strong>, <strong>KHÔNG</strong> dùng Trạng từ (-ly).</div>
+          <div class="text-xs bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 p-2 rounded-lg">Ví dụ: <em>The proposal sounds <strong>reasonable</strong>.</em> (Đúng) — ≠ <em>reasonably</em> (Sai).</div>
+        </div>`;
+      }
+      if (/(từ vựng|collocation|học từ|ghi nhớ|ôn thi|lộ trình)/.test(msg)) {
+        return `<div class="space-y-1.5">
+          <div class="font-semibold text-slate-900 dark:text-white">Collocation & mẹo học từ vựng TOEIC nhanh:</div>
+          <div>• <em>be eligible for</em> (đủ điều kiện cho) · <em>be committed to + V-ing</em> (cam kết)</div>
+          <div>• <em>in compliance with</em> (tuân thủ) · <em>prior to + V-ing</em> (trước khi)</div>
+          <div>• <em>upon receipt of</em> (khi nhận được) · <em>at no additional cost</em> (miễn phí thêm)</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Học theo cụm từ đi kèm (collocation) giúp làm Part 5 từ vựng nhanh gấp đôi so với học từ đơn lẻ.</div>
+        </div>`;
+      }
+
+      return null;
+    }
+
+    async function askLiveGeminiIfConfigured(userMsg, q, userAnswerObj, isGeneral = false) {
+      const apiKey = (state.geminiApiKey || '').trim();
+      if (!apiKey) return null;
+      const letters = ['A', 'B', 'C', 'D'];
+      const chosen = userAnswerObj ? `(${letters[userAnswerObj.selected]}) ${q.options[userAnswerObj.selected]}` : 'chưa chọn';
+      const prompt = (isGeneral || !q)
+        ? [
+            'Bạn là gia sư TOEIC toàn diện (Listening, Reading Part 5-6-7, Speaking & Writing) thân thiện, trả lời rõ ràng, ngắn gọn, có ví dụ dễ nhớ bằng tiếng Việt.',
+            `Câu hỏi của người học: ${userMsg}`
+          ].join('\n')
+        : [
+            'Bạn là gia sư TOEIC Part 5 thân thiện, trả lời ngắn gọn, dễ hiểu bằng tiếng Việt (tối đa 160 từ). Nếu câu hỏi mở rộng sang kiến thức TOEIC xung quanh, cứ giải thích đầy đủ và tự nhiên.',
+            `Ngữ cảnh câu đang làm — Câu ${q.num}: ${q.text}`,
+            `Các đáp án: A) ${q.options[0]} | B) ${q.options[1]} | C) ${q.options[2]} | D) ${q.options[3]}`,
+            `Đáp án đúng: (${letters[q.answer]}) ${q.options[q.answer]}. Người học chọn: ${chosen}.`,
+            `Giải thích gốc: ${q.explanation}`,
+            `Câu hỏi của người học: ${userMsg}`
+          ].join('\n');
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) return null;
+        return `<div class="whitespace-pre-line">${escapeHtml(text).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')}</div>`;
+      } catch (e) {
+        return `<div class="text-rose-600 dark:text-rose-400 text-xs">Không kết nối được Gemini API (kiểm tra lại API Key ở nút ⚙️ hoặc mạng Internet). Tạm chuyển sang gợi ý nhanh:</div>` + (isGeneral ? '' : '');
+      }
+    }
+
     // =========================================================================
     // 5. STATE & PERSISTENCE
     // =========================================================================
@@ -1705,6 +2188,13 @@
       learnedTopics: [],
       customExamples: {},
       customP5Questions: [],
+      p5Chats: {},
+      chatMode: 'question',
+      generalChat: [],
+      globalChatOpen: false,
+      geminiApiKey: '',
+      showApiConfig: false,
+      aiLoadingQid: null,
       expandedGrammarCards: {},
       openAddFormTopic: null,
       bookmarks: [],
@@ -1732,7 +2222,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return { ...DEFAULT_STATE };
         const parsed = JSON.parse(raw);
-        return { ...DEFAULT_STATE, ...parsed, answers: parsed.answers || {}, learnedTopics: parsed.learnedTopics || [], customExamples: parsed.customExamples || {}, customP5Questions: parsed.customP5Questions || [], bookmarks: parsed.bookmarks || [], p6Checked: parsed.p6Checked || {}, p7Checked: parsed.p7Checked || {} };
+        return { ...DEFAULT_STATE, ...parsed, answers: parsed.answers || {}, learnedTopics: parsed.learnedTopics || [], customExamples: parsed.customExamples || {}, customP5Questions: parsed.customP5Questions || [], p5Chats: parsed.p5Chats || {}, generalChat: parsed.generalChat || [], geminiApiKey: parsed.geminiApiKey || '', bookmarks: parsed.bookmarks || [], p6Checked: parsed.p6Checked || {}, p7Checked: parsed.p7Checked || {} };
       } catch (e) {
         return { ...DEFAULT_STATE };
       }
@@ -1745,6 +2235,9 @@
           learnedTopics: state.learnedTopics,
           customExamples: state.customExamples,
           customP5Questions: state.customP5Questions,
+          p5Chats: state.p5Chats,
+          generalChat: state.generalChat,
+          geminiApiKey: state.geminiApiKey,
           bookmarks: state.bookmarks,
           answers: state.answers,
           p6Checked: state.p6Checked,
@@ -2210,7 +2703,7 @@
       const examCorrectCount = list.filter(x => state.answers[x.id]?.correct).length;
 
       return `
-        <div class="space-y-5 fade-in max-w-4xl mx-auto">
+        <div class="space-y-5 fade-in max-w-7xl mx-auto">
           <!-- Controls Bar -->
           <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2">
@@ -2293,8 +2786,10 @@
             }).join('')}
           </div>
 
+          <!-- Split Layout: Question (Left) + AI Tutor Chat (Right) -->
+          <div class="grid lg:grid-cols-12 gap-5 items-start">
           <!-- Question Card -->
-          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+          <div class="lg:col-span-7 xl:col-span-8 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
             <div class="flex items-start justify-between gap-3 mb-4">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-200 text-xs font-bold">Câu ${q.num}</span>
@@ -2359,6 +2854,11 @@
                 </div>
                 <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed"><strong>Giải thích:</strong> ${q.explanation}</p>
                 <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 italic"><strong>Dịch nghĩa:</strong> ${q.viTrans}</p>
+                <div class="pt-1 flex flex-wrap gap-2">
+                  <button data-quick-ask="Phân loại A/B/C/D là Danh, Động, Tính hay Trạng từ?" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-700 text-brand-700 dark:text-brand-200 hover:bg-indigo-50 transition flex items-center gap-1.5">
+                    <i data-lucide="message-square-plus" class="w-3.5 h-3.5"></i>Hỏi AI phân loại A/B/C/D
+                  </button>
+                </div>
               </div>
             ` : `
               <div class="text-xs text-slate-400 flex items-center gap-2">
@@ -2377,6 +2877,79 @@
                 Câu tiếp <i data-lucide="chevron-right" class="w-4 h-4"></i>
               </button>
             </div>
+          </div>
+
+          <!-- Side AI Tutor Chat Panel -->
+          <aside class="lg:col-span-5 xl:col-span-4 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col lg:sticky lg:top-20 overflow-hidden" style="min-height: 440px; max-height: 620px;">
+            <div class="px-4 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 bg-gradient-to-r from-indigo-50/80 to-white dark:from-indigo-950/40 dark:to-slate-900">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                </div>
+                <div class="leading-tight min-w-0">
+                  <div class="font-bold text-sm text-slate-900 dark:text-white truncate">Gia sư Gemini · Câu ${q.num}</div>
+                  <div class="text-[11px] truncate ${state.geminiApiKey ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-amber-600 dark:text-amber-400'}">${state.geminiApiKey ? '● Đã kết nối Gemini trực tiếp' : '○ Chế độ nhanh (gắn Key để chat tự do)'}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button data-copy-to-gemini="" title="Copy toàn bộ câu này & mở Gemini" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-200 hover:border-brand-400 transition">↗ Gemini</button>
+                ${(state.p5Chats[q.id] || []).length > 0 ? `<button id="clearChatBtn" title="Xóa đoạn chat này" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+                <button id="toggleApiConfigBtn" title="Cài đặt Gemini API Key" class="p-1.5 rounded-lg text-slate-500 hover:text-brand-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition"><i data-lucide="settings" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+
+            ${state.showApiConfig ? `
+              <form id="apiKeyForm" class="p-3 border-b border-indigo-100 dark:border-indigo-900 bg-indigo-50/70 dark:bg-indigo-950/40 space-y-2 text-xs fade-in">
+                <div class="text-slate-700 dark:text-slate-200 leading-relaxed">
+                  <strong>Kích hoạt chat như Gemini thật (miễn phí):</strong> Mở <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" class="text-brand-600 dark:text-brand-300 underline font-semibold">Google AI Studio</a> → bấm <em>Create API key</em> → dán vào ô dưới. Key chỉ lưu trên máy của bạn.
+                </div>
+                <div class="flex gap-1.5">
+                  <input id="apiKeyInput" type="password" value="${escapeHtml(state.geminiApiKey || '')}" placeholder="Dán key bắt đầu bằng AIza..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                  <button type="submit" class="px-3 py-1.5 rounded-lg bg-brand-600 text-white font-semibold hover:bg-brand-700 transition">Lưu</button>
+                </div>
+              </form>
+            ` : ''}
+
+            <!-- Quick Suggestion Chips -->
+            <div class="px-3.5 py-2 border-b border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5 bg-slate-50/50 dark:bg-slate-900/50">
+              <button data-quick-ask="Phân loại A/B/C/D là Danh, Động, Tính hay Trạng từ?" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-400 hover:text-brand-600 transition">Phân loại A/B/C/D</button>
+              <button data-quick-ask="Tại sao câu tôi chọn bị sai?" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-400 hover:text-brand-600 transition">Tại sao sai?</button>
+              <button data-quick-ask="Mẹo nhớ nhanh dạng này?" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-400 hover:text-brand-600 transition">Mẹo nhớ</button>
+              <button data-quick-ask="Dịch nghĩa và giải thích" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-400 hover:text-brand-600 transition">Dịch nghĩa</button>
+            </div>
+
+            <!-- Messages List -->
+            <div id="p5ChatMessages" class="flex-1 overflow-y-auto scrollbar-thin p-4 space-y-3 text-xs sm:text-[13px] leading-relaxed">
+              ${(() => {
+                const isGen = false;
+                const msgs = state.p5Chats[q.id] || [];
+                if (msgs.length === 0) {
+                  return isGen
+                    ? `<div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 p-3.5 text-slate-600 dark:text-slate-300 space-y-1.5">
+                        <div class="font-semibold text-slate-900 dark:text-white">Hỏi mọi thứ về TOEIC!</div>
+                        <p>Ví dụ: <em>"Phân biệt although và despite"</em>, <em>"chiến lược Part 7"</em>, <em>"cách chia thì có by the time"</em>, <em>"từ costly là loại từ gì?"</em></p>
+                      </div>`
+                    : `<div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 p-3.5 text-slate-600 dark:text-slate-300 space-y-1.5">
+                        <div class="font-semibold text-slate-900 dark:text-white">Chào bạn! Cần phân tích gì ở Câu ${q.num}?</div>
+                        <p>Hỏi về câu này hoặc chuyển sang tab <strong>TOEIC tổng quát</strong> để hỏi mọi kiến thức xung quanh đề thi!</p>
+                      </div>`;
+                }
+                return msgs.map(m => m.role === 'user'
+                  ? `<div class="flex justify-end"><div class="max-w-[85%] rounded-2xl rounded-br-sm bg-brand-600 text-white px-3.5 py-2">${escapeHtml(m.text)}</div></div>`
+                  : `<div class="flex justify-start"><div class="max-w-[95%] rounded-2xl rounded-bl-sm bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 px-3.5 py-2.5 border border-slate-200/70 dark:border-slate-700/70">${m.html}</div></div>`
+                ).join('');
+              })()}
+              ${state.aiLoadingQid === (state.chatMode === 'general' ? '__general__' : q.id) ? `<div class="flex justify-start"><div class="rounded-2xl bg-slate-100 dark:bg-slate-800 px-3.5 py-2 text-slate-500 animate-pulse">AI đang phân tích...</div></div>` : ''}
+            </div>
+
+            <!-- Input -->
+            <form id="p5ChatForm" class="p-3 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2">
+              <input id="p5ChatInput" type="text" placeholder="Hỏi bất cứ gì về Câu ${q.num} hoặc TOEIC..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              <button type="submit" class="p-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white transition shrink-0" title="Gửi câu hỏi">
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </aside>
           </div>
         </div>
       `;
@@ -2706,6 +3279,64 @@
     // =========================================================================
     // 7. MASTER RENDER & EVENT BINDING
     // =========================================================================
+
+    function renderGlobalChatWidget() {
+      const mount = document.getElementById('globalChatRoot');
+      if (!mount) return;
+      if (state.activeTab === 'part5') {
+        mount.innerHTML = '';
+        return;
+      }
+      if (!state.globalChatOpen) {
+        mount.innerHTML = `
+          <button id="openGlobalChatBtn" class="fixed bottom-5 right-5 z-40 px-4 py-3 rounded-full bg-brand-600 hover:bg-brand-700 text-white shadow-lg flex items-center gap-2 text-sm font-semibold transition">
+            <i data-lucide="sparkles" class="w-4 h-4"></i><span>Hỏi AI TOEIC</span>
+          </button>
+        `;
+      } else {
+        const msgs = state.generalChat || [];
+        mount.innerHTML = `
+          <div class="fixed bottom-4 right-4 z-40 w-[340px] sm:w-[380px] max-w-[calc(100vw-2rem)] bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden" style="height: 460px;">
+            <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-gradient-to-r from-indigo-50 to-white dark:from-indigo-950/50 dark:to-slate-900">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-lg bg-brand-600 text-white flex items-center justify-center"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i></div>
+                <div class="font-bold text-sm text-slate-900 dark:text-white">Trợ lý TOEIC tổng quát</div>
+              </div>
+              <div class="flex items-center gap-1">
+                ${msgs.length > 0 ? `<button id="clearGlobalChatBtn" title="Xóa chat" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+                <button id="closeGlobalChatBtn" title="Thu gọn" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition"><i data-lucide="x" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+            <div class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5 bg-slate-50/60 dark:bg-slate-900/60">
+              <button data-global-ask="Phân biệt although và despite" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-400">although/despite</button>
+              <button data-global-ask="Bẫy từ loại đuôi -al -ly" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-400">Bẫy từ loại</button>
+              <button data-global-ask="Mẹo làm Part 7 nhanh hơn" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-400">Mẹo Part 7</button>
+              <button data-global-ask="Phân bổ 75 phút Reading" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-400">75 phút</button>
+            </div>
+            <div id="globalChatMessages" class="flex-1 overflow-y-auto scrollbar-thin p-3.5 space-y-2.5 text-xs sm:text-[13px] leading-relaxed">
+              ${msgs.length === 0 ? `<div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-3 text-slate-600 dark:text-slate-300">Hỏi mình bất cứ điều gì về TOEIC: ngữ pháp, bẫy đuôi từ, chia thì, mẹo Part 5/6/7 hay từ vựng!</div>` : msgs.map(m => m.role === 'user'
+                ? `<div class="flex justify-end"><div class="max-w-[85%] rounded-2xl rounded-br-sm bg-brand-600 text-white px-3 py-2">${escapeHtml(m.text)}</div></div>`
+                : `<div class="flex justify-start"><div class="max-w-[95%] rounded-2xl rounded-bl-sm bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 px-3 py-2 border border-slate-200/70 dark:border-slate-700/70">${m.html}</div></div>`
+              ).join('')}
+              ${state.aiLoadingQid === '__general__' ? `<div class="text-slate-500 animate-pulse">AI đang phân tích...</div>` : ''}
+            </div>
+            <form id="globalChatForm" class="p-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
+              <input id="globalChatInput" type="text" placeholder="Hỏi kiến thức TOEIC..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              <button type="submit" class="p-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white transition"><i data-lucide="send" class="w-4 h-4"></i></button>
+            </form>
+          </div>
+        `;
+      }
+      const openBtn = document.getElementById('openGlobalChatBtn');
+      if (openBtn) openBtn.addEventListener('click', () => { state.globalChatOpen = true; render(); });
+      const closeBtn = document.getElementById('closeGlobalChatBtn');
+      if (closeBtn) closeBtn.addEventListener('click', () => { state.globalChatOpen = false; render(); });
+      const clearGBtn = document.getElementById('clearGlobalChatBtn');
+      if (clearGBtn) clearGBtn.addEventListener('click', () => { state.generalChat = []; saveState(); render(); });
+      const gBox = document.getElementById('globalChatMessages');
+      if (gBox) gBox.scrollTop = gBox.scrollHeight;
+    }
+
     function render() {
       applyTheme();
       updateNavActive();
@@ -2718,6 +3349,7 @@
       else if (state.activeTab === 'part7') root.innerHTML = renderPart7();
       else if (state.activeTab === 'review') root.innerHTML = renderReview();
 
+      renderGlobalChatWidget();
       bindViewEvents();
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
         window.lucide.createIcons();
@@ -2940,6 +3572,184 @@
           render();
         });
       }
+      // Part 5 AI Tutor Chat events
+      async function handleSendChatMessage(text, forceGeneral = false) {
+        const clean = String(text || '').trim();
+        if (!clean) return;
+        const isGen = Boolean(forceGeneral);
+
+        if (isGen) {
+          state.generalChat = [...(state.generalChat || []), { role: 'user', text: clean }];
+          if ((state.geminiApiKey || '').trim()) {
+            state.aiLoadingQid = '__general__';
+            render();
+            const liveHtml = await askLiveGeminiIfConfigured(clean, null, null, true);
+            state.aiLoadingQid = null;
+            const replyHtml = liveHtml || buildGeneralToeicReply(clean);
+            state.generalChat = [...(state.generalChat || []), { role: 'ai', html: replyHtml }];
+          } else {
+            state.generalChat = [...(state.generalChat || []), { role: 'ai', html: buildGeneralToeicReply(clean) }];
+          }
+          saveState();
+          render();
+          const gBox = document.getElementById('globalChatMessages') || document.getElementById('p5ChatMessages');
+          if (gBox) gBox.scrollTop = gBox.scrollHeight;
+          return;
+        }
+
+        const list = getFilteredP5();
+        const q = list[state.p5Index];
+        if (!q) return;
+        const ans = state.answers[q.id];
+        const history = state.p5Chats[q.id] ? [...state.p5Chats[q.id]] : [];
+        history.push({ role: 'user', text: clean });
+        state.p5Chats[q.id] = history;
+
+        // If user asks a clearly general TOEIC question while in question mode, answer it cleanly too!
+        const looksGeneral = /(cấu trúc đề|75 phút|120 phút|part 7|part 6|collocation|học từ vựng|lộ trình)/.test(clean.toLowerCase());
+
+        if ((state.geminiApiKey || '').trim()) {
+          state.aiLoadingQid = q.id;
+          render();
+          const box = document.getElementById('p5ChatMessages');
+          if (box) box.scrollTop = box.scrollHeight;
+          const liveHtml = await askLiveGeminiIfConfigured(clean, q, ans, false);
+          state.aiLoadingQid = null;
+          const replyHtml = liveHtml || (looksGeneral ? buildGeneralToeicReply(clean) : buildBuiltinTutorReply(clean, q, ans));
+          state.p5Chats[q.id] = [...(state.p5Chats[q.id] || []), { role: 'ai', html: replyHtml }];
+        } else {
+          const replyHtml = looksGeneral ? buildGeneralToeicReply(clean) : buildBuiltinTutorReply(clean, q, ans);
+          state.p5Chats[q.id] = [...(state.p5Chats[q.id] || []), { role: 'ai', html: replyHtml }];
+        }
+        saveState();
+        render();
+        const boxAfter = document.getElementById('p5ChatMessages');
+        if (boxAfter) boxAfter.scrollTop = boxAfter.scrollHeight;
+      }
+
+      document.querySelectorAll('[data-chatmode]').forEach(el => {
+        el.addEventListener('click', () => {
+          state.chatMode = el.dataset.chatmode;
+          render();
+        });
+      });
+
+      const p5ChatForm = document.getElementById('p5ChatForm');
+      if (p5ChatForm) {
+        p5ChatForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = document.getElementById('p5ChatInput');
+          if (!input) return;
+          const val = input.value;
+          input.value = '';
+          handleSendChatMessage(val);
+        });
+      }
+      const globalChatForm = document.getElementById('globalChatForm');
+      if (globalChatForm) {
+        globalChatForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = document.getElementById('globalChatInput');
+          if (!inp) return;
+          const val = inp.value;
+          inp.value = '';
+          handleSendChatMessage(val, true);
+        });
+      }
+      document.querySelectorAll('[data-global-ask]').forEach(el => {
+        el.addEventListener('click', () => handleSendChatMessage(el.dataset.globalAsk, true));
+      });
+      document.querySelectorAll('[data-quick-ask]').forEach(el => {
+        el.addEventListener('click', () => handleSendChatMessage(el.dataset.quickAsk));
+      });
+      const clearChatBtn = document.getElementById('clearChatBtn');
+      if (clearChatBtn) {
+        clearChatBtn.addEventListener('click', () => {
+          if (state.activeTab !== 'part5') {
+            state.generalChat = [];
+          } else {
+            const list = getFilteredP5();
+            const q = list[state.p5Index];
+            if (q) delete state.p5Chats[q.id];
+          }
+          saveState();
+          render();
+        });
+      }
+      document.querySelectorAll('[data-open-key-setup]').forEach(el => {
+        el.addEventListener('click', () => {
+          state.showApiConfig = true;
+          render();
+          const inp = document.getElementById('apiKeyInput');
+          if (inp) inp.focus();
+        });
+      });
+
+      document.querySelectorAll('[data-copy-to-gemini]').forEach(el => {
+        el.addEventListener('click', () => {
+          const list = getFilteredP5();
+          const q = list[state.p5Index];
+          const extraQ = el.dataset.copyToGemini || '';
+          const letters = ['A', 'B', 'C', 'D'];
+          const a = q ? state.answers[q.id] : null;
+          const promptText = q
+            ? [
+                `Câu TOEIC Part 5 (Câu ${q.num}): ${q.text}`,
+                `A) ${q.options[0]} | B) ${q.options[1]} | C) ${q.options[2]} | D) ${q.options[3]}`,
+                `Đáp án đúng: (${letters[q.answer]}) ${q.options[q.answer]}${a ? ` | Tôi chọn: (${letters[a.selected]}) ${q.options[a.selected]}` : ''}`,
+                extraQ ? `Câu hỏi của tôi: ${extraQ}` : 'Hãy giải thích ngắn gọn bằng tiếng Việt và phân loại từ loại A/B/C/D.'
+              ].join('\n')
+            : (extraQ || 'Giải thích giúp tôi câu hỏi TOEIC sau:');
+
+          const copyDone = () => {
+            showToast('Đã copy câu hỏi! Bấm Cmd+V (Ctrl+V) trong tab Gemini vừa mở.', 'success');
+            window.open('https://gemini.google.com/app', '_blank', 'noopener');
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(promptText).then(copyDone).catch(() => {
+              const ta = document.createElement('textarea');
+              ta.value = promptText;
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              ta.remove();
+              copyDone();
+            });
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = promptText;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            copyDone();
+          }
+        });
+      });
+
+      const toggleApiBtn = document.getElementById('toggleApiConfigBtn');
+      if (toggleApiBtn) {
+        toggleApiBtn.addEventListener('click', () => {
+          state.showApiConfig = !state.showApiConfig;
+          render();
+        });
+      }
+      const apiKeyForm = document.getElementById('apiKeyForm');
+      if (apiKeyForm) {
+        apiKeyForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = document.getElementById('apiKeyInput');
+          state.geminiApiKey = String(inp?.value || '').trim();
+          state.showApiConfig = false;
+          saveState();
+          showToast(state.geminiApiKey ? 'Đã lưu Gemini API Key trên trình duyệt của bạn!' : 'Đã chuyển về chế độ phân tích tích hợp sẵn.', 'success');
+          render();
+        });
+      }
+      // Keep chat scrolled to bottom after re-render
+      const chatBoxInit = document.getElementById('p5ChatMessages');
+      if (chatBoxInit) chatBoxInit.scrollTop = chatBoxInit.scrollHeight;
+
       const p5Submit = document.getElementById('p5ExamSubmitBtn');
       if (p5Submit) {
         p5Submit.addEventListener('click', () => {
@@ -3082,6 +3892,8 @@
       state.learnedTopics = [];
       state.customExamples = {};
       state.customP5Questions = [];
+      state.p5Chats = {};
+      state.generalChat = [];
       state.expandedGrammarCards = {};
       state.openAddFormTopic = null;
       state.bookmarks = [];
